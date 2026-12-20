@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diversion Lab · Ganeshotsav Load</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Intervention Simulator</div><h1>Push artificial-tank diversion and clay substitution</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Artificial tank diversion <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="0" max="0.95" step="0.05" value="0.70"></div>
+<div class="ctl"><label>PoP idol share <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="0.05" max="0.90" step="0.05" value="0.65"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Residual natural-water PoP load (tonnes)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { summarizeCities } from './js/model.js';
+renderChrome({ brandMain: 'Ganeshotsav River Load', brandSub: 'PoP mass vs. tank diversion', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Diversion Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/festival.json')).json();
+const rt = document.getElementById('r-t'), rp = document.getElementById('r-p');
+function render() {
+  const t = +rt.value, p = +rp.value;
+  document.getElementById('l-t').textContent = `${Math.round(t*100)}%`; document.getElementById('l-p').textContent = `${Math.round(p*100)}%`;
+  history.replaceState(null, '', `?${new URLSearchParams({ t: String(t), p: String(p) })}`);
+  const rows = summarizeCities(data.cities, { tankDivertOverride: t, popShareOverride: p });
+  document.getElementById('calc-kpis').innerHTML = rows.map((r) => `<div class="kpi ${r.naturalLoadT>400?'bad':'good'}"><b>${Math.round(r.naturalLoadT)} t</b><span>${r.name.split(' (')[0]}</span></div>`).concat([`<div class="kpi"><b>${Math.round(rows.reduce((a,r)=>a+r.naturalLoadT,0))} t</b><span>Total</span></div>`]).join('');
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 155, sx = scale(0, Math.max(500, ...rows.map((r)=>r.naturalLoadT))*1.15, 130, W-55);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  rows.forEach((r, i) => { const y = 16 + i*40; text(g, 122, y+18, r.name.split(' (')[0], {'text-anchor':'end','font-size':11.5}); svg('rect',{x:130,y:y+4,width:Math.max(2,sx(r.naturalLoadT)-130),height:22,rx:3,fill:r.naturalLoadT>400?COL.terra:COL.sage},g); text(g, sx(r.naturalLoadT)+5, y+19, `${Math.round(r.naturalLoadT)} t`, {class:'lbl'}); });
+}
+[rt, rp].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

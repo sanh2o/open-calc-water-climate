@@ -1,0 +1,5 @@
+band,prob_pct,premium_aud,income_pct,unaffordable
+low,0.1,2398,2.28,false
+mod,0.5,5588,5.32,true
+high,1,9575,9.12,true
+ext,2,17550,16.71,true

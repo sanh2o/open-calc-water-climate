@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reservoir Evaporation vs. Taps</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #124 · Water–Energy Nexus</div><h1>Do India’s reservoirs lose more water to the sky than cities drink?</h1><p class="thesis" id="thesis-ev">Comparing open-water evaporation against urban taps...</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Annual water volume: reservoir evaporation vs. urban domestic demand (bcm/yr)</h3><div id="chart-ev"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Floating-solar water-saving check</h3><a class="small" href="calculator.html">Slide reservoir cover share (1–30%) →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { evapVsTaps } from './js/model.js';
+renderChrome({ brandMain: 'Evaporation vs. Taps', brandSub: 'Sky loss × floating solar', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Cover Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>35,000 km² × 1.65 m/yr benchmark</span><span>MIT License</span>' });
+const data = await (await fetch('./data/evap.json')).json();
+const r = evapVsTaps(data, { coverPct: data.solar_cover_pct });
+document.getElementById('thesis-ev').innerHTML = `Yes — by more than double: large reservoirs lose <strong>${r.evapBcmYr.toFixed(1)} bcm/yr to evaporation</strong> vs. <strong>${r.urbanBcmYr.toFixed(1)} bcm/yr used by all urban homes</strong> (${r.ratioEvapToUrban.toFixed(2)}×). Shading just <strong>10% with floating solar</strong> rescues <strong>${r.savedBcmYr.toFixed(2)} bcm/yr</strong> (~${Math.round(r.savedPeopleM)}M people’s taps).`;
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi bad"><b>${r.evapBcmYr.toFixed(1)} bcm</b><span>Lost to sky / yr</span></div><div class="kpi"><b>${r.urbanBcmYr.toFixed(1)} bcm</b><span>Urban taps / yr</span></div><div class="kpi warn"><b>${r.ratioEvapToUrban.toFixed(2)}×</b><span>Sky loss / city taps</span></div><div class="kpi good"><b>${r.savedBcmYr.toFixed(2)} bcm</b><span>Saved @ 10% float PV</span></div>`;
+const W = 680, H = 165, sx = scale(0, 68, 195, W-65), g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-ev'));
+[['Reservoir evap.', r.evapBcmYr, COL.terra], ['All urban taps', r.urbanBcmYr, COL.indigo], ['Saved (10% PV)', r.savedBcmYr, COL.sage]].forEach(([lbl, v, col], i) => { const y = 22 + i*44; text(g, 188, y+18, lbl, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:195,y:y+4,width:sx(v)-195,height:22,rx:3,fill:col},g); text(g, sx(v)+6, y+19, `${v.toFixed(1)} bcm/yr`, {class:'lbl'}); hover(b, `<b>${lbl}</b>: ${v.toFixed(2)} billion m³/yr`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Metric</th><th class="num">Value</th></tr></thead><tbody><tr><td>Floating solar potential (10%)</td><td class="num">${Math.round(r.floatSolarGw)} GW</td></tr><tr><td>Water saved (10% cover)</td><td class="num">${r.savedBcmYr.toFixed(2)} bcm/yr</td></tr><tr><td>People supplied @ 135 LPCD</td><td class="num">${Math.round(r.savedPeopleM)}M</td></tr></tbody>`;
+</script></body></html>

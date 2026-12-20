@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gulf Desalination Oil per Tap</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #214 · Desalination Energy · Derivative (AE/SA)</div><h1>How many barrels of oil-equivalent keep a Gulf city’s taps running?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Million barrels oil-equivalent / yr (3.5M city @ 400 LPCD)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Technology comparison</h3><a class="small" href="calculator.html">Compare RO vs MSF &amp; LPCD →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Gulf Desalination Audit', brandSub: 'Barrels of Oil per City', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { desalOil } from './js/model.js';
+const data = await (await fetch('./data/desal.json')).json();
+const rows=data.techs.map(t=>({...t,...desalOil(data,t.kwh_m3)}));
+document.getElementById('thesis').innerHTML = `Legacy thermal MSF burns <strong>${rows[2].boeYrM.toFixed(1)}M bbl/yr</strong> for a 3.5M city — <strong>5.1× more</strong> than modern SWRO (<strong>${rows[0].boeYrM.toFixed(1)}M bbl/yr</strong>, or <strong>${rows[0].kwhPerPersonDay.toFixed(1)} kWh/person/day</strong>).`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].boeYrM.toFixed(1)}M bbl</b><span>SWRO / yr</span></div><div class="kpi bad"><b>${rows[2].boeYrM.toFixed(1)}M bbl</b><span>MSF thermal / yr</span></div><div class="kpi"><b>${rows[0].kwhPerPersonDay.toFixed(1)} kWh</b><span>SWRO / person / d</span></div><div class="kpi warn"><b>${rows[2].kwhPerPersonDay.toFixed(1)} kWh</b><span>MSF / person / d</span></div>`;
+const W=680,H=165,sx=scale(0,18,225,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=18+i*44;text(g,216,y+18,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:225,y:y+4,width:Math.max(3,sx(r.boeYrM)-225),height:22,rx:3,fill:r.id==='swro'?COL.teal:r.id==='med'?COL.ochre:COL.terra},g);text(g,sx(r.boeYrM)+6,y+19,`${r.boeYrM.toFixed(1)}M bbl/yr`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Tech</th><th class="num">kWh/m³</th><th class="num">GWh/yr</th><th class="num">M bbl/yr</th><th class="num">bbl/person/yr</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.kwh_m3}</td><td class="num">${Math.round(r.gwhYr).toLocaleString()}</td><td class="num">${r.boeYrM.toFixed(2)}</td><td class="num">${r.boePerPersonYr.toFixed(2)}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

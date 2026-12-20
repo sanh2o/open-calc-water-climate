@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Aswan Nile Silt vs. Fertiliser</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Nutrient Replacement Lab</div><h1>Adjust trapped silt volume &amp; fertiliser price</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Trapped silt (Mt/yr) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="40" max="160" step="10" value="120"></div>
+<div class="ctl"><label>Nitrogen price ($/t) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="500" max="1800" step="50" value="950"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Replacement energy &amp; cost</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Aswan Silt Audit', brandSub: 'Nutrient Mass vs Chemical N', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { siltNutrients } from './js/model.js';
+const data = await (await fetch('./data/aswan.json')).json();
+const rs=document.getElementById('r-s'),rp=document.getElementById('r-p');
+function render(){const s=+rs.value,p=+rp.value,r=siltNutrients(data,{siltMt:s,nPriceUsdT:p});document.getElementById('l-s').textContent=`${s} Mt/yr`;document.getElementById('l-p').textContent=`$${p}/t`;
+document.getElementById('ck').innerHTML=`<div class="kpi"><b>${Math.round(r.nKt)} kt</b><span>N trapped</span></div><div class="kpi"><b>${Math.round(r.totalKt)} kt</b><span>Total NPK</span></div><div class="kpi warn"><b>${r.nEnergyPj.toFixed(1)} PJ</b><span>Gas energy / yr</span></div><div class="kpi bad"><b>$${r.nCostUsdM.toFixed(0)}M</b><span>Annual N bill</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,800,150,W-60),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['N',r.nKt,COL.terra],['P₂O₅',r.pKt,COL.indigo],['Total NPK',r.totalKt,COL.teal]].forEach(([l,v,c],i)=>{const y=12+i*34;text(g,142,y+16,l,{'text-anchor':'end','font-size':11.5});svg('rect',{x:150,y:y+3,width:Math.max(3,sx(v)-150),height:18,rx:3,fill:c},g);text(g,sx(v)+6,y+17,`${Math.round(v)} kt`,{class:'lbl'});});}
+[rs,rp].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

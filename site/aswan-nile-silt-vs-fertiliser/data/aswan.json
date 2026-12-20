@@ -1,0 +1,1 @@
+{"schema":"aswan-silt-v1","sources":{"basis":"Published pre-1964 Nile suspended-sediment nutrient estimates (120 Mt/yr silt, ~0.12% N, 0.25% P2O5, 0.10% K2O) vs Haber-Bosch energy (~40 GJ/t N)"},"silt_mt_yr":120,"n_frac":0.0012,"p_frac":0.0025,"k_frac":0.001,"n_energy_gj_t":40,"n_usd_t":950,"delta_crop_m_ha":2.5}

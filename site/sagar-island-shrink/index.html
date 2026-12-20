@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sagar Island Shrink Audit</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #128 · Delta Shoreline Retreat</div><h1>How fast is Ganga Sagar island shrinking?</h1><p class="thesis" id="thesis-sg">Computing 50-year coastal erosion trend...</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Total island area (km², 1975–2025 illustrative snapshots)</h3><div id="chart-sg"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">50-year area retreat</h3><a class="small" href="calculator.html">Project 2030–2080 island area →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { erosionTrend, projectArea } from './js/model.js';
+renderChrome({ brandMain: 'Sagar Island Shrink', brandSub: '1975–2025 delta erosion', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Retreat Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative Landsat-era series</span><span>MIT License</span>' });
+const data = await (await fetch('./data/sagar.json')).json();
+const t = erosionTrend(data.obs), p50 = projectArea(data.obs, 2050);
+document.getElementById('thesis-sg').innerHTML = `Sagar Island lost an illustrative <strong>${t.totalLostKm2.toFixed(1)} km² (${t.totalLostPct.toFixed(1)}%)</strong> between 1975 and 2025 — about <strong>${Math.abs(t.haPerYr).toFixed(0)} hectares every single year</strong>. Linear continuation leaves <strong>${p50.area.toFixed(1)} km² by 2050</strong>.`;
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi good"><b>286.0 km²</b><span>1975 baseline</span></div><div class="kpi warn"><b>230.5 km²</b><span>2025 area</span></div><div class="kpi bad"><b>−${Math.abs(t.haPerYr).toFixed(0)} ha/yr</b><span>Mean annual loss</span></div><div class="kpi bad"><b>${p50.area.toFixed(1)} km²</b><span>2050 linear proj.</span></div>`;
+const W = 680, H = 220, sx = scale(1973, 2027, 50, W-30), sy = scale(215, 295, H-32, 16), g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-sg'));
+const pathD = data.obs.map((o, i) => `${i===0?'M':'L'}${sx(o.year).toFixed(1)},${sy(o.area_km2).toFixed(1)}`).join(' ');
+svg('path', { d: pathD, fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+data.obs.forEach((o) => { const pt = svg('circle', { cx: sx(o.year), cy: sy(o.area_km2), r: 4.5, fill: COL.terra }, g); text(g, sx(o.year), H-12, String(o.year), {'text-anchor':'middle','font-size':10}); hover(pt, `<b>${o.year}</b><br>${o.area_km2.toFixed(1)} km²`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Year</th><th class="num">Area (km²)</th><th class="num">Δ vs 1975</th></tr></thead><tbody>` + data.obs.map((o) => `<tr><td>${o.year}</td><td class="num">${o.area_km2.toFixed(1)}</td><td class="num">${(o.area_km2-286).toFixed(1)} km²</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

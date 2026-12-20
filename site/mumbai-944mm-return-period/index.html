@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mumbai 944 mm Return Period</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #117 · Extreme-Value Tail Fragility</div><h1>How rare was Mumbai’s 944 mm day on 26 July 2005?</h1><p class="thesis" id="thesis-mb">Evaluating Gumbel tail sensitivity with vs. without 2005...</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Implied return period of 944 mm (years, log scale)</h3><div id="chart-mb"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">One-point leverage on Gumbel fits</h3><a class="small" href="calculator.html">Explore 300–1,000 mm rainfall rarity →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { summarizeFits } from './js/model.js';
+renderChrome({ brandMain: 'Mumbai 944 mm Rarity', brandSub: 'Gumbel tail sensitivity', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Tail Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative Gumbel extreme-value fits</span><span>MIT License</span>' });
+const data = await (await fetch('./data/gumbel.json')).json();
+const rows = summarizeFits(data);
+document.getElementById('thesis-mb').innerHTML = `Extreme-value return periods swing wildly on a single outlier: **dropping 2005** rates 944 mm as a <strong>1-in-${Math.round(rows[0].returnYrs).toLocaleString()} yr</strong> event; **including 2005** slashes it <strong>${(rows[0].returnYrs/rows[1].returnYrs).toFixed(1)}×</strong> to <strong>1-in-${Math.round(rows[1].returnYrs).toLocaleString()} yr</strong> — and a warming tail cuts it to <strong>1-in-${Math.round(rows[2].returnYrs).toLocaleString()} yr</strong>.`.replace('**dropping 2005**','<strong>dropping 2005</strong>').replace('**including 2005**','<strong>including 2005</strong>');
+document.getElementById('hero-kpis').innerHTML = rows.map((r, i) => `<div class="kpi ${i===0?'bad':(i===2?'good':'warn')}"><b>${Math.round(r.returnYrs).toLocaleString()} y</b><span>${r.name}</span></div>`).concat([`<div class="kpi"><b>944 mm</b><span>26 July 2005 record</span></div>`]).join('');
+const W = 680, H = 165, sx = scale(2.5, 5.2, 200, W-70), g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-mb'));
+rows.forEach((r, i) => { const y = 22 + i*44, lv = Math.log10(r.returnYrs); text(g, 192, y+18, r.name, {'text-anchor':'end','font-size':11}); const b = svg('rect',{x:200,y:y+4,width:sx(lv)-200,height:22,rx:3,fill:i===0?COL.terra:(i===1?COL.indigo:COL.sage)},g); text(g, sx(lv)+6, y+19, `~${Math.round(r.returnYrs).toLocaleString()} yrs`, {class:'lbl'}); hover(b, `<b>${r.name}</b><br>μ=${r.mu_mm} mm, β=${r.beta_mm} mm`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Fit</th><th class="num">μ (mm)</th><th class="num">β (mm)</th><th class="num">Return Period</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.name}</td><td class="num">${r.mu_mm}</td><td class="num">${r.beta_mm}</td><td class="num">~${Math.round(r.returnYrs).toLocaleString()} yrs</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

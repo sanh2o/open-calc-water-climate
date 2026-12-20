@@ -1,0 +1,1 @@
+{"schema":"reservoir-evaporation-vs-taps-v1","sources":{"basis":"Illustrative India large-reservoir open-water evaporation (~35,000 km\u00b2 surface \u00d7 1.65 m/yr net pan-adj.) vs total urban domestic tap demand (~480M urban \u00d7 135 LPCD)"},"reservoir_km2":35000,"evap_m_yr":1.65,"urban_pop_m":480,"lpcd":135,"solar_cover_pct":0.1,"evap_cut_under_panel":0.7}

@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Jakarta Seawall vs. Sinking Clock</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Freeboard Clock Lab</div><h1>Adjust subsidence rate &amp; seawall freeboard</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Subsidence (cm/yr) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="0" max="25" step="1" value="12"></div>
+<div class="ctl"><label>Wall freeboard (m) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="2" max="8" step="0.5" value="4"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Years until relative SLR erases freeboard</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Jakarta Sinking Clock', brandSub: 'Subsidence vs Sea-Level Rise', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { freeboardClock } from './js/model.js';
+const rs=document.getElementById('r-s'),rw=document.getElementById('r-w');
+function render(){const s=+rs.value,w=+rw.value,r=freeboardClock({sink_cm_yr:s},{wallM:w});document.getElementById('l-s').textContent=`${s} cm/yr`;document.getElementById('l-w').textContent=`${w.toFixed(1)} m`;
+document.getElementById('ck').innerHTML=`<div class="kpi bad"><b>${r.yrsToOvertop.toFixed(1)} yrs</b><span>Clock to crest</span></div><div class="kpi warn"><b>${r.relCmYr.toFixed(2)} cm/yr</b><span>Combined rate</span></div><div class="kpi"><b>${r.sinkSharePct.toFixed(1)}%</b><span>Subsidence share</span></div><div class="kpi"><b>${w.toFixed(1)} m</b><span>Wall freeboard</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=95,sx=scale(0,100,135,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+text(g,127,48,'Years left',{'text-anchor':'end','font-size':12});svg('rect',{x:135,y:32,width:Math.max(3,sx(Math.min(100,r.yrsToOvertop))-135),height:24,rx:3,fill:r.yrsToOvertop<35?COL.terra:COL.teal},g);text(g,sx(Math.min(100,r.yrsToOvertop))+6,49,`${r.yrsToOvertop.toFixed(1)} yrs`,{class:'lbl'});}
+[rs,rw].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

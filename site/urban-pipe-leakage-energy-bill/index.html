@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Urban Pipe Leakage Energy Bill</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #218 · Non-Revenue Water · Original (JP/GB/IN/ZA)</div><h1>How much electricity do cities waste pumping water into leaky ground?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Electricity wasted on lost water (GWh / year @ 0.65 kWh/m³)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">City utility comparison</h3><a class="small" href="calculator.html">Slide NRW % &amp; kWh/m³ →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Pipe Leakage Energy', brandSub: 'Electricity Pumped Into Ground', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { leakEnergy } from './js/model.js';
+const data = await (await fetch('./data/leakage.json')).json();
+const rows=data.cities.map(c=>leakEnergy(c,{kwhM3:data.kwh_m3,tariff:data.tariff_usd_kwh}));
+document.getElementById('thesis').innerHTML = `Tokyo (<strong>3% NRW</strong>) wastes just <strong>${rows[0].wastedGwh.toFixed(0)} GWh/yr</strong>. At <strong>36%–38% NRW</strong>, Johannesburg and a typical Indian metro burn <strong>${rows[2].wastedGwh.toFixed(0)}–${rows[3].wastedGwh.toFixed(0)} GWh/yr</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].wastedGwh.toFixed(0)} GWh</b><span>Tokyo (3% NRW)</span></div><div class="kpi warn"><b>${rows[1].wastedGwh.toFixed(0)} GWh</b><span>London (23%)</span></div><div class="kpi bad"><b>${rows[2].wastedGwh.toFixed(0)} GWh</b><span>Joburg (36%)</span></div><div class="kpi bad"><b>${rows[3].wastedGwh.toFixed(0)} GWh</b><span>Indian metro (38%)</span></div>`;
+const W=680,H=190,sx=scale(0,260,185,W-75),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=16+i*40;text(g,176,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:185,y:y+3,width:Math.max(3,sx(r.wastedGwh)-185),height:20,rx:3,fill:r.nrw>30?COL.terra:r.nrw>15?COL.ochre:COL.teal},g);text(g,sx(r.wastedGwh)+6,y+18,`${r.wastedGwh.toFixed(0)} GWh ($${r.costUsdM.toFixed(0)}M)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>City</th><th class="num">NRW %</th><th class="num">Lost Mm³</th><th class="num">Wasted GWh</th><th class="num">Cost ($M)</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.nrw}%</td><td class="num">${r.lostM3M.toFixed(0)}</td><td class="num">${r.wastedGwh.toFixed(0)}</td><td class="num">$${r.costUsdM.toFixed(1)}M</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

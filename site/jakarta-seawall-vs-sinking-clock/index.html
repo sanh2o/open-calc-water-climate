@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jakarta Seawall vs. Sinking Clock</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #215 · Coastal Risk · Derivative (ID)</div><h1>Can Jakarta build a seawall faster than groundwater extraction sinks the land?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Relative sea-level rise rate (cm/yr: subsidence + global SLR)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Freeboard erasure clock (4 m wall)</h3><a class="small" href="calculator.html">Slide wall height &amp; sinking rate →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Jakarta Sinking Clock', brandSub: 'Subsidence vs Sea-Level Rise', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { freeboardClock } from './js/model.js';
+const data = await (await fetch('./data/jakarta.json')).json();
+const rows=data.cases.map(c=>freeboardClock(c,{slrCmYr:data.slr_cm_yr,wallM:data.wall_freeboard_m}));
+document.getElementById('thesis').innerHTML = `Subsidence drives <strong>${rows[2].sinkSharePct.toFixed(1)}%</strong> of North Jakarta’s relative sea-level rise — consuming a <strong>4 m seawall in ${rows[2].yrsToOvertop.toFixed(1)} years</strong> (hotspot: <strong>${rows[3].yrsToOvertop.toFixed(1)} yrs</strong>).`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${rows[2].yrsToOvertop.toFixed(1)} yrs</b><span>North Jakarta 4 m clock</span></div><div class="kpi bad"><b>${rows[3].yrsToOvertop.toFixed(1)} yrs</b><span>Hotspot 4 m clock</span></div><div class="kpi warn"><b>${rows[2].sinkSharePct.toFixed(1)}%</b><span>Subsidence share</span></div><div class="kpi good"><b>${Math.round(rows[0].yrsToOvertop)} yrs</b><span>Global SLR only</span></div>`;
+const W=680,H=190,sx=scale(0,24,205,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=16+i*40;text(g,196,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:205,y:y+3,width:Math.max(3,sx(r.relCmYr)-205),height:20,rx:3,fill:r.sink_cm_yr>=10?COL.terra:COL.teal},g);text(g,sx(r.relCmYr)+6,y+18,`${r.relCmYr.toFixed(2)} cm/yr`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Scenario</th><th class="num">Rel. cm/yr</th><th class="num">Sink share</th><th class="num">4 m clock</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.relCmYr.toFixed(2)}</td><td class="num">${r.sinkSharePct.toFixed(1)}%</td><td class="num">${r.yrsToOvertop.toFixed(1)} yrs</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tail Lab · Mumbai 944 mm</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Storm Rarity</div><h1>Slide 24-hour rainfall total (300–1,000 mm)</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>24-h rainfall (mm) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="300" max="1000" step="20" value="600"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Return period across 3 Gumbel fits (yrs, log scale)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { summarizeFits } from './js/model.js';
+renderChrome({ brandMain: 'Mumbai 944 mm Rarity', brandSub: 'Gumbel tail sensitivity', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Tail Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM stats</span>' });
+const data = await (await fetch('./data/gumbel.json')).json();
+const rr = document.getElementById('r-r');
+function render() {
+  const mm = +rr.value, rows = summarizeFits(data, { targetMm: mm });
+  document.getElementById('l-r').textContent = `${mm} mm`;
+  history.replaceState(null, '', `?${new URLSearchParams({ mm: String(mm) })}`);
+  document.getElementById('calc-kpis').innerHTML = rows.map((r) => `<div class="kpi"><b>${Math.round(r.returnYrs).toLocaleString()} y</b><span>${r.name.split(' (')[0]}</span></div>`).concat([`<div class="kpi"><b>${mm} mm</b><span>Target storm</span></div>`]).join('');
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 155, sx = scale(0, 5.4, 185, W-65);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  rows.forEach((r, i) => { const y = 16 + i*40, lv = Math.max(0.2, Math.log10(Math.min(200000, r.returnYrs))); text(g, 178, y+18, r.name.split(' (')[0], {'text-anchor':'end','font-size':11}); svg('rect',{x:185,y:y+4,width:sx(lv)-185,height:22,rx:3,fill:i===0?COL.terra:(i===1?COL.indigo:COL.sage)},g); text(g, sx(lv)+5, y+19, `${Math.round(r.returnYrs).toLocaleString()} y`, {class:'lbl'}); });
+}
+rr.addEventListener('input', render);
+render();
+</script></body></html>

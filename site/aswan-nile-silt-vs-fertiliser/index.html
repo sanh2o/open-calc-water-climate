@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aswan Nile Silt vs. Fertiliser</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #211 · River Sediment · Derivative (EG)</div><h1>How much synthetic fertiliser replaced the Nile silt trapped behind Aswan?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Annual NPK nutrient load trapped behind the dam (kt/yr)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Mass-balance ledger</h3><a class="small" href="calculator.html">Slide silt load &amp; N price →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Aswan Silt Audit', brandSub: 'Nutrient Mass vs Chemical N', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { siltNutrients } from './js/model.js';
+const data = await (await fetch('./data/aswan.json')).json(), r = siltNutrients(data);
+document.getElementById('thesis').innerHTML = `Trapping <strong>120 Mt/yr of Nile silt</strong> intercepts ~<strong>${Math.round(r.totalKt)} kt/yr of N, P₂O₅ &amp; K₂O</strong> — replacing just the nitrogen takes <strong>${r.nEnergyPj.toFixed(1)} PJ/yr</strong> of Haber-Bosch energy (~<strong>$${r.nCostUsdM.toFixed(0)}M/yr</strong>).`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${Math.round(r.nKt)} kt</b><span>Nitrogen (N) / yr</span></div><div class="kpi"><b>${Math.round(r.pKt)} kt</b><span>Phosphate (P₂O₅)</span></div><div class="kpi"><b>${r.nEnergyPj.toFixed(1)} PJ</b><span>Haber-Bosch energy</span></div><div class="kpi bad"><b>$${r.nCostUsdM.toFixed(0)}M</b><span>Annual N cost equiv.</span></div>`;
+const rows=[['Nitrogen (N)',r.nKt,COL.terra],['Phosphate (P₂O₅)',r.pKt,COL.indigo],['Potash (K₂O)',r.kKt,COL.teal]],W=680,H=160,sx=scale(0,360,155,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach(([l,v,c],i)=>{const y=18+i*42;text(g,146,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:155,y:y+4,width:Math.max(3,sx(v)-155),height:22,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`${Math.round(v)} kt/yr`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Nutrient</th><th class="num">kt / yr</th><th class="num">kg / ha (2.5M ha)</th></tr></thead><tbody><tr><td>Nitrogen (N)</td><td class="num">${Math.round(r.nKt)}</td><td class="num">${r.nKgPerHa.toFixed(0)}</td></tr><tr><td>Phosphate (P₂O₅)</td><td class="num">${Math.round(r.pKt)}</td><td class="num">${(r.pKt*1e6/2.5e6).toFixed(0)}</td></tr><tr><td>Potash (K₂O)</td><td class="num">${Math.round(r.kKt)}</td><td class="num">${(r.kKt*1e6/2.5e6).toFixed(0)}</td></tr></tbody>`;
+</script></body></html>

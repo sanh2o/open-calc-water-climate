@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Mexico City Subsidence Pump Clock</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Gradient Loss Lab</div><h1>Adjust subsidence rate &amp; storm runoff volume</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Subsidence rate (cm/yr) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="2" max="40" step="1" value="25"></div>
+<div class="ctl"><label>Horizon (years) <span class="v" id="l-y"></span></label><input id="r-y" type="range" min="5" max="50" step="5" value="20"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Drop vs. 5 m sewer-gradient reference</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'CDMX Subsidence Clock', brandSub: 'Sinking Into Sewer Slopes', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { sinkStats } from './js/model.js';
+const rc=document.getElementById('r-c'),ry=document.getElementById('r-y');
+function render(){const c=+rc.value,y=+ry.value,r=sinkStats({cm_yr:c},{years:y});document.getElementById('l-c').textContent=`${c} cm/yr`;document.getElementById('l-y').textContent=`${y} yrs`;
+document.getElementById('ck').innerHTML=`<div class="kpi bad"><b>${r.dropM.toFixed(1)} m</b><span>Total drop</span></div><div class="kpi warn"><b>${r.yrsToDrop5m.toFixed(1)} yrs</b><span>Clock to 5 m</span></div><div class="kpi"><b>${r.extraGwh.toFixed(2)} GWh</b><span>Extra storm pump</span></div><div class="kpi"><b>${c} cm/yr</b><span>Annual rate</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=100,sx=scale(0,Math.max(8,r.dropM)*1.2,135,W-50),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+svg('line',{x1:sx(5),x2:sx(5),y1:10,y2:80,stroke:COL.terra,'stroke-dasharray':'4,3','stroke-width':2},g);
+text(g,127,50,'Total drop',{'text-anchor':'end','font-size':12});svg('rect',{x:135,y:34,width:Math.max(3,sx(r.dropM)-135),height:24,rx:3,fill:r.dropM>=5?COL.terra:COL.teal},g);text(g,sx(r.dropM)+6,51,`${r.dropM.toFixed(1)} m`,{class:'lbl'});}
+[rc,ry].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

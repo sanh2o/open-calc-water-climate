@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lightning Deaths per Flash</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #121 · Hazard vs. Exposure</div><h1>Why does lightning kill more Indians per flash than Americans?</h1><p class="thesis" id="thesis-lg">Loading...</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Deaths per million lightning flashes</h3><div id="chart-lg"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Region table</h3><a class="small" href="calculator.html">Simulate shelter impact →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { flashMetrics } from './js/model.js';
+renderChrome({ brandMain: 'Lightning Deaths / Flash', brandSub: 'Exposure vs. storm count', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Shelter Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative NCRB/NASA magnitudes</span><span>MIT License</span>' });
+const data = await (await fetch('./data/lightning.json')).json();
+const rows = flashMetrics(data.regions), mult = rows[0].deathsPerMFlashes / rows[3].deathsPerMFlashes;
+document.getElementById('thesis-lg').innerHTML = `India suffers <strong>${rows[0].deathsPerMFlashes.toFixed(0)} deaths/M flashes vs. ${rows[3].deathsPerMFlashes.toFixed(2)} in the US (${Math.round(mult)}×)</strong> — outdoor exposure, not storm count, sets the toll.`;
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi bad"><b>${rows[1].deathsPerMFlashes.toFixed(0)}</b><span>Eastern belt / M</span></div><div class="kpi warn"><b>${rows[0].deathsPerMFlashes.toFixed(0)}</b><span>All-India / M</span></div><div class="kpi good"><b>${rows[3].deathsPerMFlashes.toFixed(2)}</b><span>US ref. / M</span></div><div class="kpi bad"><b>${Math.round(mult)}×</b><span>Gap</span></div>`;
+const W = 680, H = 195, sx = scale(0, 315, 200, W-65), g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-lg'));
+rows.forEach((r, i) => { const y = 20 + i*40; text(g, 192, y+18, r.name, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:200,y:y+4,width:Math.max(3,sx(r.deathsPerMFlashes)-200),height:21,rx:3,fill:r.id==='usa'?COL.sage:COL.terra},g); text(g, sx(r.deathsPerMFlashes)+6, y+18, `${r.deathsPerMFlashes.toFixed(1)}`, {class:'lbl'}); hover(b, `<b>${r.name}</b>`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Region</th><th class="num">Deaths</th><th class="num">Flashes</th><th class="num">/ M</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.name}</td><td class="num">${r.deaths_yr}</td><td class="num">${r.flashes_m_yr}M</td><td class="num">${r.deathsPerMFlashes.toFixed(1)}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

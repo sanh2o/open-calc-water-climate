@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sapling Survival Math</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #118 · Afforestation vs. Satellite Canopy</div><h1>Do record tree-planting drives show up in forest surveys?</h1><p class="thesis" id="thesis-sp">Converting 100M saplings into mature canopy km²...</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Implied mature canopy from 100M saplings by 5-yr survival (km²)</h3><div id="chart-sp"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Survival-rate conversion table</h3><a class="small" href="calculator.html">Simulate observed canopy → implied survival →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { summarizeRates } from './js/model.js';
+renderChrome({ brandMain: 'Sapling Survival Math', brandSub: '100M saplings → canopy km²', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Survival Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>1,100 trees/ha afforestation math</span><span>MIT License</span>' });
+const data = await (await fetch('./data/saplings.json')).json();
+const rows = summarizeRates(data);
+document.getElementById('thesis-sp').innerHTML = `At 1,100 trees/ha, <strong>100 million saplings</strong> translate into just <strong>${rows[0].areaKm2.toFixed(0)} km² at 10% survival</strong> vs. <strong>${rows[4].areaKm2.toFixed(0)} km² at 70%</strong>. Without multi-year watering &amp; fencing, headline sapling counts vanish before satellites see a canopy.`;
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi bad"><b>${rows[0].areaKm2.toFixed(0)} km²</b><span>10% survival (9.1M alive)</span></div><div class="kpi warn"><b>${rows[2].areaKm2.toFixed(0)} km²</b><span>40% survival</span></div><div class="kpi good"><b>${rows[4].areaKm2.toFixed(0)} km²</b><span>70% survival</span></div><div class="kpi"><b>1,100 / ha</b><span>Planting density</span></div>`;
+const W = 680, H = 220, sx = scale(0, 740, 125, W-65), g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-sp'));
+rows.forEach((r, i) => { const y = 20 + i*36; text(g, 118, y+17, `${r.survivalPct.toFixed(0)}% survive`, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:125,y:y+3,width:sx(r.areaKm2)-125,height:20,rx:3,fill:r.survivalPct<30?COL.terra:(r.survivalPct>=55?COL.sage:COL.indigo)},g); text(g, sx(r.areaKm2)+6, y+17, `${r.areaKm2.toFixed(0)} km² (${r.districtSharePct.toFixed(1)}% dist.)`, {class:'lbl'}); hover(b, `<b>${r.survivalPct}% survival</b><br>${r.survivorsM.toFixed(0)}M surviving trees`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Survival</th><th class="num">Alive</th><th class="num">Canopy km²</th><th class="num">District %</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.survivalPct.toFixed(0)}%</td><td class="num">${r.survivorsM.toFixed(0)}M</td><td class="num">${r.areaKm2.toFixed(0)}</td><td class="num">${r.districtSharePct.toFixed(1)}%</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

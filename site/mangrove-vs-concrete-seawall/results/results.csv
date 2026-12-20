@@ -1,0 +1,4 @@
+density,k_per_m,cut_at_200m_pct,width_for_70pct_m
+sparse,0.0025,39.3,482
+moderate,0.005,63.2,241
+dense,0.009,83.5,134

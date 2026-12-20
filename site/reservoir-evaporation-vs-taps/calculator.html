@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cover Lab · Evaporation vs. Taps</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Floating-Solar Simulator</div><h1>Adjust reservoir surface coverage (%)</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Floating PV cover (%) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="1" max="30" step="1" value="10"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Water saved vs. urban tap demand (bcm/yr)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { evapVsTaps } from './js/model.js';
+renderChrome({ brandMain: 'Evaporation vs. Taps', brandSub: 'Sky loss × floating solar', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Cover Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/evap.json')).json();
+const rc = document.getElementById('r-c');
+function render() {
+  const c = +rc.value / 100, r = evapVsTaps(data, { coverPct: c });
+  document.getElementById('l-c').textContent = `${rc.value}%`;
+  history.replaceState(null, '', `?${new URLSearchParams({ cover: rc.value })}`);
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi good"><b>${r.savedBcmYr.toFixed(2)} bcm</b><span>Water saved/yr</span></div><div class="kpi"><b>${Math.round(r.savedPeopleM)}M</b><span>People equiv.</span></div><div class="kpi warn"><b>${Math.round(r.floatSolarGw)} GW</b><span>Floating solar PV</span></div><div class="kpi"><b>${((r.savedBcmYr/r.urbanBcmYr)*100).toFixed(0)}%</b><span>Of urban tap use</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 120, sx = scale(0, 28, 145, W-55);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Water saved', r.savedBcmYr, COL.sage], ['Urban taps', r.urbanBcmYr, COL.indigo]].forEach(([lbl, v, col], i) => { const y = 18 + i*42; text(g, 138, y+18, lbl, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:145,y:y+4,width:sx(v)-145,height:22,rx:3,fill:col},g); text(g, sx(v)+6, y+19, `${v.toFixed(1)} bcm`, {class:'lbl'}); });
+}
+rc.addEventListener('input', render);
+render();
+</script></body></html>

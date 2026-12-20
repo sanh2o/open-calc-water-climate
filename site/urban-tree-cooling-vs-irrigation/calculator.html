@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Urban Tree Cooling vs. Irrigation Power</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Net Energy Lab</div><h1>Adjust irrigation energy &amp; AC shade savings</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Irrigation energy (kWh/m³) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="0.5" max="15" step="0.5" value="4.5"></div>
+<div class="ctl"><label>Annual water (m³/tree) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="4" max="50" step="2" value="36"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Shade gain (280 kWh) vs. watering energy</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Tree Cooling vs Water', brandSub: 'AC kWh Saved vs Pump Energy', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { treeBalance } from './js/model.js';
+const rw=document.getElementById('r-w'),rm=document.getElementById('r-m');
+function render(){const wk=+rw.value,m=+rm.value,r=treeBalance({ac_saved_kwh:280,irr_m3:m},{waterKwhM3:wk});document.getElementById('l-w').textContent=`${wk.toFixed(1)}`;document.getElementById('l-m').textContent=`${m} m³`;
+document.getElementById('ck').innerHTML=`<div class="kpi good"><b>280 kWh</b><span>Shade saved</span></div><div class="kpi warn"><b>${r.irrKwh.toFixed(0)} kWh</b><span>Irrigation cost</span></div><div class="kpi ${r.netKwh>=0?'good':'bad'}"><b>${r.netKwh>=0?'+':''}${r.netKwh.toFixed(0)} kWh</b><span>Net balance</span></div><div class="kpi"><b>${r.ratio.toFixed(2)}×</b><span>Return ratio</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,Math.max(300,r.irrKwh)*1.15,130,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Shade saved',280,COL.teal],['Water power',r.irrKwh,r.irrKwh>280?COL.terra:COL.ochre]].forEach(([l,v,c],i)=>{const y=20+i*44;text(g,122,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:y+4,width:Math.max(3,sx(v)-130),height:22,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`${v.toFixed(0)} kWh`,{class:'lbl'});});}
+[rw,rm].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

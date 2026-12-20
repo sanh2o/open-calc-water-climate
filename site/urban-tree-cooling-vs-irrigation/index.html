@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Urban Tree Cooling vs. Irrigation Power</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #219 · Urban Microclimate · Original (US/IN/SA/AU)</div><h1>Does watering a city tree save more electricity (via shade) than it costs to pump?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>AC electricity saved vs. irrigation power (kWh / tree / yr)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Climate energy balance</h3><a class="small" href="calculator.html">Test desal intensity →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Tree Cooling vs Water', brandSub: 'AC kWh Saved vs Pump Energy', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { treeBalance } from './js/model.js';
+const data = await (await fetch('./data/trees.json')).json();
+const rows=data.climates.map(c=>treeBalance(c));
+document.getElementById('thesis').innerHTML = `Shade beats irrigation energy in all 4 baseline cities — from <strong>${rows[0].ratio.toFixed(0)}× return in Bengaluru</strong> down to <strong>${rows[3].ratio.toFixed(2)}× in SWRO-irrigated Riyadh</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].ratio.toFixed(0)}×</b><span>Bengaluru payback</span></div><div class="kpi good"><b>+${rows[1].netKwh.toFixed(0)} kWh</b><span>Delhi net / tree</span></div><div class="kpi good"><b>+${rows[2].netKwh.toFixed(0)} kWh</b><span>Phoenix net / tree</span></div><div class="kpi warn"><b>${rows[3].ratio.toFixed(2)}×</b><span>Riyadh SWRO ratio</span></div>`;
+const W=680,H=190,sx=scale(0,310,185,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=14+i*42;text(g,176,y+18,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:185,y:y+2,width:Math.max(3,sx(r.ac_saved_kwh)-185),height:12,rx:2,fill:COL.teal},g);svg('rect',{x:185,y:y+16,width:Math.max(2,sx(r.irrKwh)-185),height:12,rx:2,fill:COL.terra},g);text(g,sx(r.ac_saved_kwh)+6,y+13,`+${r.netKwh.toFixed(0)} net kWh`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>City</th><th class="num">AC Saved</th><th class="num">Irrig. kWh</th><th class="num">Net kWh</th><th class="num">Ratio</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.ac_saved_kwh}</td><td class="num">${r.irrKwh.toFixed(1)}</td><td class="num">+${r.netKwh.toFixed(1)}</td><td class="num">${r.ratio.toFixed(1)}×</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

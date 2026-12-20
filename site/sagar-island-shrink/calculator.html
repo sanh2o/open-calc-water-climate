@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Retreat Lab · Sagar Island</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Shoreline Retreat Projection</div><h1>Pick a target year and sea-level acceleration factor</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Target year <span class="v" id="l-y"></span></label><input id="r-y" type="range" min="2030" max="2080" step="5" value="2050"></div>
+<div class="ctl"><label>Erosion accel. mult. <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="0.8" max="2.5" step="0.1" value="1.0"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Island area remaining vs. 1975 (km²)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { projectArea } from './js/model.js';
+renderChrome({ brandMain: 'Sagar Island Shrink', brandSub: '1975–2025 delta erosion', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Retreat Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/sagar.json')).json();
+const ry = document.getElementById('r-y'), rm = document.getElementById('r-m');
+function render() {
+  const y = +ry.value, m = +rm.value, p = projectArea(data.obs, y, { accelMult: m });
+  document.getElementById('l-y').textContent = String(y); document.getElementById('l-m').textContent = `${m.toFixed(1)}×`;
+  history.replaceState(null, '', `?${new URLSearchParams({ y: String(y), m: String(m) })}`);
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi bad"><b>${p.area.toFixed(1)} km²</b><span>Area in ${y}</span></div><div class="kpi warn"><b>−${p.lostSince2025.toFixed(1)} km²</b><span>Lost after 2025</span></div><div class="kpi"><b>−${Math.abs(p.haPerYr*m).toFixed(0)} ha/yr</b><span>Retreat rate</span></div><div class="kpi"><b>${((1-p.area/286)*100).toFixed(1)}%</b><span>Lost vs. 1975</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 155, sx = scale(0, 300, 110, W-55);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['1975 area', 286, COL.sage], ['2025 area', 230.5, COL.indigo], [`${y} proj.`, p.area, COL.terra]].forEach(([lbl, v, col], i) => { const yy = 16 + i*40; text(g, 102, yy+18, lbl, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:110,y:yy+4,width:Math.max(3,sx(v)-110),height:22,rx:3,fill:col},g); text(g, sx(v)+5, yy+19, `${v.toFixed(1)} km²`, {class:'lbl'}); });
+}
+[ry, rm].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

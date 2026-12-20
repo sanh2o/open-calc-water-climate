@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ogallala Aquifer Depletion Clock</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #217 · Groundwater Clock · Original (US)</div><h1>How many harvests remain in the Ogallala Aquifer under current pumping?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Years until 9 m minimum irrigation thickness (capped @ 100 yrs visually for scale)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Sub-region breakdown</h3><a class="small" href="calculator.html">Slide pumping cut &amp; floor →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Ogallala Clock', brandSub: 'Saturated Thickness by Zone', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { harvestsLeft } from './js/model.js';
+const data = await (await fetch('./data/ogallala.json')).json();
+const rows=data.zones.map(z=>harvestsLeft(z,{minViableM:data.min_viable_m}));
+document.getElementById('thesis').innerHTML = `One aquifer, three futures: <strong>Nebraska (~${Math.round(rows[0].yrsLeft)} yrs)</strong> vs <strong>Western Kansas (${rows[1].yrsLeft.toFixed(1)} yrs)</strong> vs <strong>Texas Panhandle (${rows[2].yrsLeft.toFixed(1)} yrs)</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${Math.round(rows[0].yrsLeft)} yrs</b><span>Nebraska (North)</span></div><div class="kpi warn"><b>${rows[1].yrsLeft.toFixed(1)} yrs</b><span>W. Kansas (Central)</span></div><div class="kpi bad"><b>${rows[2].yrsLeft.toFixed(1)} yrs</b><span>TX Panhandle (South)</span></div><div class="kpi"><b>9 m</b><span>Min viable floor</span></div>`;
+const W=680,H=165,sx=scale(0,110,200,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=18+i*44,v=Math.min(100,r.yrsLeft);text(g,192,y+18,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:200,y:y+4,width:Math.max(3,sx(v)-200),height:22,rx:3,fill:r.yrsLeft<25?COL.terra:r.yrsLeft<60?COL.ochre:COL.teal},g);text(g,sx(v)+6,y+19,`${Math.round(r.yrsLeft)} yrs`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Zone</th><th class="num">Thick (m)</th><th class="num">Usable</th><th class="num">Drop/yr</th><th class="num">Harvests</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.thick_m}</td><td class="num">${r.usableM.toFixed(0)} m</td><td class="num">${r.drop_m_yr} m</td><td class="num">${Math.round(r.yrsLeft)}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Gulf Desalination Oil per Tap</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Desal Energy Lab</div><h1>Switch thermal MSF vs. reverse osmosis</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Energy intensity (kWh/m³) <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="3" max="20" step="0.5" value="3.5"></div>
+<div class="ctl"><label>Demand (LPCD) <span class="v" id="l-l"></span></label><input id="r-l" type="range" min="150" max="550" step="25" value="400"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Barrels oil-eq / person / year</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Gulf Desalination Audit', brandSub: 'Barrels of Oil per City', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { desalOil } from './js/model.js';
+const data = await (await fetch('./data/desal.json')).json();
+const re=document.getElementById('r-e'),rl=document.getElementById('r-l');
+function render(){const e=+re.value,l=+rl.value,r=desalOil(data,e,{lpcd:l});document.getElementById('l-e').textContent=`${e.toFixed(1)} kWh/m³`;document.getElementById('l-l').textContent=`${l} LPCD`;
+document.getElementById('ck').innerHTML=`<div class="kpi warn"><b>${r.boeYrM.toFixed(2)}M</b><span>Barrels / yr</span></div><div class="kpi"><b>${r.boePerPersonYr.toFixed(2)}</b><span>bbl / person / yr</span></div><div class="kpi"><b>${r.kwhPerPersonDay.toFixed(1)} kWh</b><span>/ person / day</span></div><div class="kpi"><b>${Math.round(r.gwhYr).toLocaleString()}</b><span>GWh / yr</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=90,sx=scale(0,7,140,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+text(g,132,48,'Selected',{'text-anchor':'end','font-size':12});svg('rect',{x:140,y:32,width:Math.max(3,sx(r.boePerPersonYr)-140),height:24,rx:3,fill:r.boePerPersonYr>2?COL.terra:COL.teal},g);text(g,sx(r.boePerPersonYr)+6,49,`${r.boePerPersonYr.toFixed(2)} bbl/person/yr`,{class:'lbl'});}
+[re,rl].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

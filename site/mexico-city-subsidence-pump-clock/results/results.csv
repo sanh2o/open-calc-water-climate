@@ -1,0 +1,5 @@
+zone,cm_yr,drop_20yr_m,yrs_to_5m,extra_gwh_storm
+west,2,0.40,250.0,0.04
+centro,10,2.00,50.0,0.21
+iztapalapa,22,4.40,22.7,0.46
+texcoco,35,7.00,14.3,0.73

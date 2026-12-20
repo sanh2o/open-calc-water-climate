@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BC Glacier Peak Water</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #119 · Alpine Hydrology</div><h1>When do BC’s glaciers pass “peak water”?</h1><p class="thesis" id="thesis-bc">Loading basin meltwater hump curves...</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Glacial meltwater runoff curve (2000–2100)</h3><div id="chart-bc"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Peak-water transition</h3><a class="small" href="calculator.html">Inspect any year (2000–2100) →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { meltCurve, summarizeBasins } from './js/model.js';
+renderChrome({ brandMain: 'BC Glacier Peak Water', brandSub: '4 river basins · 2000–2100', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Year Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative Clarke-style curves</span><span>MIT License</span>' });
+const data = await (await fetch('./data/glaciers.json')).json();
+const r60 = summarizeBasins(data.basins, 2060), r100 = summarizeBasins(data.basins, 2100);
+document.getElementById('thesis-bc').innerHTML = `Warming glaciers temporarily boost summer flow before dropping permanently: basins crest between <strong>2019 (Peace)</strong> and <strong>2036 (Coast)</strong>, then fall <strong>${Math.round(Math.min(...r100.map(r=>r.dropFromPeakPct)))}%–${Math.round(Math.max(...r100.map(r=>r.dropFromPeakPct)))}%</strong> by 2100.`;
+document.getElementById('hero-kpis').innerHTML = r60.map((r) => `<div class="kpi ${r.peak_year<=2025?'bad':'warn'}"><b>${r.peak_year}</b><span>${r.name.split(' ')[0]} peak year</span></div>`).join('');
+const W = 680, H = 225, sx = scale(2000, 2100, 50, W-25), sy = scale(20, 125, H-32, 16), g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-bc'));
+const cols = [COL.indigo, COL.terra, '#7a5a8a', COL.sage];
+data.basins.forEach((b, bi) => { const pts = []; for (let y = 2000; y <= 2100; y += 5) pts.push(`${y===2000?'M':'L'}${sx(y).toFixed(1)},${sy(meltCurve(b, y)).toFixed(1)}`); svg('path', { d: pts.join(' '), fill: 'none', stroke: cols[bi], 'stroke-width': 2.4 }, g); const c = svg('circle', { cx: sx(b.peak_year), cy: sy(b.peak_idx), r: 4.5, fill: cols[bi] }, g); hover(c, `<b>${b.name}</b><br>Peak: ${b.peak_year}`); });
+[2000,2020,2040,2060,2080,2100].forEach((y) => text(g, sx(y), H-12, String(y), {'text-anchor':'middle','font-size':10}));
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Basin</th><th class="num">Peak Yr</th><th class="num">2060</th><th class="num">2100</th><th class="num">Drop</th></tr></thead><tbody>` + r60.map((r, i) => `<tr><td>${r.name}</td><td class="num">${r.peak_year}</td><td class="num">${r.val.toFixed(1)}</td><td class="num">${r100[i].val.toFixed(1)}</td><td class="num">−${r100[i].dropFromPeakPct.toFixed(0)}%</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ice-Road Season Shrink</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #126 · Northern Infrastructure Clock</div><h1>Is the NWT’s diamond-mine ice road losing its viable season?</h1><p class="thesis" id="thesis-ir">Fitting linear winter-road season trend...</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Open operating days vs. 40-day minimum viable window</h3><div id="chart-ir"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Historical season snapshots</h3><a class="small" href="calculator.html">Simulate warming acceleration →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { crossingYear } from './js/model.js';
+renderChrome({ brandMain: 'Ice-Road Season Clock', brandSub: 'NWT Tibbitt–Contwoyto', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Clock Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative winter-road series</span><span>MIT License</span>' });
+const data = await (await fetch('./data/iceroad.json')).json();
+const c = crossingYear(data.obs, data.min_viable_days);
+const c15 = crossingYear(data.obs, data.min_viable_days, { accelMult: 1.5 });
+document.getElementById('thesis-ir').innerHTML = `Operating days shrank from <strong>68 d (1995) → 45 d (2024)</strong> at <strong>${c.daysPerDecade.toFixed(1)} days/decade</strong>. On a straight trend, the road drops under <strong>40 viable freight days around ~${c.viableCrossingYear}</strong> (or <strong>~${c15.viableCrossingYear}</strong> at 1.5× warming).`;
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi good"><b>68 d</b><span>1995 season length</span></div><div class="kpi warn"><b>45 d</b><span>2024 season length</span></div><div class="kpi bad"><b>${c.daysPerDecade.toFixed(1)} d/dec</b><span>Linear shrink rate</span></div><div class="kpi bad"><b>~${c.viableCrossingYear}</b><span>40-day viable clock</span></div>`;
+const W = 680, H = 220, sx = scale(1993, 2026, 50, W-30), sy = scale(35, 74, H-32, 16), g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-ir'));
+svg('line', { x1: 50, x2: W-30, y1: sy(40), y2: sy(40), stroke: COL.terra, 'stroke-dasharray': '4,3', 'stroke-width': 2 }, g);
+text(g, W-34, sy(40)-5, '40-day minimum', {'text-anchor':'end','font-size':10, fill: COL.terra});
+const lineD = data.obs.map((o, i) => `${i===0?'M':'L'}${sx(o.year).toFixed(1)},${sy(o.days).toFixed(1)}`).join(' ');
+svg('path', { d: lineD, fill: 'none', stroke: COL.indigo, 'stroke-width': 2.5 }, g);
+data.obs.forEach((o) => { const pt = svg('circle', { cx: sx(o.year), cy: sy(o.days), r: 4.5, fill: o.days<50?COL.terra:COL.indigo }, g); text(g, sx(o.year), H-12, String(o.year), {'text-anchor':'middle','font-size':10}); hover(pt, `<b>${o.year}</b><br>${o.days} open days`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Year</th><th class="num">Open Days</th></tr></thead><tbody>` + data.obs.map((o) => `<tr><td>${o.year}</td><td class="num">${o.days} d</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

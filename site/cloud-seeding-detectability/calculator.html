@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power Lab · Cloud Seeding</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Sample-Size Calculator</div><h1>Adjust rainfall noise (CV) and target % boost</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Claimed rain boost (%) <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="0.05" max="0.40" step="0.05" value="0.10"></div>
+<div class="ctl"><label>Natural CV (σ/μ) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="0.4" max="1.4" step="0.1" value="0.9"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Clouds needed vs. 100-cloud trial (log scale)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { requiredPairs } from './js/model.js';
+renderChrome({ brandMain: 'Cloud-Seeding Power', brandSub: '1/δ² detectability wall', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Power Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM stats</span>' });
+const re = document.getElementById('r-e'), rc = document.getElementById('r-c');
+function render() {
+  const e = +re.value, cv = +rc.value, r = requiredPairs(e, cv);
+  document.getElementById('l-e').textContent = `+${Math.round(e*100)}%`; document.getElementById('l-c').textContent = cv.toFixed(1);
+  history.replaceState(null, '', `?${new URLSearchParams({ e: String(e), cv: String(cv) })}`);
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi bad"><b>${r.totalClouds.toLocaleString()}</b><span>Total clouds needed</span></div><div class="kpi"><b>${r.nPerArm.toLocaleString()}</b><span>Per arm</span></div><div class="kpi warn"><b>${(r.totalClouds/100).toFixed(1)}×</b><span>vs. 100-cloud trial</span></div><div class="kpi"><b>80%</b><span>Statistical power</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 120, sx = scale(1.5, 4.5, 145, W-60);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Required (80%)', r.totalClouds, COL.terra], ['Typical trial', 100, COL.sage]].forEach(([lbl, v, col], i) => { const y = 18 + i*42, lv = Math.log10(Math.max(40, v)); text(g, 138, y+18, lbl, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:145,y:y+4,width:sx(lv)-145,height:22,rx:3,fill:col},g); text(g, sx(lv)+6, y+19, v.toLocaleString(), {class:'lbl'}); });
+}
+[re, rc].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

@@ -1,0 +1,1 @@
+{"schema":"cloud-seeding-detectability-v1","sources":{"basis":"Exact two-sample statistical-power formula n = 2\u00b7(z_\u03b1/2 + z_\u03b2)\u00b2\u00b7CV\u00b2 / \u03b4\u00b2 (\u03b1=0.05, power=80%, z-sum=2.80) for detecting extra convective rainfall above natural variability (CV ~0.8\u20131.2)"},"cv_default":0.9,"effects_pct":[0.05,0.1,0.15,0.2,0.3],"typical_trial_n":100}

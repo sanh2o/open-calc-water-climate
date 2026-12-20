@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clock Lab · Ice-Road Season</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Crossing Clock</div><h1>Test minimum viable days &amp; warming acceleration</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Min viable season (d) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="30" max="44" step="1" value="40"></div>
+<div class="ctl"><label>Warming trend mult. <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="0.8" max="2.5" step="0.1" value="1.0"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Years remaining before sub-viable season</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { crossingYear } from './js/model.js';
+renderChrome({ brandMain: 'Ice-Road Season Clock', brandSub: 'NWT Tibbitt–Contwoyto', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Clock Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/iceroad.json')).json();
+const rd = document.getElementById('r-d'), rm = document.getElementById('r-m');
+function render() {
+  const mv = +rd.value, am = +rm.value, c = crossingYear(data.obs, mv, { accelMult: am });
+  document.getElementById('l-d').textContent = `${mv} d`; document.getElementById('l-m').textContent = `${am.toFixed(1)}×`;
+  history.replaceState(null, '', `?${new URLSearchParams({ mv: String(mv), am: String(am) })}`);
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi bad"><b>~${c.viableCrossingYear}</b><span>Crossing year</span></div><div class="kpi warn"><b>${c.yrsLeft.toFixed(1)} yrs</b><span>Remaining past 2024</span></div><div class="kpi"><b>${(c.effSlope*10).toFixed(1)} d/dec</b><span>Effective rate</span></div><div class="kpi"><b>${mv} d</b><span>Viable floor</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 120, sx = scale(0, 30, 145, W-50);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Selected trend', Math.min(30, c.yrsLeft), COL.terra], ['1× linear ref.', Math.min(30, crossingYear(data.obs, mv).yrsLeft), COL.indigo]].forEach(([lbl, v, col], i) => { const y = 18 + i*42; text(g, 138, y+18, lbl, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:145,y:y+4,width:Math.max(3,sx(v)-145),height:22,rx:3,fill:col},g); text(g, sx(v)+6, y+19, `${v.toFixed(1)} yrs`, {class:'lbl'}); });
+}
+[rd, rm].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

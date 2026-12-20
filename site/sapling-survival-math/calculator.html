@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Survival Lab · Sapling Math</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Reverse Satellite Audit</div><h1>Adjust saplings planted (M) and observed canopy gain (km²)</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Saplings planted (M) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="10" max="350" step="10" value="100"></div>
+<div class="ctl"><label>Observed canopy gain (km²) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="10" max="800" step="10" value="180"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Implied survival rate vs. 70% forestry target (%)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Sapling Survival Math', brandSub: '100M saplings → canopy km²', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Survival Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const rs = document.getElementById('r-s'), rc = document.getElementById('r-c');
+function render() {
+  const sM = +rs.value, km2 = +rc.value;
+  const maxKm2 = (sM * 1e6) / (1100 * 100);
+  const impliedSurv = Math.min(100, (km2 / maxKm2) * 100);
+  document.getElementById('l-s').textContent = `${sM}M`; document.getElementById('l-c').textContent = `${km2} km²`;
+  history.replaceState(null, '', `?${new URLSearchParams({ s: String(sM), km2: String(km2) })}`);
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi ${impliedSurv>=50?'good':'bad'}"><b>${impliedSurv.toFixed(1)}%</b><span>Implied survival</span></div><div class="kpi"><b>${maxKm2.toFixed(0)} km²</b><span>100% survival ceiling</span></div><div class="kpi warn"><b>${km2} km²</b><span>Observed canopy</span></div><div class="kpi"><b>${sM}M</b><span>Saplings claimed</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 120, sx = scale(0, 105, 145, W-50);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Implied survival', impliedSurv, impliedSurv>=50?COL.sage:COL.terra], ['70% target', 70, COL.indigo]].forEach(([lbl, v, col], i) => { const y = 18 + i*42; text(g, 138, y+18, lbl, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:145,y:y+4,width:Math.max(3,sx(v)-145),height:22,rx:3,fill:col},g); text(g, sx(v)+5, y+19, `${v.toFixed(1)}%`, {class:'lbl'}); });
+}
+[rs, rc].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

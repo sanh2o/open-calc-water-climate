@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cloud-Seeding Detectability</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #116 · Statistical Power Ceiling</div><h1>Could anyone even detect extra rain from cloud seeding?</h1><p class="thesis" id="thesis-cs">Computing required randomized clouds at 80% power...</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Total randomized clouds needed (80% power, α=0.05, CV=0.90)</h3><div id="chart-cs"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Inverse-square sample wall (1/δ²)</h3><a class="small" href="calculator.html">Simulate rain noise (CV) &amp; effect size →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { summarizeEffects } from './js/model.js';
+renderChrome({ brandMain: 'Cloud-Seeding Power', brandSub: '1/δ² detectability wall', repo: 'https://github.com/sanh2o/open-calc-water-climate', tabs: [['home','index.html','Overview'],['calc','calculator.html','Power Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Exact two-sample z-test power</span><span>MIT License</span>' });
+const data = await (await fetch('./data/power.json')).json();
+const rows = summarizeEffects(data.effects_pct, data.cv_default);
+document.getElementById('thesis-cs').innerHTML = `Natural convective rainfall is wildly noisy (<strong>CV = 0.90</strong>). Detecting a claimed <strong>+10% boost</strong> requires <strong>${rows[1].totalClouds.toLocaleString()} randomized clouds</strong> — <strong>${Math.round(rows[1].totalClouds/data.typical_trial_n)}× more</strong> than typical ~100-cloud field trials.`;
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi bad"><b>${rows[0].totalClouds.toLocaleString()}</b><span>Clouds for +5% boost</span></div><div class="kpi bad"><b>${rows[1].totalClouds.toLocaleString()}</b><span>Clouds for +10% boost</span></div><div class="kpi warn"><b>${rows[3].totalClouds.toLocaleString()}</b><span>Clouds for +20% boost</span></div><div class="kpi"><b>~100</b><span>Typical trial size</span></div>`;
+const W = 680, H = 220, sx = scale(2, 4.2, 115, W-75), g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-cs'));
+svg('line', { x1: sx(Math.log10(100)), x2: sx(Math.log10(100)), y1: 8, y2: H-14, stroke: COL.sage, 'stroke-dasharray': '4,3', 'stroke-width': 2 }, g);
+rows.forEach((r, i) => { const y = 20 + i*36, lv = Math.log10(r.totalClouds); text(g, 108, y+17, `+${r.effectPct.toFixed(0)}% rain`, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:115,y:y+3,width:sx(lv)-115,height:20,rx:3,fill:r.totalClouds>1000?COL.terra:COL.indigo},g); text(g, sx(lv)+6, y+17, `${r.totalClouds.toLocaleString()} clouds`, {class:'lbl'}); hover(b, `<b>+${r.effectPct}% effect</b><br>${r.nPerArm.toLocaleString()} per arm`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Effect Size</th><th class="num">Per Arm</th><th class="num">Total Clouds</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>+${r.effectPct.toFixed(0)}% rain</td><td class="num">${r.nPerArm.toLocaleString()}</td><td class="num">${r.totalClouds.toLocaleString()}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

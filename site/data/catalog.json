@@ -1,0 +1,649 @@
+{
+  "schema": "open-calc-theme-v1",
+  "repo": "sanh2o/open-calc-water-climate",
+  "theme": "Water, earth & climate",
+  "title": "Water, Earth & Climate Studies (26)",
+  "count": 26,
+  "studies": [
+    {
+      "num": 113,
+      "slug": "borewell-depth-power-clock",
+      "chunk": 9,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Borewell Depth Power Clock",
+      "question": "How much more electricity does a deeper water table cost farmers' free power?",
+      "hook": "Even without adding a single new pump, falling water tables over 10 years add ₹1,537 cr/yr in ex",
+      "key_stat": "Even without adding a single new pump, falling water tables over 10 years add ₹1,537 cr/yr in extra agricultural electricity subsidy across 4 states (@ ₹6/kWh, 42% pump eff.).",
+      "blurb": "Water-level decline × pumping head × kWh per m³ × irrigated volume · Sources: CGWB well levels, state agricultural power data.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 114,
+      "slug": "bengaluru-lost-lake-storage",
+      "chunk": 9,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Bengaluru Lost Lake Storage",
+      "question": "How much flood storage did Bengaluru lose with its lakes?",
+      "hook": "Losing 76",
+      "key_stat": "Losing 76.0% of historic tank spread (4,800 → 1,150 ha @ 1.8 m buffer depth) erased 65.7 million m³ of flood storage — equivalent to 137% of a 100 mm citywide cloudburst (48.1 Mm³ runoff).",
+      "blurb": "Historic tank areas × typical depth vs present OSM water bodies · Sources: Survey of India historic sheets, OSM, lake registers.",
+      "parent": "GlobalFloodBench",
+      "places": [
+        "IN-KA"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 115,
+      "slug": "ganeshotsav-river-load",
+      "chunk": 9,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Ganeshotsav PoP River Load",
+      "question": "How much plaster of Paris enters a river in one festival?",
+      "hook": "Artificial-tank immersion cuts Pune’s natural-river PoP load by 72% (down to 344 t, 15",
+      "key_stat": "Artificial-tank immersion cuts Pune’s natural-river PoP load by 72% (down to 344 t, 15.6 t/km). By contrast, larger idols and lower tank diversion push Hyderabad to 1217 t (67.6 t/km).",
+      "blurb": "Idol counts × mass by size class, minus artificial-tank share · Sources: Municipal immersion records, CPCB guidelines.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "IN-MH"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 116,
+      "slug": "cloud-seeding-detectability",
+      "chunk": 9,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Cloud-Seeding Detectability",
+      "question": "Could anyone even detect extra rain from cloud seeding?",
+      "hook": "With noisy convective rain (CV = 0",
+      "key_stat": "With noisy convective rain (CV = 0.90), proving a +10% rainfall boost (α=0.05, 80% power) requires 2,541 randomized seeded+control clouds — 25× larger than a typical 100-cloud campaign.",
+      "blurb": "Statistical power: natural variability vs claimed rain increase · Sources: CAIPEEX papers, IMD gridded rain.",
+      "parent": "DroughtInterpLab",
+      "places": [
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 117,
+      "slug": "mumbai-944mm-return-period",
+      "chunk": 9,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Mumbai 944 mm Return Period",
+      "question": "How rare was Mumbai's 944 mm day on 26 July 2005?",
+      "hook": "Under a Gumbel extreme-value model, one single data point (26 July 2005) collapses the implied r",
+      "key_stat": "Under a Gumbel extreme-value model, one single data point (26 July 2005) collapses the implied return period of 944 mm from ~84,437 years down to ~10,077 years — and a +15% warming tail cuts it further to ~1,732 years.",
+      "blurb": "GEV fit on Santacruz daily maxima, with and without 2005 · Sources: IMD station series.",
+      "parent": "GlobalFloodBench",
+      "places": [
+        "IN-MH"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 118,
+      "slug": "sapling-survival-math",
+      "chunk": 9,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Sapling Survival Math",
+      "question": "Do record tree-planting drives show up in the forest survey?",
+      "hook": "Planting 100 million saplings (@ 1,100 trees/ha) creates 91 km² of canopy at 10% survival versus",
+      "key_stat": "Planting 100 million saplings (@ 1,100 trees/ha) creates 91 km² of canopy at 10% survival versus 636 km² at 70% survival — a 7× swing explaining why record single-day drives barely budge forest-survey totals unless post-monsoon watering survives year 3.",
+      "blurb": "Saplings planted × survival rate vs ISFR canopy change by district · Sources: State drive claims, ISFR reports.",
+      "parent": "IndiaGeoHarness",
+      "places": [
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 119,
+      "slug": "bc-glacier-peak-water",
+      "chunk": 10,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "BC Glacier Peak Water",
+      "question": "When do BC's glaciers pass \"peak water\"?",
+      "hook": "Illustrative BC basins crest between 2019 (Peace) and 2036 (Coast Mountains) — followed by 56%–7",
+      "key_stat": "Illustrative BC basins crest between 2019 (Peace) and 2036 (Coast Mountains) — followed by 56%–71% late-summer declines by 2100.",
+      "blurb": "Published glacier-volume projections → meltwater curve by basin · Sources: Clarke et al. projections, BC River Forecast Centre.",
+      "parent": "TeraCanada",
+      "places": [
+        "CA-BC"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 120,
+      "slug": "mumbai-below-high-tide",
+      "chunk": 10,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Mumbai Below High Tide",
+      "question": "How much of Mumbai sits below today's high tide?",
+      "hook": "At today’s +2",
+      "key_stat": "At today’s +2.5 m spring high tide, an illustrative 80 km² (18.3% of Mumbai’s 438 km²) sits at or below water. +0.5 m SLR reaches 144 km² (32.9%); adding a 1.0 m surge hits 226 km² (51.6%).",
+      "blurb": "DEM vs tide-gauge high water, plus sea-level trend · Sources: PSMSL Mumbai (since 1878), Copernicus DEM.",
+      "parent": "IndiaGeoHarness",
+      "places": [
+        "IN-MH"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 121,
+      "slug": "lightning-deaths-per-flash",
+      "chunk": 10,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Lightning Deaths per Flash",
+      "question": "Why does lightning kill more Indians than floods?",
+      "hook": "India suffers 148 deaths/M flashes vs",
+      "key_stat": "India suffers 148 deaths/M flashes vs. 0.83 in the US (177× gap) despite fewer total flashes — outdoor exposure, not storm count, sets the death rate.",
+      "blurb": "Deaths ÷ flash density by state, compared with the US · Sources: NCRB ADSI, NASA LIS/OTD flash climatology.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "IN",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 122,
+      "slug": "monsoon-onset-recompute",
+      "chunk": 10,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Monsoon Onset Recompute",
+      "question": "Can anyone recompute IMD's Kerala monsoon onset date?",
+      "hook": "Applying IMD’s 2006 three-part checklist matches 5/6 illustrative years, flagging borderline 202",
+      "key_stat": "Applying IMD’s 2006 three-part checklist matches 5/6 illustrative years, flagging borderline 2022 (57% stations).",
+      "blurb": "Apply the published 2006 criteria (rain, OLR, wind) to open data · Sources: IMD station rain, NOAA OLR, ERA5 winds.",
+      "parent": "ANS",
+      "places": [
+        "IN"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 123,
+      "slug": "river-sand-city-appetite",
+      "chunk": 10,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "River Sand City Appetite",
+      "question": "How much river sand does one city's building boom eat?",
+      "hook": "4 metros consume 101",
+      "key_stat": "4 metros consume 101.2 Mt/yr sand — 12.9×–16.3× natural replenishment.",
+      "blurb": "Cement use → concrete → sand demand vs river sediment supply · Sources: Cement sales, sediment-yield studies.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 124,
+      "slug": "reservoir-evaporation-vs-taps",
+      "chunk": 10,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Reservoir Evaporation vs. Taps",
+      "question": "Do India's reservoirs lose more water to the sky than cities drink?",
+      "hook": "India’s large reservoirs lose roughly 57",
+      "key_stat": "India’s large reservoirs lose roughly 57.8 billion m³/yr to evaporation — 2.44× more than all urban domestic taps combined (23.7 bcm/yr @ 135 LPCD). Covering just 10% with floating solar saves 4.04 bcm/yr (82M people’s supply) while unlocking 280 GW PV.",
+      "blurb": "Reservoir area × pan evaporation vs urban water supply · Sources: CWC reservoir bulletin, IMD pan data.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 125,
+      "slug": "canada-smoke-days",
+      "chunk": 10,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Canada Wildfire Smoke Days",
+      "question": "How many wildfire-smoke days have Canadian cities gained?",
+      "hook": "Across 5 illustrative Canadian cities (PM2",
+      "key_stat": "Across 5 illustrative Canadian cities (PM2.5 > 25 µg/m³), wildfire smoke jumped 6.9×–14.0× from 2000–2009 to 2020–2025 — turning Edmonton (18.5 d/yr) & Calgary (16.2 d/yr) into a recurring “smoke season.”",
+      "blurb": "Days with PM2.5 above threshold per year, 2000–2026 · Sources: NAPS / AQHI archives.",
+      "parent": "TeraCanada",
+      "places": [
+        "CA"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 126,
+      "slug": "ice-road-season-shrink",
+      "chunk": 10,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Ice-Road Season Shrink",
+      "question": "Is the NWT's diamond-mine ice road open for fewer days?",
+      "hook": "Illustrative Tibbitt–Contwoyto winter-road snapshots dropped from 68 d (1995) → 45 d (2024) (-6",
+      "key_stat": "Illustrative Tibbitt–Contwoyto winter-road snapshots dropped from 68 d (1995) → 45 d (2024) (-6.7 days/decade). At linear trend, seasons dip below the 40-day viable freight threshold around ~2032 (or ~2029 at 1.5× warming pace).",
+      "blurb": "Opening days per year vs freezing degree-days · Sources: Winter-road operator records, ECCC climate.",
+      "parent": "TeraCanada",
+      "places": [
+        "CA-NT"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 127,
+      "slug": "himalayan-glof-exposure",
+      "chunk": 10,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Himalayan GLOF Exposure",
+      "question": "How many Himalayan hydro projects sit downstream of a glacial lake?",
+      "hook": "Across 5 illustrative Indian Himalayan basins, 82 critical glacial lakes sit upstream of 6",
+      "key_stat": "Across 5 illustrative Indian Himalayan basins, 82 critical glacial lakes sit upstream of 6.17 GW (37.4%) of 16.5 GW basin hydro capacity — led by Teesta (60% exposed).",
+      "blurb": "Intersect glacial-lake inventories with dams and flow paths (DEM) · Sources: ICIMOD lake inventory, GRanD/WRIS dams.",
+      "parent": "IndiaGeoHarness",
+      "places": [
+        "IN",
+        "NP",
+        "BT",
+        "PK"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 128,
+      "slug": "sagar-island-shrink",
+      "chunk": 10,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Sagar Island Shrink Audit",
+      "question": "How fast is Ganga Sagar island shrinking?",
+      "hook": "Over 50 years, illustrative snapshots show Sagar Island lost 55",
+      "key_stat": "Over 50 years, illustrative snapshots show Sagar Island lost 55.5 km² (19.4%) — roughly 111 hectares/yr (1.11 km²/yr). Linear continuation drops it to 202.7 km² by 2050.",
+      "blurb": "Landsat shoreline change 1975–2026 · Sources: Landsat / Sentinel-2.",
+      "parent": "IndiaGeoHarness",
+      "places": [
+        "IN-WB"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 211,
+      "slug": "aswan-nile-silt-vs-fertiliser",
+      "chunk": 12,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Aswan Nile Silt vs. Fertiliser",
+      "question": "How much synthetic fertiliser replaced the Nile silt trapped behind Aswan?",
+      "hook": "Historically, 120 Mt/yr of Nile flood silt carried roughly 144 kt N, 300 kt P₂O₅, and 120 kt K₂O",
+      "key_stat": "Historically, 120 Mt/yr of Nile flood silt carried roughly 144 kt N, 300 kt P₂O₅, and 120 kt K₂O (564 kt total nutrients/yr). Replacing just the nitrogen synthetically requires 5.8 PJ/yr of Haber-Bosch gas energy (~$137M/yr at $950/t N, or 58 kg N/ha across 2.5M delta hectares).",
+      "blurb": "[Derivative] Pre-1964 suspended sediment load (N, P, K mass) × delta farmland vs Haber-Bosch fertiliser energy & cost · Sources: FAOSTAT fertiliser, published Nile sediment budgets.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "EG"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 212,
+      "slug": "mexico-city-subsidence-pump-clock",
+      "chunk": 12,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Mexico City Subsidence Pump Clock",
+      "question": "How fast is pumping sinking Mexico City into its own sewer slopes?",
+      "hook": "On the former Lake Texcoco clay bed (35 cm/yr), the ground drops 7",
+      "key_stat": "On the former Lake Texcoco clay bed (35 cm/yr), the ground drops 7.0 m in 20 years — crossing a 5 m sewer-gradient drop in just 14.3 years, versus 50 years in Centro Histórico (10 cm/yr) and 250 years on western bedrock.",
+      "blurb": "[Derivative] Compaction rate (cm/yr) × aquifer drawdown → lost gravity-drainage gradient & extra stormwater pumping kWh · Sources: InSAR published rates, CONAGUA groundwater levels.",
+      "parent": "IndiaGeoHarness",
+      "places": [
+        "MX"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 213,
+      "slug": "atacama-lithium-brine-water",
+      "chunk": 12,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Atacama Lithium Brine Water",
+      "question": "How much water evaporates to make one EV battery's lithium in the Atacama?",
+      "hook": "One 75 kWh EV battery (~40 kg LCE) evaporates ~71,955 L of hypersaline brine — 82× more than its",
+      "key_stat": "One 75 kWh EV battery (~40 kg LCE) evaporates ~71,955 L of hypersaline brine — 82× more than its 879 L freshwater input (which is less than 1/8th of a single pair of cotton jeans). Distinguishing drinkable freshwater from unpotable brine flips the headline.",
+      "blurb": "[Derivative] Brine concentration × evaporation pond area × fresh-water balance vs one 75 kWh LFP/NMC pack · Sources: USGS lithium summaries, Chilean DGA published brine data.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "CL"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 214,
+      "slug": "gulf-desalination-barrels-per-litre",
+      "chunk": 12,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Gulf Desalination Oil per Tap",
+      "question": "How many barrels of oil-equivalent keep a Gulf city's taps running?",
+      "hook": "For a 3",
+      "key_stat": "For a 3.5M-person Gulf city @ 400 LPCD, legacy thermal MSF desalination consumes 15.1 million barrels of oil-equivalent/yr (7.2 kWh/person/day). Switching to modern SWRO cuts that 5.1× down to 2.9M bbl/yr (1.4 kWh/person/day).",
+      "blurb": "[Derivative] Reverse osmosis vs MSF thermal kWh/m³ × municipal LPCD × population → barrels/yr & brine salinity return · Sources: World Bank water, published GCC SWCC/DEWA plant specs.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "AE",
+        "SA"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 215,
+      "slug": "jakarta-seawall-vs-sinking-clock",
+      "chunk": 12,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Jakarta Seawall vs. Sinking Clock",
+      "question": "Can Jakarta build a seawall faster than groundwater extraction sinks the land?",
+      "hook": "In North Jakarta (12 cm/yr sinking), groundwater subsidence drives 96",
+      "key_stat": "In North Jakarta (12 cm/yr sinking), groundwater subsidence drives 96.4% of relative sea-level rise — erasing a 4 m seawall’s freeboard in just 32.1 years (or 19.6 years at 20 cm/yr coastal hotspots), compared with 889 years from global sea-level rise alone.",
+      "blurb": "[Derivative] Subsidence rate (cm/yr) + SLR vs crest freeboard height & wall cost per decade · Sources: Copernicus DEM, published North Jakarta subsidence data.",
+      "parent": "IndiaGeoHarness",
+      "places": [
+        "ID"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 216,
+      "slug": "mangrove-vs-concrete-seawall",
+      "chunk": 12,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Mangrove Belt vs. Concrete Seawall",
+      "question": "How wide must a mangrove belt be to match a concrete seawall?",
+      "hook": "To cut incoming storm-wave height by 70%, a dense mature mangrove forest needs 134 m of coastal",
+      "key_stat": "To cut incoming storm-wave height by 70%, a dense mature mangrove forest needs 134 m of coastal width — versus 241 m for moderate canopy and 482 m for sparse young trees — at roughly 1/27th the build cost of a concrete seawall ($0.45M vs $12M/km).",
+      "blurb": "[Original] Wave-height attenuation curve ($H(x)=H_0 e^{-kx}$) vs concrete crest height, capex/km, and maintenance · Sources: Published wave-attenuation meta-analyses, Sundarbans/USACE.",
+      "parent": "IndiaGeoHarness",
+      "places": [
+        "BD",
+        "IN",
+        "ID",
+        "US"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 217,
+      "slug": "ogallala-aquifer-depletion-clock",
+      "chunk": 12,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Ogallala Aquifer Depletion Clock",
+      "question": "How many harvests remain in the Ogallala Aquifer under current pumping?",
+      "hook": "Averages hide a 48× north-south divide: Nebraska holds ~788 harvests above the 9 m irrigation fl",
+      "key_stat": "Averages hide a 48× north-south divide: Nebraska holds ~788 harvests above the 9 m irrigation floor, while Western Kansas drops to 28.9 years and the Texas Panhandle to just 16.4 years.",
+      "blurb": "[Original] Saturated thickness ÷ annual decline rate by zone (High Plains North vs South) vs crop irrigation depth · Sources: USGS High Plains Water-Level & USDA crop summaries.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "US"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 218,
+      "slug": "urban-pipe-leakage-energy-bill",
+      "chunk": 12,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Urban Pipe Leakage Energy Bill",
+      "question": "How much electricity do cities waste pumping water into leaky ground?",
+      "hook": "At 0",
+      "key_stat": "At 0.65 kWh/m³, Tokyo’s 3% leakage wastes just 29 GWh/yr — while 36%–38% NRW in Johannesburg and a typical Indian metro burns 136–227 GWh/yr ($19–$32M/yr of electricity pushed straight into the soil).",
+      "blurb": "[Original] Non-revenue water % × municipal supply × pumping head (kWh/m³) across Tokyo, London, Cape Town, Indian metros · Sources: IBNET, Ofwat, JICA water utility reports.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "JP",
+        "GB",
+        "IN",
+        "ZA"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 219,
+      "slug": "urban-tree-cooling-vs-irrigation",
+      "chunk": 12,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Urban Tree Cooling vs. Irrigation Power",
+      "question": "Does watering a city tree save more electricity (via shade) than it costs to pump?",
+      "hook": "In rain-fed Bengaluru, one mature shade tree returns 40× its watering electricity (+93 net kWh/y",
+      "key_stat": "In rain-fed Bengaluru, one mature shade tree returns 40× its watering electricity (+93 net kWh/yr). Even in SWRO-desalinated Riyadh, shade beats irrigation energy (1.73×, +118 net kWh/yr) — flipping negative only when irrigation uses legacy thermal desalination (>8 kWh/m³).",
+      "blurb": "[Original] Peak AC kWh saved per mature canopy m² vs annual irrigation litres & pumping/desal kWh by climate zone · Sources: i-Tree lookup curves, FAO ET₀, city tariff rates.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "US",
+        "IN",
+        "SA",
+        "AU"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 220,
+      "slug": "australian-bushfire-insurance-cliff",
+      "chunk": 12,
+      "section": "B",
+      "section_name": "Water, earth & climate",
+      "title": "Bushfire Home Insurance Cliff",
+      "question": "At what annual burn probability does home insurance break household budgets?",
+      "hook": "At a AUD 550k rebuild cost and 1",
+      "key_stat": "At a AUD 550k rebuild cost and 1.45× insurer load, moving from 0.1%/yr metro risk (A$2,398, 2.3% of income) to just 0.5%/yr pushes premiums to A$5,588 (5.3%) — crossing the 5% affordability cliff. At 2.0%/yr, insurance consumes 16.7% of gross income.",
+      "blurb": "[Original] Expected loss (burn probability × rebuild cost) + insurer expense load vs median household income · Sources: ABS housing/income, published fire-risk return bands.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "AU",
+        "CA",
+        "US"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    }
+  ]
+}
