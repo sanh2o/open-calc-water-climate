@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 458,
+    "slug": "earth-core-radioactive-geothermal-budget",
+    "title": "Earth’s Internal Heat vs. Sunlight Budget",
+    "question": "If Earth’s core is hotter than the surface of the Sun, why doesn’t the ground cook our shoes?",
+    "parent": "ManufacturingEnergy",
+    "section": "Z",
+    "section_name": "Cosmic, deep-earth & planetary-scale what-ifs",
+    "places": [
+      "GLOBAL",
+      "NZ",
+      "JP",
+      "KE",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "earth_area_m2": 510000000000000.0,
+  "sources_flux": [
+    {
+      "name": "Human primary energy (19 TW)",
+      "w_m2": 0.037
+    },
+    {
+      "name": "Geothermal mean (47 TW)",
+      "w_m2": 0.092
+    },
+    {
+      "name": "Volcanic hotspot (local)",
+      "w_m2": 5.0
+    },
+    {
+      "name": "Surface solar avg (clear)",
+      "w_m2": 180.0
+    },
+    {
+      "name": "Solar TOA average (173k TW)",
+      "w_m2": 339.0
+    }
+  ]
+}

@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "sanh2o/open-calc-water-climate",
   "theme": "Water, earth & climate",
-  "title": "Water, Earth & Climate Studies (26)",
-  "count": 26,
+  "title": "Water, Earth & Climate Studies (63)",
+  "count": 63,
   "studies": [
     {
       "num": 113,
@@ -639,6 +639,951 @@
       "tone": "ochre",
       "status": "staged",
       "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 454,
+      "slug": "deep-ocean-mariana-crush-pressure-wall",
+      "chunk": 36,
+      "section": "Z",
+      "section_name": "Cosmic, deep-earth & planetary-scale what-ifs",
+      "title": "Mariana Trench Crush-Pressure Audit",
+      "question": "How many elephants are effectively standing on every square centimetre at the bottom of Challenger Deep (10,935 m)?",
+      "hook": "Every 10 m adds ~1 atmosphere: at 10,935 m Challenger Deep crushes hulls at ~1,086 atm (~110 MPa =",
+      "key_stat": "Every 10 m adds ~1 atmosphere: at 10,935 m Challenger Deep crushes hulls at ~1,086 atm (~110 MPa = 1.1 metric tonnes per cm²!) and squeezes seawater ~4.9% denser!",
+      "blurb": "Exact hydrostatic pressure P₀ + ρgz across dive depths from SCUBA (30 m) to Titanic (3,800 m) to Challenger Deep (10,935 m).",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "PH",
+        "US"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 455,
+      "slug": "continental-drift-fingernail-speed-clock",
+      "chunk": 36,
+      "section": "Z",
+      "section_name": "Cosmic, deep-earth & planetary-scale what-ifs",
+      "title": "Plate Tectonics vs. Your Fingernails",
+      "question": "Does India really crash into the Himalayas faster than your fingernails grow?",
+      "hook": "Yes — Indian Plate GPS speed (~50 mm/yr) and Australia (~68 mm/yr) outrun human fingernail growth",
+      "key_stat": "Yes — Indian Plate GPS speed (~50 mm/yr) and Australia (~68 mm/yr) outrun human fingernail growth (~36 mm/yr)! That adds +50 km of drift per million years!",
+      "blurb": "GPS tectonic plate speeds (India, Australia, Pacific, North America, Eurasia) benchmarked directly against fingernail and hair growth.",
+      "parent": "IndiaGeoHarness",
+      "places": [
+        "IN",
+        "AU",
+        "US",
+        "EU",
+        "ZA"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 456,
+      "slug": "solar-eclipse-totality-expiration-clock",
+      "chunk": 36,
+      "section": "Z",
+      "section_name": "Cosmic, deep-earth & planetary-scale what-ifs",
+      "title": "Last Total Solar Eclipse Countdown",
+      "question": "Total solar eclipses only exist because the Sun and Moon look the same size today — when does the cosmic coincidence expire?",
+      "hook": "Laser ranging proves the Moon drifts away 3.82 cm every year! In ~620 million years, even at",
+      "key_stat": "Laser ranging proves the Moon drifts away 3.82 cm every year! In ~620 million years, even at closest perigee the Moon will look too tiny to cover the Sun — ending total solar eclipses forever!",
+      "blurb": "Lunar laser-ranging recession (3.82 cm/yr) shrinking the Moon's apparent angular diameter until total solar eclipses go extinct.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "MX"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 457,
+      "slug": "lightning-bolt-toast-energy-myth-audit",
+      "chunk": 36,
+      "section": "Z",
+      "section_name": "Cosmic, deep-earth & planetary-scale what-ifs",
+      "title": "Can You Power a City With Lightning?",
+      "question": "If we somehow caught EVERY lightning bolt on Earth, could humanity throw away all its power plants?",
+      "hook": "One typical bolt carries ~1 GJ (~278 kWh) — and 90% burns away as thunder/light/plasma heat!",
+      "key_stat": "One typical bolt carries ~1 GJ (~278 kWh) — and 90% burns away as thunder/light/plasma heat! Capture 10% and a lightning strike barely runs 1 home for 3 days (all Earth’s lightning combined < 3% of world electricity!).",
+      "blurb": "Conversion of 1–5 GJ lightning bolts minus ~90% plasma/acoustic loss into kWh, home-days, and toast slices.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "BR",
+        "US",
+        "ZA"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 458,
+      "slug": "earth-core-radioactive-geothermal-budget",
+      "chunk": 36,
+      "section": "Z",
+      "section_name": "Cosmic, deep-earth & planetary-scale what-ifs",
+      "title": "Earth’s Internal Heat vs. Sunlight Budget",
+      "question": "If Earth’s core is hotter than the surface of the Sun, why doesn’t the ground cook our shoes?",
+      "hook": "Earth leaks 47 TW of radioactive + primordial heat — sounds huge, yet spread over 510M km² it",
+      "key_stat": "Earth leaks 47 TW of radioactive + primordial heat — sounds huge, yet spread over 510M km² it averages just 0.087 W/m²! Sunlight hits 3,900× stronger (~340 W/m² global average)!",
+      "blurb": "Davies & Davies (2010) 47 TW planetary geothermal budget vs. 173,000 TW solar insolation and volcanic hotspots.",
+      "parent": "ManufacturingEnergy",
+      "places": [
+        "GLOBAL",
+        "NZ",
+        "JP",
+        "KE",
+        "US"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 459,
+      "slug": "interstellar-voyager-radio-inverse-square",
+      "chunk": 36,
+      "section": "Z",
+      "section_name": "Cosmic, deep-earth & planetary-scale what-ifs",
+      "title": "Listening to Voyager 1 Across 165 AU",
+      "question": "Voyager 1 whispers back to Earth with a refrigerator-bulb 23-watt radio from 25 billion km away — how faint is the signal?",
+      "hook": "Over 165 AU (~24.7 billion km), Voyager’s 23 W X-band transmitter arrives at a 70 m Deep Space",
+      "key_stat": "Over 165 AU (~24.7 billion km), Voyager’s 23 W X-band transmitter arrives at a 70 m Deep Space Network dish around ~10⁻¹⁹ W (a tenth of an attowatt!) — ~20 BILLION times weaker than a wristwatch battery!",
+      "blurb": "Friis inverse-square free-space path loss & round-trip light time across Moon → Mars → Pluto → Voyager 1 (165 AU).",
+      "parent": "SamratYantraAudit",
+      "places": [
+        "GLOBAL",
+        "US",
+        "AU",
+        "ES"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 460,
+      "slug": "kardashev-civilization-watt-ladder-clock",
+      "chunk": 36,
+      "section": "Z",
+      "section_name": "Cosmic, deep-earth & planetary-scale what-ifs",
+      "title": "Humanity’s Kardashev Countdown Clock",
+      "question": "How close is humanity to Type I civilization — and when would waste heat boil the planet first?",
+      "hook": "At ~19 TW primary power, humanity sits at K = 0.728 on Carl Sagan’s continuous Kardashev scale —",
+      "key_stat": "At ~19 TW primary power, humanity sits at K = 0.728 on Carl Sagan’s continuous Kardashev scale — still 9,100× below Type I (173,000 TW)! At 2%/yr growth, we hit Type I in ~460 years — unless waste heat intervenes!",
+      "blurb": "Carl Sagan continuous Kardashev index K = (log₁₀P − 6)/10 showing our ~460-year exponential climb to planetary Type I.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CN",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 611,
+      "slug": "iceberg-tip-archimedes-90-percent-hidden",
+      "chunk": 52,
+      "section": "AP",
+      "section_name": "Bizarre maritime, ocean, tides, ships & buoyancy math",
+      "title": "Tip of the Iceberg: Exact 89.5% Submerged",
+      "question": "Why does almost 90% of a glacial iceberg hide underwater — and why do icy freshwater lakes show even LESS above the surface?",
+      "hook": "Archimedes fixes exact submerged mass ratio at ρ_ice / ρ_water: pure glacial ice (917 kg/m³) in",
+      "key_stat": "Archimedes fixes exact submerged mass ratio at ρ_ice / ρ_water: pure glacial ice (917 kg/m³) in seawater (1,025 kg/m³) hides 89.5% underwater — while in a freshwater lake (1,000 kg/m³) it hides 91.7%!",
+      "blurb": "Exact Archimedes buoyancy ratio across ice density (bubble-rich snow to pure blue ice) and water salinity.",
+      "parent": "TeraCanada",
+      "places": [
+        "CA",
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 612,
+      "slug": "hull-speed-displacement-boat-wave-wall",
+      "chunk": 52,
+      "section": "AP",
+      "section_name": "Bizarre maritime, ocean, tides, ships & buoyancy math",
+      "title": "Boat Hull Speed: The Invisible Wave Wall",
+      "question": "Why can’t a 30-foot sailboat easily go faster than 7.3 knots — even if you double the engine horsepower?",
+      "hook": "When a boat’s bow wave stretches equal to its waterline length (Froude ≈ 0.40), it gets trapped",
+      "key_stat": "When a boat’s bow wave stretches equal to its waterline length (Froude ≈ 0.40), it gets trapped climbing its own wave trough: v_hull = 1.34·√L_ft (or 2.43·√L_m) caps a 9 m boat at 7.29 kt!",
+      "blurb": "Displacement hull-speed limit from Froude wave-making resonance across kayaks, yachts, ferries, and cargo ships.",
+      "parent": "ChokepointAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 613,
+      "slug": "tsunami-deep-ocean-jet-speed-shoaling",
+      "chunk": 52,
+      "section": "AP",
+      "section_name": "Bizarre maritime, ocean, tides, ships & buoyancy math",
+      "title": "Tsunami Physics: Jet Speed in Deep Ocean",
+      "question": "How can a tsunami barely half a meter tall in mid-ocean outrun a commercial jetliner — then rear up into a deadly wall at the beach?",
+      "hook": "Because wavelength exceeds ocean depth, tsunamis race at c = √(g·h): 713 km/h across 4,000 m",
+      "key_stat": "Because wavelength exceeds ocean depth, tsunamis race at c = √(g·h): 713 km/h across 4,000 m abyssal plains! Hitting 10 m coastal water, speed crashes to 36 km/h while Green’s Law amps height 4.47×!",
+      "blurb": "Shallow-water wave speed c = √(g·h) and Green's Law shoaling height amplification A ∝ h^(−1/4) from trench to beach.",
+      "parent": "GlobalFloodBench",
+      "places": [
+        "JP",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 614,
+      "slug": "scuba-boyle-law-10m-bar-lung-crush",
+      "chunk": 52,
+      "section": "AP",
+      "section_name": "Bizarre maritime, ocean, tides, ships & buoyancy math",
+      "title": "Scuba Boyle’s Law: Every 10 m Adds 1 Bar",
+      "question": "Why does a scuba tank empty 4× faster at 30 meters — and why is holding your breath on a 3-meter ascent dangerously risky?",
+      "hook": "Every 10 m of seawater adds ~1 bar of ambient pressure (P = 1 + d/10). At 30 m (4.0 bar), air",
+      "key_stat": "Every 10 m of seawater adds ~1 bar of ambient pressure (P = 1 + d/10). At 30 m (4.0 bar), air density quadruples — shrinking a surface breath to 25% volume and burning your tank 4× faster!",
+      "blurb": "Exact hydrostatic Boyle's Law calculator linking scuba depth, ambient bar, air-volume compression, and tank duration.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 615,
+      "slug": "panama-canal-lock-freshwater-flush-tax",
+      "chunk": 52,
+      "section": "AP",
+      "section_name": "Bizarre maritime, ocean, tides, ships & buoyancy math",
+      "title": "Panama Canal: 200 Million L Flush Per Ship",
+      "question": "How much drinking-grade freshwater gets dumped straight into the ocean every single time one cargo ship crosses the Panama Canal?",
+      "hook": "Every single Panamax transit flushes ~197 million liters (52 million US gal) of Gatun Lake",
+      "key_stat": "Every single Panamax transit flushes ~197 million liters (52 million US gal) of Gatun Lake freshwater to sea — at 36 ships/day, that equals 7.1 BILLION liters daily (enough for ~47 million people at 150 L/day)!",
+      "blurb": "Hydrologic mass balance translating daily canal lock transits into billions of liters and city-scale drinking water equivalents.",
+      "parent": "ChokepointAtlas",
+      "places": [
+        "PA",
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 616,
+      "slug": "container-ship-fuel-per-ton-km-miracle",
+      "chunk": 52,
+      "section": "AP",
+      "section_name": "Bizarre maritime, ocean, tides, ships & buoyancy math",
+      "title": "Why Shipping a Container Beats Driving It",
+      "question": "Why does hauling a ton of bananas 10,000 km across an ocean burn less energy than driving it 700 km in a truck?",
+      "hook": "Illustrative transport energy intensity (MJ/t-km): mega container ship 0.15, rail 0.30, heavy truck",
+      "key_stat": "Illustrative transport energy intensity (MJ/t-km): mega container ship 0.15, rail 0.30, heavy truck 2.2, and cargo plane 14.0 — ocean shipping is 15× cheaper than trucking and 93× cheaper than air freight!",
+      "blurb": "Freight mode energy comparison across sea, rail, road, and air per tonne-kilometer hauled.",
+      "parent": "ChokepointAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 617,
+      "slug": "spring-vs-neap-tide-lunar-solar-ratio",
+      "chunk": 52,
+      "section": "AP",
+      "section_name": "Bizarre maritime, ocean, tides, ships & buoyancy math",
+      "title": "Spring vs Neap Tides: Why Sun Beats Half the Moon",
+      "question": "The Sun pulls Earth 179× harder than the Moon — so why are Moon tides more than twice as tall as Sun tides?",
+      "hook": "Gravity fades as 1/d², but TIDAL stretching fades as 1/d³! Because the Sun is 389× farther away",
+      "key_stat": "Gravity fades as 1/d², but TIDAL stretching fades as 1/d³! Because the Sun is 389× farther away, solar tides are only 46% of lunar tides — driving spring tides (1.46) to exact 2.70× neap tides (0.54)!",
+      "blurb": "Exact inverse-cube tidal force ratio comparing lunar + solar alignment across the 29.5-day synodic phase cycle.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CA"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 618,
+      "slug": "ocean-sunlight-photic-zone-beer-lambert",
+      "chunk": 52,
+      "section": "AP",
+      "section_name": "Bizarre maritime, ocean, tides, ships & buoyancy math",
+      "title": "Ocean Sunlight Depth: 99% Gone by 200 m",
+      "question": "Earth’s oceans average 3,700 m deep — how shallow is the entire sunlit band where photosynthesis can actually happen?",
+      "hook": "Exponential attenuation I(z) = I₀·e^(−kz) wipes out sunlight brutally fast: even in crystal-clear",
+      "key_stat": "Exponential attenuation I(z) = I₀·e^(−kz) wipes out sunlight brutally fast: even in crystal-clear open ocean (k = 0.023 m⁻¹), 99% of light vanishes by 200 m — leaving 95% of Earth’s ocean depth in eternal night!",
+      "blurb": "Beer–Lambert optical attenuation calculator across crystal blue open sea, temperate coastal, and murky estuarine waters.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 619,
+      "slug": "dead-sea-buoyancy-salinity-float-margin",
+      "chunk": 52,
+      "section": "AP",
+      "section_name": "Bizarre maritime, ocean, tides, ships & buoyancy math",
+      "title": "Dead Sea Buoyancy: Reading a Book Hands-Free",
+      "question": "Why does a human sink like a rock in a pool after exhaling, yet bob effortlessly like a cork on the Dead Sea?",
+      "hook": "An average human with lungs full (~985 kg/m³) shows just 1.5% above a freshwater pool (1,000 kg/m³)",
+      "key_stat": "An average human with lungs full (~985 kg/m³) shows just 1.5% above a freshwater pool (1,000 kg/m³) — drop into the 1,240 kg/m³ Dead Sea and 20.6% of your entire body pops right out of the water!",
+      "blurb": "Exact Archimedes float margin across salinity densities from freshwater pools to the Dead Sea and Great Salt Lake.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 620,
+      "slug": "lighthouse-horizon-earth-curvature-reach",
+      "chunk": 52,
+      "section": "AP",
+      "section_name": "Bizarre maritime, ocean, tides, ships & buoyancy math",
+      "title": "Lighthouse Horizon: Earth Curvature √h Law",
+      "question": "If you stand on a beach your horizon is 5 km away — how insanely tall must a lighthouse be to double that sightline?",
+      "hook": "Earth’s curve imposes exact √h scaling: geometric horizon d = √(2Rh) gives 19.6 km at 30 m height",
+      "key_stat": "Earth’s curve imposes exact √h scaling: geometric horizon d = √(2Rh) gives 19.6 km at 30 m height (21.1 km with standard air refraction!) — you need 4× the tower height to see just 2× farther!",
+      "blurb": "Geometric & refracted horizon distance calculator adding observer deck height + lighthouse lamp height.",
+      "parent": "Kartography",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "GB"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 651,
+      "slug": "richter-moment-magnitude-31x-energy-jump",
+      "chunk": 56,
+      "section": "AT",
+      "section_name": "Bizarre Earth science, volcanoes, earthquakes & deep time",
+      "title": "Earthquake Magnitude: +1.0 = 31.6× Energy!",
+      "question": "A Magnitude 8.0 quake sounds barely bigger than a 6.0 — why does it actually unleash 1,000× more destructive energy?",
+      "hook": "Gutenberg–Richter puts 1.5 inside the exponent: every +1.0 jump releases 10^1.5 = 31.6× more",
+      "key_stat": "Gutenberg–Richter puts 1.5 inside the exponent: every +1.0 jump releases 10^1.5 = 31.6× more energy, and +2.0 unleashes exact 1,000×! An M 9.0 mega-quake equals ~31,600 M 6.0 quakes at once!",
+      "blurb": "Exact Gutenberg–Richter energy-magnitude formula converting M 4.0–9.5 into Joules and TNT megaton equivalents.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "JP",
+        "IN",
+        "US",
+        "GLOBAL"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 652,
+      "slug": "earth-core-pressure-gigapascal-iron-solid",
+      "chunk": 56,
+      "section": "AT",
+      "section_name": "Bizarre Earth science, volcanoes, earthquakes & deep time",
+      "title": "Earth’s Center: 3.6 Million Atmospheres",
+      "question": "Earth’s inner core is hotter than the surface of the Sun (~5,500 °C) — so why is it frozen completely SOLID?",
+      "hook": "Under the Preliminary Reference Earth Model (PREM), rock weight crushes the outer core boundary to",
+      "key_stat": "Under the Preliminary Reference Earth Model (PREM), rock weight crushes the outer core boundary to 136 GPa and Earth’s center to 364 GPa (~3.6 million atmospheres!) — squeezing molten iron straight back into a solid crystal!",
+      "blurb": "Piecewise linear PREM pressure profile (GPa & million atm) from surface down to Earth's 6,371 km center.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 653,
+      "slug": "radiocarbon-14-half-life-5730-year-clock",
+      "chunk": 56,
+      "section": "AT",
+      "section_name": "Bizarre Earth science, volcanoes, earthquakes & deep time",
+      "title": "Carbon-14 Clock: Why It Stops at 50,000 Years",
+      "question": "Why can archaeologists carbon-date a 4,000-year-old scroll effortlessly — yet never carbon-date a dinosaur bone?",
+      "hook": "Carbon-14 halves exact every 5,730 years! After 10 half-lives (57,300 yr), only 0.098% remains (< 1",
+      "key_stat": "Carbon-14 halves exact every 5,730 years! After 10 half-lives (57,300 yr), only 0.098% remains (< 1 in 1,000 atoms); after 65 million years of dinosaurs, the fraction is literally zero within any detector!",
+      "blurb": "Exact exponential radiocarbon-14 decay curve converting remaining % back to calendar age.",
+      "parent": "PanchangAudit",
+      "places": [
+        "GLOBAL",
+        "IN"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 654,
+      "slug": "isostatic-rebound-scandinavia-rising-post-ice",
+      "chunk": 56,
+      "section": "AT",
+      "section_name": "Bizarre Earth science, volcanoes, earthquakes & deep time",
+      "title": "Post-Glacial Rebound: Land Still Bouncing Back",
+      "question": "Why are Hudson Bay and northern Sweden STILL rising 10 mm every single year — 10,000 years after the Ice Age melted?",
+      "hook": "Two-kilometer-thick glaciers depressed Earth’s viscous mantle like a giant thumb on memory foam (τ",
+      "key_stat": "Two-kilometer-thick glaciers depressed Earth’s viscous mantle like a giant thumb on memory foam (τ ≈ 3,500 yr)! Today Bothnia & Hudson Bay still rebound ~10 mm/yr — a full 1.0 meter of new land every century!",
+      "blurb": "Exponential glacial isostatic adjustment (GIA) rebound model across time elapsed since Ice Age unloading.",
+      "parent": "TeraCanada",
+      "places": [
+        "CA",
+        "EU"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 655,
+      "slug": "geothermal-gradient-deep-mine-heat-wall",
+      "chunk": 56,
+      "section": "AT",
+      "section_name": "Bizarre Earth science, volcanoes, earthquakes & deep time",
+      "title": "Deepest Mines: The Geothermal Heat Wall",
+      "question": "Why does South Africa’s 4 km deep Mponeng gold mine literally pump ice slurry underground just to keep rock walls from baking miners?",
+      "hook": "Global crust heats up ~25 °C/km (120 °C at 4 km!). Ancient cool cratons like South Africa average",
+      "key_stat": "Global crust heats up ~25 °C/km (120 °C at 4 km!). Ancient cool cratons like South Africa average ~12 °C/km — still turning 4.0 km rock to ~66 °C, requiring massive 24/7 refrigeration just to work!",
+      "blurb": "Linear crustal geothermal gradient calculator comparing cool ancient cratons (~12 °C/km) vs average crust (25 °C/km) vs volcanic zones (45 °C/km).",
+      "parent": "SubsurfaceQuarry",
+      "places": [
+        "ZA",
+        "CA",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 656,
+      "slug": "seismic-p-vs-s-wave-early-warning-seconds",
+      "chunk": 56,
+      "section": "AT",
+      "section_name": "Bizarre Earth science, volcanoes, earthquakes & deep time",
+      "title": "Earthquake Early Warning: P vs S Wave Clock",
+      "question": "How does Japan’s phone alert scream BEFORE heavy shaking arrives — and how many seconds do you get at 100 km away?",
+      "hook": "Fast primary P-waves (~6.0 km/s) outrace destructive shear S-waves (~3.5 km/s) — delivering exact",
+      "key_stat": "Fast primary P-waves (~6.0 km/s) outrace destructive shear S-waves (~3.5 km/s) — delivering exact 11.9 seconds of raw warning per 100 km from the epicenter! At 250 km, bullet trains brake nearly 30 s early!",
+      "blurb": "Exact seismic P-to-S arrival-time separation clock across epicenter distance (0–400 km).",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "JP",
+        "US",
+        "IN"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 657,
+      "slug": "sinkhole-karst-limestone-dissolution-rate",
+      "chunk": 56,
+      "section": "AT",
+      "section_name": "Bizarre Earth science, volcanoes, earthquakes & deep time",
+      "title": "Karst Sinkholes: Acid Rain Eating Bedrock",
+      "question": "How can a solid suburban street vanish into a 10-meter-deep sinkhole in 3 seconds flat?",
+      "hook": "Slightly acidic rainwater dissolves limestone painfully slowly (~0.02–0.10 mm/yr): carving a 10 m",
+      "key_stat": "Slightly acidic rainwater dissolves limestone painfully slowly (~0.02–0.10 mm/yr): carving a 10 m cavern takes ~100,000–500,000 years silently underground — until the thin soil roof loses buoyancy and collapses in seconds!",
+      "blurb": "Geologic limestone dissolution clock translating denudation rate (mm/yr) into millennia required for karst cavity heights.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "US",
+        "IN",
+        "EU",
+        "GLOBAL"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 658,
+      "slug": "volcanic-vei-scale-tambora-vs-st-helens",
+      "chunk": 56,
+      "section": "AT",
+      "section_name": "Bizarre Earth science, volcanoes, earthquakes & deep time",
+      "title": "Volcanic VEI Scale: Tambora Dwarfed St. Helens",
+      "question": "Mount St. Helens blew off an entire mountaintop (VEI 5) — how many times bigger was Tambora 1815 (VEI 7) or Toba (VEI 8)?",
+      "hook": "Every single +1 step on the Volcanic Explosivity Index multiplies tephra volume by exact 10×! St.",
+      "key_stat": "Every single +1 step on the Volcanic Explosivity Index multiplies tephra volume by exact 10×! St. Helens (VEI 5 ≈ 1 km³) is literally a rounding error beside Tambora (VEI 7 ≈ 100 km³) and Toba (VEI 8 ≈ 1,000+ km³)!",
+      "blurb": "Logarithmic VEI ejecta calculator comparing classic eruptions in cubic kilometers and cube side lengths.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "ID",
+        "US",
+        "GLOBAL"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 659,
+      "slug": "groundwater-aquifer-darcy-flow-snail-pace",
+      "chunk": 56,
+      "section": "AT",
+      "section_name": "Bizarre Earth science, volcanoes, earthquakes & deep time",
+      "title": "Aquifer Darcy Flow: Groundwater Moves in Centuries",
+      "question": "Rivers race at 1 meter per second — how shockingly slow does underground aquifer water actually creep through sand and clay?",
+      "hook": "Darcy’s seepage law (v = K·i / n): through fine sand (K = 1 m/d, slope i = 0.005, porosity n =",
+      "key_stat": "Darcy’s seepage law (v = K·i / n): through fine sand (K = 1 m/d, slope i = 0.005, porosity n = 0.25), groundwater creeps at exact 0.02 m/day (7.3 m/year!) — taking 137 YEARS to travel just 1 kilometer!",
+      "blurb": "Darcy seepage velocity and 1-km travel-time calculator spanning gravel, sand, silt, and tight clay aquifers.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "IN",
+        "US",
+        "GLOBAL"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 660,
+      "slug": "earth-cosmic-calendar-humanity-last-second",
+      "chunk": 56,
+      "section": "AT",
+      "section_name": "Bizarre Earth science, volcanoes, earthquakes & deep time",
+      "title": "Earth’s 4.54B-Year Calendar: Last 35 Seconds",
+      "question": "Compress Earth’s entire 4.54-billion-year history into a single 365-day calendar year — when does recorded human history finally start?",
+      "hook": "Scaled onto 365.25 days (31.56 million seconds), EVERY second spans 143.9 years! Dinosaurs vanish",
+      "key_stat": "Scaled onto 365.25 days (31.56 million seconds), EVERY second spans 143.9 years! Dinosaurs vanish on Dec 26, Homo sapiens arrives at 11:37 PM on Dec 31, and ALL 5,000 years of written history fit inside the last 34.7 seconds!",
+      "blurb": "Exact deep-time compression mapping Earth's geological eras onto a single 365.25-day calendar year.",
+      "parent": "PanchangAudit",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 751,
+      "slug": "poiseuille-pipe-radius-fourth-power-clog",
+      "chunk": 66,
+      "section": "BD",
+      "section_name": "Pipes, Dams, Siphons, Nozzles & Fluid Weirdness",
+      "title": "Poiseuille’s r⁴ Cliff: Why a 20% Clog Kills 59% of Flow",
+      "question": "A mineral scale layer or artery plaque shrinks a pipe’s radius by just 20% — why does water flow plunge by almost 60%?",
+      "hook": "Hagen–Poiseuille laminar flow scales as r⁴! Shaving radius to 80% drops flow to 0.8⁴ = 41.0%",
+      "key_stat": "Hagen–Poiseuille laminar flow scales as r⁴! Shaving radius to 80% drops flow to 0.8⁴ = 41.0% (−59%!), forcing your pump (or heart!) to squeeze 2.44× harder! Cut radius in half and flow crashes 16× (6.25% left!)",
+      "blurb": "Exact Hagen–Poiseuille r⁴ flow loss & 1/r⁴ pumping-pressure multiplier across pipe scaling or arterial stenosis (0–60% radius loss).",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL",
+        "IN"
+      ],
+      "tone": "cobalt",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 752,
+      "slug": "water-hammer-joukowsky-pipe-bang-pressure",
+      "chunk": 66,
+      "section": "BD",
+      "section_name": "Pipes, Dams, Siphons, Nozzles & Fluid Weirdness",
+      "title": "Water Hammer Bang: Why Slamming Valves Hits 24 Bar",
+      "question": "Snap a kitchen faucet or washing-machine solenoid shut — what terrifying shockwave makes copper pipes scream and burst?",
+      "hook": "Joukowsky’s surge equation gives ΔP = ρ · c · Δv! Stopping 2.0 m/s water inside rigid steel (wave",
+      "key_stat": "Joukowsky’s surge equation gives ΔP = ρ · c · Δv! Stopping 2.0 m/s water inside rigid steel (wave speed c = 1,200 m/s) hammers pipes with 24.0 bar (348 psi!) — flexible PEX tubing (c = 350 m/s) absorbs it down to 7.0 bar!",
+      "blurb": "Exact Joukowsky acoustic pressure surge ΔP = ρ·c·Δv (bar & psi) across rigid steel, copper, PVC, and flexible PEX pipes.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "cobalt",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 753,
+      "slug": "siphon-atmospheric-10m-vacuum-height-wall",
+      "chunk": 66,
+      "section": "BD",
+      "section_name": "Pipes, Dams, Siphons, Nozzles & Fluid Weirdness",
+      "title": "The 10.3-Meter Siphon Wall: Why Vacuum Pumps Stall",
+      "question": "Why can’t the strongest suction pump or siphon on Earth pull 20 °C water higher than ~10 meters — and even LESS in Ladakh or hot tubs?",
+      "hook": "Siphons don’t 'suck' — atmospheric air PUSHES! Sea-level pressure (101.3 kPa) lifts 20 °C water max",
+      "key_stat": "Siphons don’t 'suck' — atmospheric air PUSHES! Sea-level pressure (101.3 kPa) lifts 20 °C water max 10.09 m before it boils into vacuum vapor! Climb to Leh (3,500 m) and the ceiling drops to ~6.7 m; heat water to 90 °C and it collapses to 3.2 m!",
+      "blurb": "Exact barometric siphon ceiling h_max = (P_atm(alt) − P_vap(T)) / (ρ·g) combining elevation and water-temperature boiling vapor pressure.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "cobalt",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 754,
+      "slug": "venturi-carburetor-bernoulli-pressure-suck",
+      "chunk": 66,
+      "section": "BD",
+      "section_name": "Pipes, Dams, Siphons, Nozzles & Fluid Weirdness",
+      "title": "Venturi Effect: Why Narrowing a Pipe Pulls 15× Suction",
+      "question": "Squeeze a garden hose or carburetor throat to half its diameter — why does pressure plunge violently enough to suck fuel uphill?",
+      "hook": "Continuity speeds flow up as (D₁/D₂)² — Bernoulli squares speed again to a brutal (D₁/D₂)⁴ cliff!",
+      "key_stat": "Continuity speeds flow up as (D₁/D₂)² — Bernoulli squares speed again to a brutal (D₁/D₂)⁴ cliff! Halving throat diameter (D₁/D₂ = 2.0) rockets speed 4× and drops pressure by 15 × dynamic head (½·ρ·v₁²)!",
+      "blurb": "Exact inviscid continuity + Bernoulli pressure-drop calculator across throat contraction ratio D₁ / D₂.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "cobalt",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 755,
+      "slug": "reynolds-number-laminar-to-turbulent-2300",
+      "chunk": 66,
+      "section": "BD",
+      "section_name": "Pipes, Dams, Siphons, Nozzles & Fluid Weirdness",
+      "title": "Reynolds Number: Where Smooth Flow Snaps Into Chaos",
+      "question": "Honey oozes silky smooth while a fire hose thrashes wildly — what exact single number predicts chaos across bacteria, faucets, and rivers?",
+      "hook": "Osborne Reynolds collapsed all fluid physics into one dimensionless ratio Re = ρ·v·D / μ! Below Re",
+      "key_stat": "Osborne Reynolds collapsed all fluid physics into one dimensionless ratio Re = ρ·v·D / μ! Below Re = 2,300 pipes stay glassy laminar; past Re = 4,000 eddies explode violently — spanning 10⁻¹³ (swimming bacteria) to 10⁸ (jumbo jets!)",
+      "blurb": "Dimensionless Reynolds number calculator mapping real flows from micro-capillaries and honey to kitchen taps and fire hoses.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "cobalt",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 756,
+      "slug": "hoover-dam-hydrostatic-depth-triangular-load",
+      "chunk": 66,
+      "section": "BD",
+      "section_name": "Pipes, Dams, Siphons, Nozzles & Fluid Weirdness",
+      "title": "Why Dams Are Fat Triangles: Depth-Cubed Torque",
+      "question": "Hoover Dam is only 14 m thick at its road crest — so why does its buried concrete base balloon to 201 meters wide?",
+      "hook": "Water pressure climbs linearly with depth (ρ·g·H), so total push grows as H² — and overturning",
+      "key_stat": "Water pressure climbs linearly with depth (ρ·g·H), so total push grows as H² — and overturning torque explodes as H³! Double reservoir depth from 50 m → 100 m and overturning torque jumps 8.0× (to 1.64 GN·m per meter of width!)",
+      "blurb": "Exact hydrostatic thrust F/W = ½·ρ·g·H² and base overturning torque M/W = ρ·g·H³/6 across dam heights 10–220 m.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "US",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "cobalt",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 757,
+      "slug": "torricelli-draining-tank-sqrt-time-law",
+      "chunk": 66,
+      "section": "BD",
+      "section_name": "Pipes, Dams, Siphons, Nozzles & Fluid Weirdness",
+      "title": "Draining Tank Paradox: Top 75% = Bottom 25% Time",
+      "question": "Pull the plug on a full water tank — why does draining the last tiny quarter take the exact same time as the entire top three-quarters?",
+      "hook": "Exact Torricelli outflow slows as v = √(2·g·h), so remaining time obeys t(h) = T_total · √(h / H)!",
+      "key_stat": "Exact Torricelli outflow slows as v = √(2·g·h), so remaining time obeys t(h) = T_total · √(h / H)! Reaching h = 0.25·H (75% empty!) leaves √0.25 = exact 50% of the total clock still ticking!",
+      "blurb": "Exact Torricelli tank-drain fraction curve comparing linear guess vs real √(h/H) deceleration across full-to-empty heights.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "cobalt",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 758,
+      "slug": "flettner-rotor-ship-spinning-cylinder-sail",
+      "chunk": 66,
+      "section": "BD",
+      "section_name": "Pipes, Dams, Siphons, Nozzles & Fluid Weirdness",
+      "title": "Flettner Rotor Ships: Spinning Towers That Beat Sails",
+      "question": "Those bizarre spinning giant tubes on modern cargo ships — how do they out-pull cloth sails by up to 8× per square meter?",
+      "hook": "A spinning cylinder triggers massive Magnus lift: spin ratio α = ω·R / v drives C_L straight from 0",
+      "key_stat": "A spinning cylinder triggers massive Magnus lift: spin ratio α = ω·R / v drives C_L straight from 0 → ~8.5 (vs ~1.2 for a cloth sail!). One 30 m × 5 m rotor (150 m²) in 12 m/s wind generates ~112 kN of free forward thrust!",
+      "blurb": "Magnus/Flettner rotor-sail lift-thrust calculator comparing spin ratio α = 0..4 against conventional cloth-sail C_L ≈ 1.2.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "EU"
+      ],
+      "tone": "cobalt",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 759,
+      "slug": "drip-irrigation-vs-flood-evaporation-ratio",
+      "chunk": 66,
+      "section": "BD",
+      "section_name": "Pipes, Dams, Siphons, Nozzles & Fluid Weirdness",
+      "title": "Drip vs Flood Irrigation: Halving Groundwater Draw",
+      "question": "To deliver 5,000 m³ of water straight into a hectare of crop roots, how much groundwater does open flooding waste compared to drip lines?",
+      "hook": "FAO standard application efficiencies put flood at ~45%, furrow ~60%, sprinkler ~75%, and drip at",
+      "key_stat": "FAO standard application efficiencies put flood at ~45%, furrow ~60%, sprinkler ~75%, and drip at ~90%! Delivering 5,000 m³ net costs 11,111 m³ pumped under flood vs exact 5,556 m³ under drip — cutting draw & pump electricity in HALF!",
+      "blurb": "Compares gross groundwater withdrawal, non-crop loss, and pumping energy across FAO irrigation efficiency tiers (45% → 90%).",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "IN",
+        "US",
+        "GLOBAL"
+      ],
+      "tone": "cobalt",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 760,
+      "slug": "hydroelectric-head-vs-flow-megawatt-tradeoff",
+      "chunk": 66,
+      "section": "BD",
+      "section_name": "Pipes, Dams, Siphons, Nozzles & Fluid Weirdness",
+      "title": "Hydro Turbine Math: Mountain Jet vs Giant River",
+      "question": "Both generate 100 MW — why does an Alpine Pelton plant fit inside a tiny pipe while a river Kaplan dam swallows Niagara-sized flow?",
+      "hook": "Exact hydropower is P = η · ρ · g · Q · H! At η = 90%, generating 100 MW takes just 22.7 m³/s",
+      "key_stat": "Exact hydropower is P = η · ρ · g · Q · H! At η = 90%, generating 100 MW takes just 22.7 m³/s plunging down a 500 m Himalayan cliff — OR a massive 1,133 m³/s roaring over a 10 m flat river weir (50× wider flow!)",
+      "blurb": "Exact iso-power hydro head-vs-flow calculator P_MW = η·ρ·g·Q·H / 1e6 spanning Pelton, Francis, and Kaplan turbines.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CA"
+      ],
+      "tone": "cobalt",
+      "status": "published",
+      "built_at": "2026-12-24",
       "tab_labels": [
         "Overview",
         "Calculator",

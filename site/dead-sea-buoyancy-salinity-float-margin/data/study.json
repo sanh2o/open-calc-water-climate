@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "num": 619,
+    "slug": "dead-sea-buoyancy-salinity-float-margin",
+    "title": "Dead Sea Buoyancy: Reading a Book Hands-Free",
+    "question": "Why does a human sink like a rock in a pool after exhaling, yet bob effortlessly like a cork on the Dead Sea?",
+    "parent": "IndiaWaterSim",
+    "section": "AP",
+    "section_name": "Bizarre maritime, ocean, tides, ships & buoyancy math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "waters": [
+    {
+      "name": "Freshwater pool",
+      "rho": 1000
+    },
+    {
+      "name": "Open ocean (3.5%)",
+      "rho": 1025
+    },
+    {
+      "name": "Red Sea (4.0%)",
+      "rho": 1030
+    },
+    {
+      "name": "Great Salt Lake",
+      "rho": 1150
+    },
+    {
+      "name": "Dead Sea (34%)",
+      "rho": 1240
+    }
+  ]
+}

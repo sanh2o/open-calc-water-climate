@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Ocean Sunlight Depth: 99% Gone by 200 m</title>
+<meta name="description" content="Dial attenuation k (m⁻¹) and dive depth (m)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #618 · Bizarre maritime, ocean, tides, ships &amp; buoyancy math</div>
+  <h1>Dial attenuation k (m⁻¹) and dive depth (m)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Attenuation k (m⁻¹) <span class="v" id="l-k"></span></label><input id="r-k" type="range" min="0.02" max="0.8" step="0.01" value="0.05"></div>
+<div class="ctl"><label>Depth (m) <span class="v" id="l-z"></span></label><input id="r-z" type="range" min="0" max="200" step="5" value="40"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Sunlight remaining (%) vs depth</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { lightPct, euphoticDepthM } from './js/model.js';
+renderChrome({"brandMain": "I(z) = I₀ · e^(−kz)", "brandSub": "Photic Zone", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rk = document.getElementById('r-k'), rz = document.getElementById('r-z');
+function render() {
+  const k = +rk.value, z = +rz.value, pct = lightPct(z, k), z1 = euphoticDepthM(k);
+  document.getElementById('l-k').textContent = k.toFixed(2);
+  document.getElementById('l-z').textContent = `${z} m`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${pct < 1 ? 'bad' : pct < 10 ? 'warn' : 'good'}"><b>${pct < 1 ? pct.toFixed(2) : pct.toFixed(1)}%</b><span>Light left</span></div><div class="kpi"><b>${fmt.n(z1, 1)} m</b><span>1% zone bottom</span></div><div class="kpi warn"><b>${fmt.n(1.7 / k, 1)} m</b><span>Est. Secchi</span></div><div class="kpi"><b>${z <= z1 ? 'Photic' : 'Aphotic'}</b><span>Zone</span></div>`;
+  document.getElementById('cc-note').textContent = `Every +${fmt.n(Math.log(10) / k, 1)} m of depth cuts remaining sunlight by another 10×!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(0, 200, 48, W - 24), sy = scale(0, 102, 155, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let d = 0; d <= 200; d += 10) pts.push(`${d === 0 ? 'M' : 'L'}${sx(d)},${sy(lightPct(d, k))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(z), cy: sy(pct), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rk, rz].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

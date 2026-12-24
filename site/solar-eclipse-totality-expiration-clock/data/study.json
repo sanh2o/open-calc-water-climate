@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "num": 456,
+    "slug": "solar-eclipse-totality-expiration-clock",
+    "title": "Last Total Solar Eclipse Countdown",
+    "question": "Total solar eclipses only exist because the Sun and Moon look the same size today — when does the cosmic coincidence expire?",
+    "parent": "ANS",
+    "section": "Z",
+    "section_name": "Cosmic, deep-earth & planetary-scale what-ifs",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "MX"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sun_min_arcmin": 31.46,
+  "epochs": [
+    0,
+    100,
+    250,
+    500,
+    620,
+    800
+  ]
+}

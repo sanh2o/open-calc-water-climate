@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Listening to Voyager 1 Across 165 AU</title>
+<meta name="description" content="Dial spacecraft distance (AU) and transmitter wattage (W)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #459 · Cosmic, deep-earth &amp; planetary-scale what-ifs</div>
+  <h1>Dial spacecraft distance (AU) and transmitter wattage (W)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Distance (AU) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="1" max="200" step="1" value="165"></div>
+<div class="ctl"><label>Transmitter power (W) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="5" max="200" step="5" value="23"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Received power (dBW) at 70 m DSN dish vs. AU</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { fsplDb, lightTimeHours, rxDbw } from './js/model.js';
+renderChrome({"brandMain": "23 W · 165 AU", "brandSub": "Voyager Link Budget", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra = document.getElementById('r-a'), rw = document.getElementById('r-w');
+function render() {
+  const au = +ra.value, w = +rw.value;
+  const f = fsplDb(au), lt = lightTimeHours(au), rx = rxDbw(au, w);
+  document.getElementById('l-a').textContent = `${au} AU`;
+  document.getElementById('l-w').textContent = `${w} W`;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${fmt.n(lt, 1)} h</b><span>One-way light time</span></div><div class="kpi"><b>${fmt.n(lt * 2, 1)} h</b><span>Round-trip ping!</span></div><div class="kpi bad"><b>${fmt.n(f, 0)} dB</b><span>Path loss</span></div><div class="kpi"><b>${fmt.n(rx, 1)} dBW</b><span>Rx @ 70 m dish</span></div>`;
+  document.getElementById('cc-note').textContent = `Every 10× increase in distance costs exactly −20 dB (100× weaker signal)!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 195, sx = scale(1, 200, 52, W - 24), sy = scale(-205, -135, 160, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let x = 1; x <= 200; x += 6) pts.push(`${x === 1 ? 'M' : 'L'}${sx(x)},${sy(Math.max(-205, Math.min(-135, rxDbw(x, w))))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.indigo, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(au), cy: sy(Math.max(-205, Math.min(-135, rx))), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+  [1, 50, 100, 150, 200].forEach(x => text(g, sx(x), 180, `${x} AU`, { 'text-anchor': 'middle', 'font-size': 9.5 }));
+}
+[ra, rw].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

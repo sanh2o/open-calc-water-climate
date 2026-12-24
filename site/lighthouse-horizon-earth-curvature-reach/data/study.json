@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 620,
+    "slug": "lighthouse-horizon-earth-curvature-reach",
+    "title": "Lighthouse Horizon: Earth Curvature √h Law",
+    "question": "If you stand on a beach your horizon is 5 km away — how insanely tall must a lighthouse be to double that sightline?",
+    "parent": "Kartography",
+    "section": "AP",
+    "section_name": "Bizarre maritime, ocean, tides, ships & buoyancy math",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "GB"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "heights_m": [
+    2,
+    10,
+    30,
+    60,
+    100,
+    300,
+    1000
+  ]
+}

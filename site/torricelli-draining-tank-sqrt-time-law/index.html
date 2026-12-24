@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Draining Tank Paradox: Top 75% = Bottom 25% Time</title>
+<meta name="description" content="Pull the plug on a full water tank — why does draining the last tiny quarter take the exact same time as the entire top three-quarters?">
+<meta property="og:title" content="Draining Tank Paradox: Top 75% = Bottom 25% Time">
+<meta property="og:description" content="Pull the plug on a full water tank — why does draining the last tiny quarter take the exact same time as the entire top three-quarters?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #757 · Pipes, Dams, Siphons, Nozzles &amp; Fluid Weirdness · IndiaWaterSim · GLOBAL</div>
+  <h1>Pull the plug on a full water tank — why does draining the last tiny quarter take the exact same time as the entire top three-quarters?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Share of total drain time elapsed (%) vs remaining water level (% full)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Exact frictionless orifice law: t_elapsed / T_total = 1 − √(h / H).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Water level checkpoints: remaining % vs elapsed drain clock %</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Ancient Egyptian &amp; Greek water clocks (clepsydras) discovered this exact law by experience — flaring their bowls outward like funnels (r ∝ h^(1/4)) to keep drops ticking evenly!</p><p>Even a bathtub drains painfully slower in the final inch while the gurgle stretches out forever.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Estimating how long a rooftop tank lasts when half empty? It holds <strong>70.7% of total drain time</strong>, NOT 50% (if gravity-fed to an open tap)!</li><li>Widen the drain hole diameter 2× and total drain time drops <strong>4×</strong> (`a ∝ d²`).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { elapsedFrac } from './js/model.js';
+renderChrome({"brandMain": "t ∝ √H − √h", "brandSub": "Torricelli Drain", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.levels.map(lv => ({ lv, el: elapsedFrac(lv / 100), rem: 1 - elapsedFrac(lv / 100) }));
+document.getElementById('thesis').innerHTML = `The <strong>top 50%</strong> gushes out in just <strong>${fmt.pct(rows[2].el, 1)}</strong> of total time — hit <strong>25% full (75% empty!)</strong> and exact <strong>50.0% of the clock</strong> still remains!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.pct(rows[2].el, 1)}</b><span>Top half time</span></div><div class="kpi warn"><b>50.0%</b><span>Top 75% time</span></div><div class="kpi bad"><b>50.0%</b><span>Last 25% time!</span></div><div class="kpi bad"><b>${fmt.pct(rows[4].rem, 1)}</b><span>Last 10% time!</span></div>`;
+const W = 680, H = 205, sx = scale(0, 1.04, 56, W - 26), sy = scale(-4, 106, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: sx(0), y1: sy(100), x2: sx(1), y2: sy(0), stroke: COL.muted, 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.el)},${sy(r.lv)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.el), cy: sy(r.lv), r: 5, fill: r.lv === 25 ? COL.terra : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Level % Full</th><th class="n">Elapsed Time</th><th class="n">Time Remaining</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.lv}%</td><td class="n">${fmt.pct(r.el, 1)}</td><td class="n">${fmt.pct(r.rem, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

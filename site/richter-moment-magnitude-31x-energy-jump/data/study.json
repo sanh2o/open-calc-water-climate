@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 651,
+    "slug": "richter-moment-magnitude-31x-energy-jump",
+    "title": "Earthquake Magnitude: +1.0 = 31.6× Energy!",
+    "question": "A Magnitude 8.0 quake sounds barely bigger than a 6.0 — why does it actually unleash 1,000× more destructive energy?",
+    "parent": "IndiaEarthAtlas",
+    "section": "AT",
+    "section_name": "Bizarre Earth science, volcanoes, earthquakes & deep time",
+    "places": [
+      "JP",
+      "IN",
+      "US",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "mags": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ]
+}

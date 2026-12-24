@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 612,
+    "slug": "hull-speed-displacement-boat-wave-wall",
+    "title": "Boat Hull Speed: The Invisible Wave Wall",
+    "question": "Why can’t a 30-foot sailboat easily go faster than 7.3 knots — even if you double the engine horsepower?",
+    "parent": "ChokepointAtlas",
+    "section": "AP",
+    "section_name": "Bizarre maritime, ocean, tides, ships & buoyancy math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "lengths_m": [
+    4,
+    9,
+    15,
+    30,
+    100,
+    300
+  ]
+}

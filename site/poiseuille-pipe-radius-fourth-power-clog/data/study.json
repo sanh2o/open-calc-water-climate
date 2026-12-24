@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 751,
+    "slug": "poiseuille-pipe-radius-fourth-power-clog",
+    "title": "Poiseuille’s r⁴ Cliff: Why a 20% Clog Kills 59% of Flow",
+    "question": "A mineral scale layer or artery plaque shrinks a pipe’s radius by just 20% — why does water flow plunge by almost 60%?",
+    "parent": "IndiaWaterSim",
+    "section": "BD",
+    "section_name": "Pipes, Dams, Siphons, Nozzles & Fluid Weirdness",
+    "places": [
+      "GLOBAL",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "clogs_pct": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60
+  ]
+}

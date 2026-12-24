@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 752,
+    "slug": "water-hammer-joukowsky-pipe-bang-pressure",
+    "title": "Water Hammer Bang: Why Slamming Valves Hits 24 Bar",
+    "question": "Snap a kitchen faucet or washing-machine solenoid shut — what terrifying shockwave makes copper pipes scream and burst?",
+    "parent": "IndiaWaterSim",
+    "section": "BD",
+    "section_name": "Pipes, Dams, Siphons, Nozzles & Fluid Weirdness",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pipes": [
+    {
+      "name": "Rubber / Hose",
+      "c": 150
+    },
+    {
+      "name": "PEX / HDPE",
+      "c": 350
+    },
+    {
+      "name": "PVC",
+      "c": 500
+    },
+    {
+      "name": "Ductile Iron",
+      "c": 1000
+    },
+    {
+      "name": "Copper",
+      "c": 1100
+    },
+    {
+      "name": "Rigid Steel",
+      "c": 1200
+    }
+  ]
+}

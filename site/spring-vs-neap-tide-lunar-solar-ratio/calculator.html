@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Spring vs Neap Tides: Why Sun Beats Half the Moon</title>
+<meta name="description" content="Dial Moon phase angle (°) and Sun-to-Moon ratio">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #617 · Bizarre maritime, ocean, tides, ships &amp; buoyancy math</div>
+  <h1>Dial Moon phase angle (°) and Sun-to-Moon ratio</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Phase angle (°) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="0" max="360" step="5" value="90"></div>
+<div class="ctl"><label>Mean lunar tide (m) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="0.5" max="10" step="0.5" value="2"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Tidal range (m) across full 360° lunar month</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { tideAmp } from './js/model.js';
+renderChrome({"brandMain": "F_tide ∝ M / d³", "brandSub": "Lunar-Solar Tides", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra = document.getElementById('r-a'), rm = document.getElementById('r-m');
+function render() {
+  const a = +ra.value, m = +rm.value, f = tideAmp(a, 0.46);
+  document.getElementById('l-a').textContent = `${a}°`;
+  document.getElementById('l-m').textContent = `${m.toFixed(1)} m`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(m * f, 2)} m</b><span>Today’s range</span></div><div class="kpi warn"><b>${fmt.n(m * 1.46, 2)} m</b><span>Spring peak</span></div><div class="kpi"><b>${fmt.n(m * 0.54, 2)} m</b><span>Neap low</span></div><div class="kpi"><b>${fmt.n(f, 2)}×</b><span>vs lunar base</span></div>`;
+  document.getElementById('cc-note').textContent = `Two spring peaks occur every 29.5 days (0° New Moon and 180° Full Moon).`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(0, 360, 48, W - 24), sy = scale(0, m * 1.65, 155, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let d = 0; d <= 360; d += 10) pts.push(`${d === 0 ? 'M' : 'L'}${sx(d)},${sy(m * tideAmp(d, 0.46))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(a), cy: sy(m * f), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[ra, rm].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

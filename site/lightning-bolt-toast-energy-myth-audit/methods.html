@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Can You Power a City With Lightning?</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #457</div>
+  <h1>How Can You Power a City With Lightning? is computed</h1>
+  <p class="thesis">Converts bolt energy E_GJ into kWh (÷ 0.0036), applies capture efficiency η (default 10%), and compares against typical home demand (10 kWh/day) and toast slices (~0.025 kWh/slice).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">E_total_kWh = E_GJ · 1e9 / 3.6e6 = E_GJ · 277.78<br>E_usable_kWh = E_total_kWh · η_capture   [η ≈ 0.10 due to plasma/thunder heat]<br>Global_annual_TWh = (1.4e9 flashes · 1 GJ · 0.10) / 3.6e12 ≈ 38.9 TWh (vs ~29,000 TWh world demand!)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Uman (1987), The Lightning Discharge:</strong> Typical cloud-to-ground flash total energy ~1–5 GJ.</li><li><strong>NASA OTDS/LIS satellite climatology:</strong> Global lightning flash rate ≈ 44 flashes/sec (~1.4 billion/yr).</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes optimistic 10% capture; real high-voltage microsecond storage would lose even more to surge protection and impedance mismatch.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "1 GJ ≈ 278 kWh", "brandSub": "Lightning Myth", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "num": 659,
+    "slug": "groundwater-aquifer-darcy-flow-snail-pace",
+    "title": "Aquifer Darcy Flow: Groundwater Moves in Centuries",
+    "question": "Rivers race at 1 meter per second — how shockingly slow does underground aquifer water actually creep through sand and clay?",
+    "parent": "IndiaWaterSim",
+    "section": "AT",
+    "section_name": "Bizarre Earth science, volcanoes, earthquakes & deep time",
+    "places": [
+      "IN",
+      "US",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "soils": [
+    {
+      "name": "Coarse gravel",
+      "k": 100
+    },
+    {
+      "name": "Clean sand",
+      "k": 10
+    },
+    {
+      "name": "Fine sand",
+      "k": 1
+    },
+    {
+      "name": "Silty loam",
+      "k": 0.05
+    },
+    {
+      "name": "Glacial till / clay",
+      "k": 0.001
+    }
+  ]
+}

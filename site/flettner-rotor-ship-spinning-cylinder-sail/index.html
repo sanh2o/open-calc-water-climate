@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Flettner Rotor Ships: Spinning Towers That Beat Sails</title>
+<meta name="description" content="Those bizarre spinning giant tubes on modern cargo ships — how do they out-pull cloth sails by up to 8× per square meter?">
+<meta property="og:title" content="Flettner Rotor Ships: Spinning Towers That Beat Sails">
+<meta property="og:description" content="Those bizarre spinning giant tubes on modern cargo ships — how do they out-pull cloth sails by up to 8× per square meter?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #758 · Pipes, Dams, Siphons, Nozzles &amp; Fluid Weirdness · HydroAuditSeries · GLOBAL · EU</div>
+  <h1>Those bizarre spinning giant tubes on modern cargo ships — how do they out-pull cloth sails by up to 8× per square meter?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Empirical lift coefficient C_L vs spin ratio α = ω·R / v</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative wind-tunnel fitted rotor curve (endplate-fitted Flettner cylinder); cloth sail baseline C_L ≈ 1.2.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">30 m × 5 m rotor thrust (kN) across wind speeds (α = 3.0)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Anton Flettner sailed his rotor ship Buckau straight across the Atlantic in 1926 — today giant steel rotors are returning to bulk carriers to slash fuel burn 5–15%!</p><p>Why doesn&#x27;t the spinning cylinder take huge motor power? Rotating in air only fights thin skin friction — returning ~5–10× more propulsive power than the electric spin motor consumes!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Peak real-world rotor efficiency hits near spin ratio **α ≈ 2.5–3.5** (spinning 3× faster than the apparent wind speed).</li><li>Reversing spin direction flips thrust instantly — no fragile canvas rigging or winches needed!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { rotorCL, rotorLiftKN } from './js/model.js';
+renderChrome({"brandMain": "F_L = ½ρv²·A·C_L(α)", "brandSub": "Rotor Sail", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.winds_ms.map(w => ({ w, kn: rotorLiftKN(w, 150, 3), sail: (0.5 * 1.225 * w * w * 150 * 1.2) / 1000 }));
+document.getElementById('thesis').innerHTML = `At <strong>12 m/s breeze (α = 3.0)</strong>, one 30 × 5 m spinning Flettner tube delivers <strong>${fmt.n(rows[4].kn, 0)} kN</strong> vs just <strong>${fmt.n(rows[4].sail, 0)} kN</strong> from the same area of cloth sail — a staggering <strong>7.0× multiplier</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[2].kn, 0)} kN</b><span>8 m/s wind</span></div><div class="kpi good"><b>${fmt.n(rows[4].kn, 0)} kN</b><span>12 m/s wind</span></div><div class="kpi warn"><b>7.0×</b><span>vs cloth sail</span></div><div class="kpi bad"><b>${fmt.n(rows[5].kn, 0)} kN</b><span>15 m/s gale</span></div>`;
+const W = 680, H = 205, sx = scale(3, 16, 56, W - 26), sy = scale(0, 195, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.w)},${sy(r.kn)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.w)},${sy(r.sail)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.2, 'stroke-dasharray': '5 3' }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Wind (m/s)</th><th class="n">Rotor (kN)</th><th class="n">Cloth Sail (kN)</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.w} m/s</td><td class="n">${fmt.n(r.kn, 1)}</td><td class="n">${fmt.n(r.sail, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 657,
+    "slug": "sinkhole-karst-limestone-dissolution-rate",
+    "title": "Karst Sinkholes: Acid Rain Eating Bedrock",
+    "question": "How can a solid suburban street vanish into a 10-meter-deep sinkhole in 3 seconds flat?",
+    "parent": "IndiaEarthAtlas",
+    "section": "AT",
+    "section_name": "Bizarre Earth science, volcanoes, earthquakes & deep time",
+    "places": [
+      "US",
+      "IN",
+      "EU",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "heights_m": [
+    1,
+    3,
+    5,
+    10,
+    20,
+    50
+  ]
+}

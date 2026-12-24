@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 655,
+    "slug": "geothermal-gradient-deep-mine-heat-wall",
+    "title": "Deepest Mines: The Geothermal Heat Wall",
+    "question": "Why does South Africa’s 4 km deep Mponeng gold mine literally pump ice slurry underground just to keep rock walls from baking miners?",
+    "parent": "SubsurfaceQuarry",
+    "section": "AT",
+    "section_name": "Bizarre Earth science, volcanoes, earthquakes & deep time",
+    "places": [
+      "ZA",
+      "CA",
+      "IN",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "depths_km": [
+    0.5,
+    1,
+    2,
+    3,
+    4,
+    5
+  ]
+}

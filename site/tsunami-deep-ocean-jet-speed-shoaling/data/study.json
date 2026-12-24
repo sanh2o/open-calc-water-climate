@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 613,
+    "slug": "tsunami-deep-ocean-jet-speed-shoaling",
+    "title": "Tsunami Physics: Jet Speed in Deep Ocean",
+    "question": "How can a tsunami barely half a meter tall in mid-ocean outrun a commercial jetliner — then rear up into a deadly wall at the beach?",
+    "parent": "GlobalFloodBench",
+    "section": "AP",
+    "section_name": "Bizarre maritime, ocean, tides, ships & buoyancy math",
+    "places": [
+      "JP",
+      "IN",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "depths_m": [
+    4000,
+    1000,
+    200,
+    50,
+    10,
+    2
+  ]
+}

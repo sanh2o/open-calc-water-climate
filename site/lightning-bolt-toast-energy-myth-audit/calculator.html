@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Can You Power a City With Lightning?</title>
+<meta name="description" content="Dial bolt energy (GJ), capture efficiency (%), and home use">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #457 · Cosmic, deep-earth &amp; planetary-scale what-ifs</div>
+  <h1>Dial bolt energy (GJ), capture efficiency (%), and home use</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Bolt energy (GJ) <span class="v" id="l-g"></span></label><input id="r-g" type="range" min="0.5" max="10" step="0.5" value="1.0"></div>
+<div class="ctl"><label>Capture efficiency (%) <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="1" max="50" step="1" value="10"></div>
+<div class="ctl"><label>Home demand (kWh/d) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="5" max="40" step="1" value="10"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Captured kWh across capture efficiency (1% → 50%)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { boltKwh, usableKwh, homeDays, toastSlices } from './js/model.js';
+renderChrome({"brandMain": "1 GJ ≈ 278 kWh", "brandSub": "Lightning Myth", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rg = document.getElementById('r-g'), re = document.getElementById('r-e'), rh = document.getElementById('r-h');
+function render() {
+  const gj = +rg.value, eff = +re.value, hd = +rh.value;
+  const u = usableKwh(gj, eff), days = homeDays(u, hd), tst = toastSlices(u);
+  document.getElementById('l-g').textContent = `${gj.toFixed(1)} GJ`;
+  document.getElementById('l-e').textContent = `${eff}%`;
+  document.getElementById('l-h').textContent = `${hd} kWh/d`;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${fmt.n(u, 1)} kWh</b><span>Captured</span></div><div class="kpi"><b>${fmt.n(days, 1)} d</b><span>Home days</span></div><div class="kpi"><b>${fmt.n(tst, 0)}</b><span>Toast slices</span></div><div class="kpi bad"><b>${fmt.n(u / 75, 2)}</b><span>EV charges (75 kWh)</span></div>`;
+  document.getElementById('cc-note').textContent = `A dramatic 30 µs flash is huge power, tiny energy — solar panels easily win!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 195, maxU = Math.max(50, usableKwh(gj, 50) * 1.1);
+  const sx = scale(0, 50, 48, W - 24), sy = scale(0, maxU, 160, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('path', { d: `M${sx(0)},${sy(0)} L${sx(50)},${sy(usableKwh(gj, 50))}`, fill: 'none', stroke: COL.ochre, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(eff), cy: sy(u), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+  [0, 10, 25, 50].forEach(x => text(g, sx(x), 180, `${x}%`, { 'text-anchor': 'middle', 'font-size': 9.5 }));
+}
+[rg, re, rh].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

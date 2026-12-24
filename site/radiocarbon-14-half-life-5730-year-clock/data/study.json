@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 653,
+    "slug": "radiocarbon-14-half-life-5730-year-clock",
+    "title": "Carbon-14 Clock: Why It Stops at 50,000 Years",
+    "question": "Why can archaeologists carbon-date a 4,000-year-old scroll effortlessly — yet never carbon-date a dinosaur bone?",
+    "parent": "PanchangAudit",
+    "section": "AT",
+    "section_name": "Bizarre Earth science, volcanoes, earthquakes & deep time",
+    "places": [
+      "GLOBAL",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ages": [
+    0,
+    1000,
+    5730,
+    11460,
+    20000,
+    30000,
+    50000
+  ]
+}

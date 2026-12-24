@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 758,
+    "slug": "flettner-rotor-ship-spinning-cylinder-sail",
+    "title": "Flettner Rotor Ships: Spinning Towers That Beat Sails",
+    "question": "Those bizarre spinning giant tubes on modern cargo ships — how do they out-pull cloth sails by up to 8× per square meter?",
+    "parent": "HydroAuditSeries",
+    "section": "BD",
+    "section_name": "Pipes, Dams, Siphons, Nozzles & Fluid Weirdness",
+    "places": [
+      "GLOBAL",
+      "EU"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "winds_ms": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    15
+  ]
+}

@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Listening to Voyager 1 Across 165 AU</title>
+<meta name="description" content="Voyager 1 whispers back to Earth with a refrigerator-bulb 23-watt radio from 25 billion km away — how faint is the signal?">
+<meta property="og:title" content="Listening to Voyager 1 Across 165 AU">
+<meta property="og:description" content="Voyager 1 whispers back to Earth with a refrigerator-bulb 23-watt radio from 25 billion km away — how faint is the signal?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #459 · Cosmic, deep-earth &amp; planetary-scale what-ifs · SamratYantraAudit · GLOBAL · US · AU · ES</div>
+  <h1>Voyager 1 whispers back to Earth with a refrigerator-bulb 23-watt radio from 25 billion km away — how faint is the signal?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>One-way light time (minutes / hours) &amp; signal attenuation (dB)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Inverse-square spreading slashes received power 4× every time distance doubles!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Deep-space radio milestones (8.4 GHz X-band)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Next time your Wi-Fi drops behind two drywall walls, spare a thought for NASA&#x27;s Deep Space Network: catching a 23-watt whisper from interstellar space after a 23-hour light-speed commute!</p><p>The magic recipe isn&#x27;t brute transmitter wattage — it&#x27;s giant parabolic dishes (70 m), liquid-helium-cooled amplifiers, and slowing data down to a patient 160 bits per second.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Every time distance increases 10×, free-space path loss jumps exactly +20 dB (100× weaker power!).</li><li>Inverse-square math explains why Wi-Fi 60 GHz struggles across rooms while Voyager X-band still reaches home from beyond Pluto.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { fsplDb, lightTimeHours, rxDbw } from './js/model.js';
+renderChrome({"brandMain": "23 W · 165 AU", "brandSub": "Voyager Link Budget", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.targets.map(t => ({ ...t, fspl: fsplDb(t.au), lt: lightTimeHours(t.au), prx: rxDbw(t.au, data.tx_w) }));
+const v1 = rows[4];
+document.getElementById('thesis').innerHTML = `From <strong>165 AU</strong>, Voyager 1’s 23-watt whisper takes <strong>${fmt.n(v1.lt, 1)} hours</strong> one-way to reach Earth — enduring <strong>${fmt.n(v1.fspl, 0)} dB</strong> of path loss to land at <strong>${fmt.n(v1.prx, 1)} dBW</strong> inside a 70 m DSN dish!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>23 W</b><span>Voyager Tx power</span></div><div class="kpi warn"><b>${fmt.n(v1.lt, 1)} h</b><span>One-way light time</span></div><div class="kpi bad"><b>${fmt.n(v1.fspl, 0)} dB</b><span>Space path loss</span></div><div class="kpi bad"><b>${fmt.n(v1.prx, 0)} dBW</b><span>Arriving signal</span></div>`;
+const W = 680, H = 205, sx = scale(180, 340, 195, W - 70);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => { const y = 14 + i * 33; text(g, 187, y + 16, r.name, { 'text-anchor': 'end', 'font-size': 10 }); const b = svg('rect', { x: 195, y: y + 2, width: Math.max(4, sx(r.fspl) - 195), height: 22, rx: 3, fill: r.au > 30 ? COL.terra : COL.indigo }, g); text(g, sx(r.fspl) + 6, y + 16, `${fmt.n(r.fspl, 0)} dB`, { class: 'lbl' }); hover(b, `<b>${r.name}</b><br>Light time: ${r.lt < 1 ? fmt.n(r.lt * 60, 1) + ' min' : fmt.n(r.lt, 2) + ' h'} · Rx: ${fmt.n(r.prx, 1)} dBW`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Target</th><th class="n">Light Time</th><th class="n">FSPL (dB)</th><th class="n">Rx (dBW)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.lt < 0.01 ? fmt.n(r.lt * 3600, 1) + ' s' : r.lt < 2 ? fmt.n(r.lt * 60, 1) + ' min' : fmt.n(r.lt, 1) + ' h'}</td><td class="n">${fmt.n(r.fspl, 1)}</td><td class="n">${fmt.n(r.prx, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

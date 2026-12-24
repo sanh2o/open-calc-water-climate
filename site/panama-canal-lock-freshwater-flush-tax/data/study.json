@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 615,
+    "slug": "panama-canal-lock-freshwater-flush-tax",
+    "title": "Panama Canal: 200 Million L Flush Per Ship",
+    "question": "How much drinking-grade freshwater gets dumped straight into the ocean every single time one cargo ship crosses the Panama Canal?",
+    "parent": "ChokepointAtlas",
+    "section": "AP",
+    "section_name": "Bizarre maritime, ocean, tides, ships & buoyancy math",
+    "places": [
+      "PA",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "transits": [
+    15,
+    22,
+    28,
+    32,
+    36,
+    40
+  ]
+}

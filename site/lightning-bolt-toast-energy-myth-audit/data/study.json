@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "num": 457,
+    "slug": "lightning-bolt-toast-energy-myth-audit",
+    "title": "Can You Power a City With Lightning?",
+    "question": "If we somehow caught EVERY lightning bolt on Earth, could humanity throw away all its power plants?",
+    "parent": "GridAtlas",
+    "section": "Z",
+    "section_name": "Cosmic, deep-earth & planetary-scale what-ifs",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "BR",
+      "US",
+      "ZA"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "bolts": [
+    {
+      "name": "Small CG bolt (0.5 GJ)",
+      "gj": 0.5
+    },
+    {
+      "name": "Typical CG bolt (1.0 GJ)",
+      "gj": 1.0
+    },
+    {
+      "name": "Strong bolt (3.0 GJ)",
+      "gj": 3.0
+    },
+    {
+      "name": "Rare superbolt (5.0 GJ)",
+      "gj": 5.0
+    }
+  ]
+}

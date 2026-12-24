@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "num": 658,
+    "slug": "volcanic-vei-scale-tambora-vs-st-helens",
+    "title": "Volcanic VEI Scale: Tambora Dwarfed St. Helens",
+    "question": "Mount St. Helens blew off an entire mountaintop (VEI 5) — how many times bigger was Tambora 1815 (VEI 7) or Toba (VEI 8)?",
+    "parent": "IndiaEarthAtlas",
+    "section": "AT",
+    "section_name": "Bizarre Earth science, volcanoes, earthquakes & deep time",
+    "places": [
+      "ID",
+      "US",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "events": [
+    {
+      "name": "Stromboli typical",
+      "vei": 2
+    },
+    {
+      "name": "Eyjafjallajökull (2010)",
+      "vei": 4
+    },
+    {
+      "name": "Mt. St. Helens (1980)",
+      "vei": 5
+    },
+    {
+      "name": "Pinatubo (1991)",
+      "vei": 6
+    },
+    {
+      "name": "Tambora (1815)",
+      "vei": 7
+    },
+    {
+      "name": "Toba (~74 ka)",
+      "vei": 8
+    }
+  ]
+}

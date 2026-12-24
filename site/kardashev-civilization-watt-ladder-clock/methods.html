@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Humanity’s Kardashev Countdown Clock</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #460</div>
+  <h1>How Humanity’s Kardashev Countdown Clock is computed</h1>
+  <p class="thesis">Exact Carl Sagan (1973) continuous Kardashev formula K = (log₁₀(P_W) − 6) / 10 and compound growth time t = ln(P_target / P_now) / ln(1 + g).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">K = (log10(P_Watts) − 6) / 10<br>Type I = 1e16 W (K=1.0) · Type II = 1e26 W (K=2.0) · Type III = 1e36 W (K=3.0)<br>Years_to_Type_I = ln(1e16 / P_now) / ln(1 + g)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Kardashev (1964) &amp; Sagan (1973):</strong> Continuous logarithmic civilization energy scale.</li><li><strong>Energy Institute Statistical Review:</strong> Global primary energy consumption ≈ 19–20 TW (~600 EJ/yr).</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes constant exponential energy growth; ignores efficiency decoupling, population plateau, and off-planet solar harvesting.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "K ≈ 0.73", "brandSub": "Sagan–Kardashev Scale", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

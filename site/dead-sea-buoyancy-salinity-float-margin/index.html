@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Dead Sea Buoyancy: Reading a Book Hands-Free</title>
+<meta name="description" content="Why does a human sink like a rock in a pool after exhaling, yet bob effortlessly like a cork on the Dead Sea?">
+<meta property="og:title" content="Dead Sea Buoyancy: Reading a Book Hands-Free">
+<meta property="og:description" content="Why does a human sink like a rock in a pool after exhaling, yet bob effortlessly like a cork on the Dead Sea?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #619 · Bizarre maritime, ocean, tides, ships &amp; buoyancy math · IndiaWaterSim · GLOBAL</div>
+  <h1>Why does a human sink like a rock in a pool after exhaling, yet bob effortlessly like a cork on the Dead Sea?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Fraction of human body floating ABOVE surface (%) by water type</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Assumes ρ_body = 985 kg/m³ (inflated lungs); full exhale rises to ~1,010 kg/m³ (sinks in fresh pools!).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Float margin across famous saline &amp; fresh waters</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Notice how razor-thin your float margin really is in a swimming pool: inhale and you float (1.5%); exhale and your average density crosses 1,010 kg/m³ and you sink straight to the bottom!</p><p>The Dead Sea dissolves ~34% salt by weight — pushing density 24% past pure water so even swimming face-down feels oddly like trying to push a beachball under.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Scuba divers carry extra lead weight in seawater (+2–4 kg) compared to freshwater lakes to compensate for 2.5% extra density.</li><li>If you ever fall in cold water, take a deep calm breath and lean back — inflated lungs give free positive buoyancy.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { floatAbovePct, netLiftKg } from './js/model.js';
+renderChrome({"brandMain": "f_out=1−ρ_b/ρ_w", "brandSub": "Salinity Float", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.waters.map(w => ({ ...w, ab: floatAbovePct(985, w.rho), lift: netLiftKg(70, 985, w.rho) }));
+document.getElementById('thesis').innerHTML = `With inflated lungs (<strong>985 kg/m³</strong>), a freshwater pool shows just <strong>${fmt.n(rows[0].ab, 1)}%</strong> of you — drop into the <strong>Dead Sea</strong> and <strong>${fmt.n(rows[4].ab, 1)}%</strong> pops above the waves (+<strong>${fmt.n(rows[4].lift, 1)} kg</strong> upward lift)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(rows[0].ab, 1)}%</b><span>Pool (fresh)</span></div><div class="kpi warn"><b>${fmt.n(rows[1].ab, 1)}%</b><span>Ocean</span></div><div class="kpi good"><b>${fmt.n(rows[3].ab, 1)}%</b><span>Great Salt Lake</span></div><div class="kpi good"><b>${fmt.n(rows[4].ab, 1)}%</b><span>Dead Sea</span></div>`;
+const W = 680, H = 205, sx = scale(0, 24, 155, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 35;
+  text(g, 148, y + 16, r.name, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 155, y, width: Math.max(5, sx(r.ab) - 155), height: 22, rx: 3, fill: r.ab > 10 ? COL.sage : r.ab > 3 ? COL.teal : COL.terra }, g);
+  text(g, sx(r.ab) + 6, y + 16, `${fmt.n(r.ab, 1)}% (+${fmt.n(r.lift, 1)} kg)`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Water Body</th><th class="n">ρ (kg/m³)</th><th class="n">Above (%)</th><th class="n">Lift (70 kg)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.rho}</td><td class="n">${fmt.n(r.ab, 1)}%</td><td class="n">+${fmt.n(r.lift, 1)} kg</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

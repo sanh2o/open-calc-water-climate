@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "num": 616,
+    "slug": "container-ship-fuel-per-ton-km-miracle",
+    "title": "Why Shipping a Container Beats Driving It",
+    "question": "Why does hauling a ton of bananas 10,000 km across an ocean burn less energy than driving it 700 km in a truck?",
+    "parent": "ChokepointAtlas",
+    "section": "AP",
+    "section_name": "Bizarre maritime, ocean, tides, ships & buoyancy math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "modes": [
+    {
+      "name": "Container ship",
+      "mj": 0.15
+    },
+    {
+      "name": "Freight rail",
+      "mj": 0.3
+    },
+    {
+      "name": "Heavy diesel truck",
+      "mj": 2.2
+    },
+    {
+      "name": "Cargo airliner",
+      "mj": 14.0
+    }
+  ]
+}

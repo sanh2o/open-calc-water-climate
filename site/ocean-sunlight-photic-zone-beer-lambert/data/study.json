@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "num": 618,
+    "slug": "ocean-sunlight-photic-zone-beer-lambert",
+    "title": "Ocean Sunlight Depth: 99% Gone by 200 m",
+    "question": "Earth’s oceans average 3,700 m deep — how shallow is the entire sunlit band where photosynthesis can actually happen?",
+    "parent": "IndiaEarthAtlas",
+    "section": "AP",
+    "section_name": "Bizarre maritime, ocean, tides, ships & buoyancy math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "waters": [
+    {
+      "name": "Ultra-clear open blue",
+      "k": 0.023
+    },
+    {
+      "name": "Typical tropical sea",
+      "k": 0.045
+    },
+    {
+      "name": "Temperate coastal",
+      "k": 0.12
+    },
+    {
+      "name": "Algae-rich bay",
+      "k": 0.25
+    },
+    {
+      "name": "Muddy river estuary",
+      "k": 0.8
+    }
+  ]
+}

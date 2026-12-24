@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Poiseuille’s r⁴ Cliff: Why a 20% Clog Kills 59% of Flow</title>
+<meta name="description" content="A mineral scale layer or artery plaque shrinks a pipe’s radius by just 20% — why does water flow plunge by almost 60%?">
+<meta property="og:title" content="Poiseuille’s r⁴ Cliff: Why a 20% Clog Kills 59% of Flow">
+<meta property="og:description" content="A mineral scale layer or artery plaque shrinks a pipe’s radius by just 20% — why does water flow plunge by almost 60%?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #751 · Pipes, Dams, Siphons, Nozzles &amp; Fluid Weirdness · IndiaWaterSim · GLOBAL · IN</div>
+  <h1>A mineral scale layer or artery plaque shrinks a pipe’s radius by just 20% — why does water flow plunge by almost 60%?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Remaining flow (%) vs radius reduction from scale/plaque buildup</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Laminar flow at fixed pressure drop ΔP (Q / Q₀ = (1 − clog)⁴); required ΔP / ΔP₀ = 1 / (1 − clog)⁴.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Pipe/artery narrowing %, remaining flow &amp; required pump pressure</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every cardiologist fears the 4th power: a seemingly minor 30% narrowing in vessel radius slashes natural blood flow by <strong>76%</strong>!</p><p>That exact same r⁴ cliff destroys urban hard-water pipes, coffee-machine boilers, and drip-irrigation emitters.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Doubling a home water riser from 15 mm → 20 mm radius boosts laminar flow potential by <strong>3.16×</strong>!</li><li>Keep municipal pressure constant and descale early — waiting until 50% buildup costs <strong>16×</strong> pumping energy.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { flowRemain, pressureMult } from './js/model.js';
+renderChrome({"brandMain": "Q ∝ r⁴", "brandSub": "Pipe Clog r⁴", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.clogs_pct.map(c => ({ c, q: flowRemain(c), p: pressureMult(c) }));
+document.getElementById('thesis').innerHTML = `Just <strong>10% radial crust</strong> wipes out <strong>${fmt.pct(1 - rows[1].q, 1)} of laminar flow</strong>! Reach <strong>50% narrowing</strong> and flow collapses to <strong>${fmt.pct(rows[5].q, 2)}</strong> — demanding <strong>16.0× pump pressure</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${fmt.pct(rows[1].q, 0)}</b><span>Flow @ 10% clog</span></div><div class="kpi bad"><b>${fmt.pct(rows[2].q, 0)}</b><span>Flow @ 20% clog</span></div><div class="kpi bad"><b>${fmt.pct(rows[5].q, 1)}</b><span>Flow @ 50% clog</span></div><div class="kpi bad"><b>16.0×</b><span>Pump ΔP @ 50%</span></div>`;
+const W = 680, H = 205, sx = scale(-2, 62, 56, W - 26), sy = scale(0, 1.06, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.c)},${sy(r.q)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.c), cy: sy(r.q), r: 5, fill: r.q < 0.5 ? COL.terra : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Radius Clog %</th><th class="n">Flow Left</th><th class="n">Pressure Needed</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.c}%</td><td class="n">${fmt.pct(r.q, 1)}</td><td class="n">${fmt.n(r.p, 2)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

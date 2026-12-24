@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Dams Are Fat Triangles: Depth-Cubed Torque</title>
+<meta name="description" content="Hoover Dam is only 14 m thick at its road crest — so why does its buried concrete base balloon to 201 meters wide?">
+<meta property="og:title" content="Why Dams Are Fat Triangles: Depth-Cubed Torque">
+<meta property="og:description" content="Hoover Dam is only 14 m thick at its road crest — so why does its buried concrete base balloon to 201 meters wide?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #756 · Pipes, Dams, Siphons, Nozzles &amp; Fluid Weirdness · HydroAuditSeries · US · IN · GLOBAL</div>
+  <h1>Hoover Dam is only 14 m thick at its road crest — so why does its buried concrete base balloon to 201 meters wide?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total hydrostatic push (MN per meter of dam width) vs water depth (m)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Notice lake LENGTH never matters — a 10 m-wide pond and a 100 km-long ocean push identically at the same depth!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Depth → base pressure, thrust per meter &amp; overturning torque</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Here&#x27;s the classic &#x27;Hydrostatic Paradox&#x27;: a gigantic 100 km-long reservoir exerts the EXACT same pressure on a dam as a 1-meter-thick slice of water at the exact same height!</p><p>Resultant force acts at exactly H/3 above the bottom — pulling straight sideways where a gravity dam packs maximum mass.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Raising reservoir height just +10% raises overturning torque by **+33%** (`1.1³ = 1.331`) — check spillways before topping up dams!</li><li>Garden retaining walls behave identically: every doubling of soil depth multiplies tip-over force ~8×.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { baseMPa, thrustMNm, torqueMNmPerM } from './js/model.js';
+renderChrome({"brandMain": "M/W = ρ·g·H³ / 6", "brandSub": "Dam Torque H³", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.depths_m.map(h => ({ h, p: baseMPa(h), f: thrustMNm(h), m: torqueMNmPerM(h) }));
+document.getElementById('thesis').innerHTML = `From a <strong>50 m wall</strong> to a <strong>200 m Hoover-scale dam</strong> (4× deeper): push jumps <strong>16× (${fmt.n(rows[2].f, 1)} → ${fmt.n(rows[5].f, 0)} MN/m)</strong> while overturning torque skyrockets <strong>64× to ${fmt.n(rows[5].m / 1000, 1)} GN·m/m</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].f, 2)} MN/m</b><span>10 m wall</span></div><div class="kpi warn"><b>${fmt.n(rows[2].f, 1)} MN/m</b><span>50 m dam</span></div><div class="kpi bad"><b>${fmt.n(rows[5].f, 0)} MN/m</b><span>200 m Hoover</span></div><div class="kpi bad"><b>64×</b><span>Torque (50→200m)</span></div>`;
+const W = 680, H = 205, sx = scale(0, 210, 56, W - 26), sy = scale(0, 215, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.h)},${sy(r.f)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.h), cy: sy(r.f), r: 5, fill: r.h >= 150 ? COL.terra : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Depth (m)</th><th class="n">Base MPa</th><th class="n">Thrust (MN/m)</th><th class="n">Torque (MN·m/m)</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.h} m</td><td class="n">${fmt.n(r.p, 2)}</td><td class="n">${fmt.n(r.f, 1)}</td><td class="n">${fmt.n(r.m, 0)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

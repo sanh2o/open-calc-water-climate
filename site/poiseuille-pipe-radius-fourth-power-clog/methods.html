@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Poiseuille’s r⁴ Cliff: Why a 20% Clog Kills 59% of Flow</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #751</div>
+  <h1>How Poiseuille’s r⁴ Cliff: Why a 20% Clog Kills 59% of Flow is computed</h1>
+  <p class="thesis">Flow factor = (1 − c)⁴; required pressure multiplier = 1 / (1 − c)⁴ where c = radial clog fraction.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Q = (π · ΔP · r⁴) / (8 · μ · L)<br>Q / Q₀ = (1 − c)⁴   |   ΔP / ΔP₀ = (1 − c)⁻⁴</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Poiseuille, J. L. M. (1840); Sutera &amp; Skalak (1993), Annu. Rev. Fluid Mech.:</strong> Classic laminar pipe &amp; arterial r⁴ law.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Steady Newtonian laminar flow; turbulent city mains follow closer to r^2.5–r^2.6 (Hazen–Williams / Darcy).</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Q ∝ r⁴", "brandSub": "Pipe Clog r⁴", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

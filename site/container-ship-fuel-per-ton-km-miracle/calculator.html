@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Why Shipping a Container Beats Driving It</title>
+<meta name="description" content="Dial cargo mass (tonnes) and ocean voyage (km)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #616 · Bizarre maritime, ocean, tides, ships &amp; buoyancy math</div>
+  <h1>Dial cargo mass (tonnes) and ocean voyage (km)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Cargo weight (tonnes) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="1" max="50" step="1" value="20"></div>
+<div class="ctl"><label>Voyage distance (km) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="500" max="15000" step="500" value="10000"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Total energy (GJ) for your shipment by mode</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { freightMJ, equivTruckKm } from './js/model.js';
+renderChrome({"brandMain": "MJ / tonne-km", "brandSub": "Freight Energy", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rm = document.getElementById('r-m'), rd = document.getElementById('r-d');
+function render() {
+  const m = +rm.value, d = +rd.value;
+  const eS = freightMJ(m, d, 0.15) / 1000, eR = freightMJ(m, d, 0.30) / 1000, eT = freightMJ(m, d, 2.2) / 1000, eA = freightMJ(m, d, 14) / 1000;
+  document.getElementById('l-m').textContent = `${m} t`;
+  document.getElementById('l-d').textContent = `${fmt.n(d, 0)} km`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(eS, 1)} GJ</b><span>By ship</span></div><div class="kpi good"><b>${fmt.n(eR, 1)} GJ</b><span>By rail</span></div><div class="kpi warn"><b>${fmt.n(eT, 0)} GJ</b><span>By truck</span></div><div class="kpi bad"><b>${fmt.n(eA, 0)} GJ</b><span>By plane</span></div>`;
+  document.getElementById('cc-note').textContent = `That ${fmt.n(d, 0)} km ocean trip uses the exact same energy as trucking just ${fmt.n(equivTruckKm(d), 0)} km!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 165, sx = scale(0, Math.max(10, eA * 1.15), 85, W - 36);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Ship', eS, COL.sage], ['Rail', eR, COL.teal], ['Truck', eT, COL.ochre], ['Air', eA, COL.terra]].forEach(([lbl, v, col], i) => {
+    const y = 18 + i * 35;
+    text(g, 78, y + 16, lbl, { 'text-anchor': 'end', 'font-size': 10.5 });
+    svg('rect', { x: 85, y, width: Math.max(4, sx(v) - 85), height: 22, rx: 3, fill: col }, g);
+  });
+}
+[rm, rd].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

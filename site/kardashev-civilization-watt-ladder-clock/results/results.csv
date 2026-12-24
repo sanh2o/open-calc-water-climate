@@ -1,0 +1,6 @@
+rung,watts,kardashev_k,years_at_2pct
+"1900 Earth (~1.4 TW)",1.40e+12,0.615,0
+"Humanity today (~19 TW)",1.90e+13,0.728,0
+"Planetary ceiling (173k TW)",1.73e+17,1.124,460
+"Type I (10^16 W)",1.00e+16,1.000,316
+"Type II Dyson (10^26 W)",1.00e+26,2.000,1479

@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "num": 454,
+    "slug": "deep-ocean-mariana-crush-pressure-wall",
+    "title": "Mariana Trench Crush-Pressure Audit",
+    "question": "How many elephants are effectively standing on every square centimetre at the bottom of Challenger Deep (10,935 m)?",
+    "parent": "HydroAuditSeries",
+    "section": "Z",
+    "section_name": "Cosmic, deep-earth & planetary-scale what-ifs",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "PH",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "landmarks": [
+    {
+      "name": "Recreational SCUBA",
+      "z_m": 30
+    },
+    {
+      "name": "Nuclear sub test depth",
+      "z_m": 400
+    },
+    {
+      "name": "Titanic wreck site",
+      "z_m": 3800
+    },
+    {
+      "name": "Average ocean floor",
+      "z_m": 3700
+    },
+    {
+      "name": "Challenger Deep",
+      "z_m": 10935
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 756,
+    "slug": "hoover-dam-hydrostatic-depth-triangular-load",
+    "title": "Why Dams Are Fat Triangles: Depth-Cubed Torque",
+    "question": "Hoover Dam is only 14 m thick at its road crest — so why does its buried concrete base balloon to 201 meters wide?",
+    "parent": "HydroAuditSeries",
+    "section": "BD",
+    "section_name": "Pipes, Dams, Siphons, Nozzles & Fluid Weirdness",
+    "places": [
+      "US",
+      "IN",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "depths_m": [
+    10,
+    25,
+    50,
+    100,
+    150,
+    200
+  ]
+}

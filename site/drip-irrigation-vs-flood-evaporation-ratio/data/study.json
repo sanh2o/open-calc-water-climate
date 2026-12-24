@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "num": 759,
+    "slug": "drip-irrigation-vs-flood-evaporation-ratio",
+    "title": "Drip vs Flood Irrigation: Halving Groundwater Draw",
+    "question": "To deliver 5,000 m³ of water straight into a hectare of crop roots, how much groundwater does open flooding waste compared to drip lines?",
+    "parent": "IndiaWaterSim",
+    "section": "BD",
+    "section_name": "Pipes, Dams, Siphons, Nozzles & Fluid Weirdness",
+    "places": [
+      "IN",
+      "US",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "methods": [
+    {
+      "name": "Open Flood",
+      "eff": 0.45
+    },
+    {
+      "name": "Furrow",
+      "eff": 0.6
+    },
+    {
+      "name": "Center Pivot",
+      "eff": 0.75
+    },
+    {
+      "name": "Micro-Sprinkler",
+      "eff": 0.8
+    },
+    {
+      "name": "Surface Drip",
+      "eff": 0.9
+    },
+    {
+      "name": "Subsurface Drip",
+      "eff": 0.95
+    }
+  ]
+}

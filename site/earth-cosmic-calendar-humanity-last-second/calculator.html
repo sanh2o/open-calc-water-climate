@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Earth’s 4.54B-Year Calendar: Last 35 Seconds</title>
+<meta name="description" content="Slide log₁₀(years ago) to place any event on Dec 31">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #660 · Bizarre Earth science, volcanoes, earthquakes &amp; deep time</div>
+  <h1>Slide log₁₀(years ago) to place any event on Dec 31</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>log₁₀(Years ago) <span class="v" id="l-y"></span></label><input id="r-y" type="range" min="1" max="9.6" step="0.2" value="3.7"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Time remaining before midnight (log₁₀ s)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { secBeforeMidnight, daysBeforeMidnight } from './js/model.js';
+renderChrome({"brandMain": "1 sec = 143.9 yr", "brandSub": "Earth Calendar", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ry = document.getElementById('r-y');
+function render() {
+  const e = +ry.value, yr = Math.pow(10, e), s = secBeforeMidnight(yr), d = daysBeforeMidnight(yr);
+  document.getElementById('l-y').textContent = yr >= 1e6 ? `${(yr/1e6).toFixed(1)} Myr` : `${fmt.n(yr, 0)} yr`;
+  document.getElementById('ck').innerHTML = `<div class="kpi bad"><b>${s >= 86400 ? d.toFixed(1)+' d' : s >= 3600 ? (s/3600).toFixed(1)+' h' : s >= 60 ? (s/60).toFixed(1)+' m' : s.toFixed(2)+' s'}</b><span>Before midnight</span></div><div class="kpi"><b>143.9 yr</b><span>Per second</span></div><div class="kpi warn"><b>${fmt.n(yr / 80, 0)}</b><span>Lifespans</span></div><div class="kpi"><b>${(yr / 4.54e9 * 100).toFixed(yr < 1e7 ? 5 : 2)}%</b><span>Of Earth history</span></div>`;
+  document.getElementById('cc-note').textContent = `An entire 80-year human life flashes by in just 0.56 seconds on Earth’s calendar!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(1, 9.6, 48, W - 24), sy = scale(-1.5, 7.6, 155, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('path', { d: `M${sx(1)},${sy(Math.log10(secBeforeMidnight(10)))} L${sx(9.6)},${sy(Math.log10(secBeforeMidnight(Math.pow(10, 9.6))))}`, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(e), cy: sy(Math.log10(s)), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[ry].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

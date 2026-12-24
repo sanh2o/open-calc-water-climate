@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 460,
+    "slug": "kardashev-civilization-watt-ladder-clock",
+    "title": "Humanity’s Kardashev Countdown Clock",
+    "question": "How close is humanity to Type I civilization — and when would waste heat boil the planet first?",
+    "parent": "GridAtlas",
+    "section": "Z",
+    "section_name": "Cosmic, deep-earth & planetary-scale what-ifs",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CN",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "now_tw": 19.0,
+  "rungs": [
+    {
+      "name": "1900 Earth (~1.4 TW)",
+      "w": 1400000000000.0
+    },
+    {
+      "name": "Humanity today (~19 TW)",
+      "w": 19000000000000.0
+    },
+    {
+      "name": "Planetary ceiling (173k TW)",
+      "w": 1.73e+17
+    },
+    {
+      "name": "Type I (10^16 W)",
+      "w": 1e+16
+    },
+    {
+      "name": "Type II Dyson (10^26 W)",
+      "w": 1e+26
+    }
+  ]
+}

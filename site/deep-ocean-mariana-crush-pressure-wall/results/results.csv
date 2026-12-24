@@ -1,0 +1,6 @@
+landmark,depth_m,pressure_atm,kg_cm2,compression_pct
+"Recreational SCUBA",30,4.0,4.1,0.014
+"Nuclear sub test depth",400,40.7,42.0,0.183
+"Titanic wreck site",3800,378.1,390.7,1.737
+"Average ocean floor",3700,368.2,380.4,1.691
+"Challenger Deep",10935,1086.2,1122.3,4.998

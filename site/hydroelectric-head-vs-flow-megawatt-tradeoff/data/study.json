@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 760,
+    "slug": "hydroelectric-head-vs-flow-megawatt-tradeoff",
+    "title": "Hydro Turbine Math: Mountain Jet vs Giant River",
+    "question": "Both generate 100 MW — why does an Alpine Pelton plant fit inside a tiny pipe while a river Kaplan dam swallows Niagara-sized flow?",
+    "parent": "GridAtlas",
+    "section": "BD",
+    "section_name": "Pipes, Dams, Siphons, Nozzles & Fluid Weirdness",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CA"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "heads_m": [
+    10,
+    25,
+    50,
+    100,
+    250,
+    500
+  ]
+}

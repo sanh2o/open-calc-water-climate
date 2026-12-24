@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Drip vs Flood Irrigation: Halving Groundwater Draw</title>
+<meta name="description" content="To deliver 5,000 m³ of water straight into a hectare of crop roots, how much groundwater does open flooding waste compared to drip lines?">
+<meta property="og:title" content="Drip vs Flood Irrigation: Halving Groundwater Draw">
+<meta property="og:description" content="To deliver 5,000 m³ of water straight into a hectare of crop roots, how much groundwater does open flooding waste compared to drip lines?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #759 · Pipes, Dams, Siphons, Nozzles &amp; Fluid Weirdness · IndiaWaterSim · IN · US · GLOBAL</div>
+  <h1>To deliver 5,000 m³ of water straight into a hectare of crop roots, how much groundwater does open flooding waste compared to drip lines?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Gross water pumped (m³/ha) to deliver 5,000 m³/ha net to crop roots</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard FAO Irrigation &amp; Drainage Paper 56 / Brouwer typical application efficiencies.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Irrigation method, FAO efficiency &amp; water saved vs open flood</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Open-field flooding loses over HALF its pumped water to hot daytime evaporation, tail runoff, and deep percolation past the root zone!</p><p>Wait — watch the &#x27;Irrigation Paradox&#x27;: some farmers switch to drip and expand planted acreage using saved water, keeping basin-wide groundwater draw high unless capped!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Converting 10 hectares from flood (45%) → drip (90%) saves **~55,550 m³ (55 million liters)** per crop season!</li><li>Even mulching bare soil between rows cuts daytime evaporation loss ~15–25% cheaply.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { grossWaterM3, pumpEnergyKwh } from './js/model.js';
+renderChrome({"brandMain": "V = V_crop / η", "brandSub": "Irrigation Eff", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.methods.map(m => { const g = grossWaterM3(5000, m.eff); return { ...m, g, loss: g - 5000, kwh: pumpEnergyKwh(g, 40) }; });
+document.getElementById('thesis').innerHTML = `Delivering <strong>5,000 m³/ha</strong> to crop roots costs <strong>${fmt.n(rows[0].g, 0)} m³</strong> pumped under flood (45%) vs <strong>${fmt.n(rows[4].g, 0)} m³</strong> under drip (90%) — saving <strong>${fmt.n(rows[0].g - rows[4].g, 0)} m³ &amp; ${fmt.n(rows[0].kwh - rows[4].kwh, 0)} kWh/ha</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(rows[0].g, 0)} m³</b><span>Flood (45%)</span></div><div class="kpi warn"><b>${fmt.n(rows[2].g, 0)} m³</b><span>Pivot (75%)</span></div><div class="kpi good"><b>${fmt.n(rows[4].g, 0)} m³</b><span>Drip (90%)</span></div><div class="kpi good"><b>−50%</b><span>Water &amp; kWh cut</span></div>`;
+const W = 680, H = 225, sx = scale(0, 12500, 130, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 32;
+  text(g, 122, y + 15, r.name, { 'text-anchor': 'end', 'font-size': 10.2 });
+  svg('rect', { x: 130, y, width: sx(r.g) - 130, height: 22, rx: 3, fill: r.eff < 0.65 ? COL.terra : r.eff < 0.85 ? COL.ochre : COL.sage }, g);
+  text(g, sx(r.g) + 6, y + 15, `${fmt.n(r.g, 0)} m³`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Method</th><th class="n">Eff</th><th class="n">Gross m³/ha</th><th class="n">kWh @ 40m</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${fmt.pct(r.eff, 0)}</td><td class="n">${fmt.n(r.g, 0)}</td><td class="n">${fmt.n(r.kwh, 0)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

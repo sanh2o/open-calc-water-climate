@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 455,
+    "slug": "continental-drift-fingernail-speed-clock",
+    "title": "Plate Tectonics vs. Your Fingernails",
+    "question": "Does India really crash into the Himalayas faster than your fingernails grow?",
+    "parent": "IndiaGeoHarness",
+    "section": "Z",
+    "section_name": "Cosmic, deep-earth & planetary-scale what-ifs",
+    "places": [
+      "IN",
+      "AU",
+      "US",
+      "EU",
+      "ZA"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rates": [
+    {
+      "name": "Eurasian Plate",
+      "mm_yr": 21,
+      "kind": "plate"
+    },
+    {
+      "name": "North American Plate",
+      "mm_yr": 23,
+      "kind": "plate"
+    },
+    {
+      "name": "Human fingernail",
+      "mm_yr": 36,
+      "kind": "bio"
+    },
+    {
+      "name": "Indian Plate",
+      "mm_yr": 50,
+      "kind": "plate"
+    },
+    {
+      "name": "Australian Plate",
+      "mm_yr": 68,
+      "kind": "plate"
+    },
+    {
+      "name": "Pacific Plate",
+      "mm_yr": 80,
+      "kind": "plate"
+    }
+  ]
+}

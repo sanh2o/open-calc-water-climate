@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 660,
+    "slug": "earth-cosmic-calendar-humanity-last-second",
+    "title": "Earth’s 4.54B-Year Calendar: Last 35 Seconds",
+    "question": "Compress Earth’s entire 4.54-billion-year history into a single 365-day calendar year — when does recorded human history finally start?",
+    "parent": "PanchangAudit",
+    "section": "AT",
+    "section_name": "Bizarre Earth science, volcanoes, earthquakes & deep time",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "events": [
+    {
+      "name": "First life (~3.8 Ga)",
+      "yr": 3800000000.0
+    },
+    {
+      "name": "Cambrian explosion",
+      "yr": 538000000.0
+    },
+    {
+      "name": "Dinosaurs extinct",
+      "yr": 66000000.0
+    },
+    {
+      "name": "Homo sapiens (~300 ka)",
+      "yr": 300000.0
+    },
+    {
+      "name": "Agriculture (~12 ka)",
+      "yr": 12000.0
+    },
+    {
+      "name": "Written history (5 ka)",
+      "yr": 5000
+    },
+    {
+      "name": "Industrial Rev (250 yr)",
+      "yr": 250
+    }
+  ]
+}

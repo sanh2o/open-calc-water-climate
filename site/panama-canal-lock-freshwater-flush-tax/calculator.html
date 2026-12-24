@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Panama Canal: 200 Million L Flush Per Ship</title>
+<meta name="description" content="Dial daily ship transits and lock recycling %">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #615 · Bizarre maritime, ocean, tides, ships &amp; buoyancy math</div>
+  <h1>Dial daily ship transits and lock recycling %</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Ships per day <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="10" max="45" step="1" value="36"></div>
+<div class="ctl"><label>Basin recycling (%) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="0" max="60" step="5" value="20"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Daily freshwater flushed (billion L/day)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { canalFlushGL, equivPeopleM } from './js/model.js';
+renderChrome({"brandMain": "V ≈ 200 ML / ship", "brandSub": "Canal Water Tax", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn = document.getElementById('r-n'), rr = document.getElementById('r-r');
+function render() {
+  const n = +rn.value, rec = +rr.value / 100, gl = canalFlushGL(n, 197, rec), ppl = equivPeopleM(n, 150, rec);
+  document.getElementById('l-n').textContent = `${n}/day`;
+  document.getElementById('l-r').textContent = `${rr.value}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi bad"><b>${fmt.n(gl, 2)} GL/d</b><span>Freshwater out</span></div><div class="kpi warn"><b>${fmt.n(ppl, 1)}M</b><span>People eq (@150L)</span></div><div class="kpi good"><b>${fmt.n(gl * 365, 0)} GL/yr</b><span>Annual draw</span></div><div class="kpi"><b>${fmt.n(gl * 400, 0)}</b><span>Olympic pools/d</span></div>`;
+  document.getElementById('cc-note').textContent = `1 Olympic pool = 2.5 ML — so ${fmt.n(gl, 2)} GL/day fills ~${fmt.n(gl * 400, 0)} pools EVERY single day!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(10, 45, 48, W - 24), sy = scale(0, 9.2, 155, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('path', { d: `M${sx(10)},${sy(canalFlushGL(10, 197, rec))} L${sx(45)},${sy(canalFlushGL(45, 197, rec))}`, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(n), cy: sy(gl), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rn, rr].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

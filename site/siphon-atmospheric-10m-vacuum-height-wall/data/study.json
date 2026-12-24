@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 753,
+    "slug": "siphon-atmospheric-10m-vacuum-height-wall",
+    "title": "The 10.3-Meter Siphon Wall: Why Vacuum Pumps Stall",
+    "question": "Why can’t the strongest suction pump or siphon on Earth pull 20 °C water higher than ~10 meters — and even LESS in Ladakh or hot tubs?",
+    "parent": "HydroAuditSeries",
+    "section": "BD",
+    "section_name": "Pipes, Dams, Siphons, Nozzles & Fluid Weirdness",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "temps_c": [
+    10,
+    20,
+    40,
+    60,
+    80,
+    90,
+    100
+  ]
+}

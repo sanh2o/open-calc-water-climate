@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Carbon-14 Clock: Why It Stops at 50,000 Years</title>
+<meta name="description" content="Why can archaeologists carbon-date a 4,000-year-old scroll effortlessly — yet never carbon-date a dinosaur bone?">
+<meta property="og:title" content="Carbon-14 Clock: Why It Stops at 50,000 Years">
+<meta property="og:description" content="Why can archaeologists carbon-date a 4,000-year-old scroll effortlessly — yet never carbon-date a dinosaur bone?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #653 · Bizarre Earth science, volcanoes, earthquakes &amp; deep time · PanchangAudit · GLOBAL · IN</div>
+  <h1>Why can archaeologists carbon-date a 4,000-year-old scroll effortlessly — yet never carbon-date a dinosaur bone?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Remaining Carbon-14 (%) vs specimen age (0–50,000 years)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard physical half-life t½ = 5,730 years (Cambridge value); real dates calibrate via tree rings (IntCal20).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Carbon-14 fraction remaining at archaeological milestones</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every living tree, bone, and cotton thread constantly tops up its ¹⁴C from cosmic-ray nitrogen atoms in the sky — the instant it dies, the hourglass flips!</p><p>Past ~50,000 yr, geologists swap to uranium-lead or potassium-argon clocks with BILLION-year half-lives.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Every 5,730 years cuts remaining ¹⁴C cleanly in half; ~1% left corresponds to ~38,000 years old.</li><li>Modern radiocarbon dating uses accelerator mass spectrometry (AMS) needing only a tiny milligram speck!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { c14Pct } from './js/model.js';
+renderChrome({"brandMain": "f = 0.5^(t / 5730)", "brandSub": "C-14 Clock", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.ages.map(a => ({ a, p: c14Pct(a), hl: a / 5730 }));
+document.getElementById('thesis').innerHTML = `After <strong>1 half-life (5,730 yr)</strong> half remains; by <strong>50,000 yr</strong> only <strong>${rows[6].p.toFixed(2)}%</strong> survives — hitting the practical detector ceiling long before dinosaur fossils!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>50.0%</b><span>5,730 yr (1 t½)</span></div><div class="kpi warn"><b>25.0%</b><span>11,460 yr (2 t½)</span></div><div class="kpi warn"><b>2.7%</b><span>30,000 yr</span></div><div class="kpi bad"><b>${rows[6].p.toFixed(2)}%</b><span>50,000 yr wall</span></div>`;
+const W = 680, H = 205, sx = scale(0, 52000, 56, W - 26), sy = scale(0, 104, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+const pts = []; for (let t = 0; t <= 50000; t += 2000) pts.push(`${t === 0 ? 'M' : 'L'}${sx(t)},${sy(c14Pct(t))}`);
+svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.a), cy: sy(r.p), r: 4.5, fill: COL.terra }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Age (yr)</th><th class="n">Half-Lives</th><th class="n">¹⁴C Left</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${fmt.n(r.a, 0)}</td><td class="n">${fmt.n(r.hl, 2)}</td><td class="n">${r.p < 1 ? r.p.toFixed(3) : r.p.toFixed(1)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

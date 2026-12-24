@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 656,
+    "slug": "seismic-p-vs-s-wave-early-warning-seconds",
+    "title": "Earthquake Early Warning: P vs S Wave Clock",
+    "question": "How does Japan’s phone alert scream BEFORE heavy shaking arrives — and how many seconds do you get at 100 km away?",
+    "parent": "IndiaEarthAtlas",
+    "section": "AT",
+    "section_name": "Bizarre Earth science, volcanoes, earthquakes & deep time",
+    "places": [
+      "JP",
+      "US",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "dists_km": [
+    20,
+    50,
+    100,
+    150,
+    250,
+    400
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 755,
+    "slug": "reynolds-number-laminar-to-turbulent-2300",
+    "title": "Reynolds Number: Where Smooth Flow Snaps Into Chaos",
+    "question": "Honey oozes silky smooth while a fire hose thrashes wildly — what exact single number predicts chaos across bacteria, faucets, and rivers?",
+    "parent": "HydroAuditSeries",
+    "section": "BD",
+    "section_name": "Pipes, Dams, Siphons, Nozzles & Fluid Weirdness",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "flows": [
+    {
+      "name": "Bacterium",
+      "re": 1e-05
+    },
+    {
+      "name": "Pouring honey",
+      "re": 2
+    },
+    {
+      "name": "Blood capillary",
+      "re": 0.005
+    },
+    {
+      "name": "Gentle faucet",
+      "re": 1800
+    },
+    {
+      "name": "Home shower",
+      "re": 15000
+    },
+    {
+      "name": "Fire hose",
+      "re": 250000
+    }
+  ]
+}

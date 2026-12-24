@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Listening to Voyager 1 Across 165 AU</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #459</div>
+  <h1>How Listening to Voyager 1 Across 165 AU is computed</h1>
+  <p class="thesis">Exact Friis free-space path loss FSPL(dB) = 20 log10(4πd/λ) at 8.4 GHz X-band and one-way light time d / c.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">FSPL(dB) = 20 · log10(4 · π · d / λ)   [λ = 3.57 cm @ 8.4 GHz]<br>Light_time_min = (AU · 1.496e11 / 299,792,458) / 60<br>P_rx(dBW) = P_tx + G_tx + G_rx − FSPL   [23 W = 13.6 dBW, G_tx ≈ 48 dBi, G_rx ≈ 74 dBi]</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>NASA JPL Deep Space Network:</strong> Voyager 1 ~23 W X-band transmitter (8.4 GHz), 3.7 m dish, 70 m DSN dish.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Omits pointing error, atmospheric rain fade, and solar-conjunction scintillation.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "23 W · 165 AU", "brandSub": "Voyager Link Budget", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

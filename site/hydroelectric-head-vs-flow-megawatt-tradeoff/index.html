@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Hydro Turbine Math: Mountain Jet vs Giant River</title>
+<meta name="description" content="Both generate 100 MW — why does an Alpine Pelton plant fit inside a tiny pipe while a river Kaplan dam swallows Niagara-sized flow?">
+<meta property="og:title" content="Hydro Turbine Math: Mountain Jet vs Giant River">
+<meta property="og:description" content="Both generate 100 MW — why does an Alpine Pelton plant fit inside a tiny pipe while a river Kaplan dam swallows Niagara-sized flow?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #760 · Pipes, Dams, Siphons, Nozzles &amp; Fluid Weirdness · GridAtlas · GLOBAL · IN · CA</div>
+  <h1>Both generate 100 MW — why does an Alpine Pelton plant fit inside a tiny pipe while a river Kaplan dam swallows Niagara-sized flow?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Flow rate Q (m³/s) needed to generate 100 MW across hydraulic head (10 → 500 m)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard turbine-generator efficiency η = 0.90; freshwater ρ = 1,000 kg/m³.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Iso-power 100 MW trade-off: head H, required flow Q &amp; turbine family</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Energy doesn&#x27;t care whether you drop 1 kg from 100 m or 100 kg from 1 m — yet machinery cares hugely! High-head pipes stay tiny and cheap; low-head dams demand mammoth concrete spillways!</p><p>That&#x27;s why Norway, Bhutan, and Uttarakhand pack multi-gigawatt stations into narrow mountain tunnels.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Fast mental hydro formula: `P_MW ≈ 0.0088 · Q[m³/s] · H[m]` (at 90% efficiency)!</li><li>Pumped-storage batteries obey this identical equation — storing 1 MWh at 300 m head needs ~1,360 m³ of water.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { flowForMW, turbineType } from './js/model.js';
+renderChrome({"brandMain": "P = η·ρ·g·Q·H", "brandSub": "Hydro Head-Flow", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.heads_m.map(h => ({ h, q: flowForMW(100, h), t: turbineType(h) }));
+document.getElementById('thesis').innerHTML = `Same <strong>100 MW</strong> output (η = 90%): a <strong>500 m mountain Pelton drop</strong> needs just <strong>${fmt.n(rows[5].q, 1)} m³/s</strong> — a <strong>10 m river Kaplan dam</strong> demands <strong>${fmt.n(rows[0].q, 0)} m³/s (50× wider!)</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(rows[0].q, 0)} m³/s</b><span>10 m Kaplan</span></div><div class="kpi warn"><b>${fmt.n(rows[3].q, 0)} m³/s</b><span>100 m Francis</span></div><div class="kpi good"><b>${fmt.n(rows[5].q, 1)} m³/s</b><span>500 m Pelton</span></div><div class="kpi"><b>90%</b><span>Turbine η</span></div>`;
+const W = 680, H = 225, sx = scale(0, 1250, 110, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 32;
+  text(g, 102, y + 15, `${r.h} m`, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 110, y, width: Math.max(5, sx(r.q) - 110), height: 22, rx: 3, fill: r.h >= 250 ? COL.sage : r.h >= 40 ? COL.teal : COL.terra }, g);
+  text(g, sx(r.q) + 6, y + 15, `${fmt.n(r.q, 0)} m³/s (${r.t})`, { 'font-size': 9.4, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Head H (m)</th><th class="n">Flow Q (m³/s)</th><th>Turbine Class</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.h} m</td><td class="n">${fmt.n(r.q, 1)}</td><td>${r.t}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

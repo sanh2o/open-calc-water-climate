@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Earth’s 4.54B-Year Calendar: Last 35 Seconds</title>
+<meta name="description" content="Compress Earth’s entire 4.54-billion-year history into a single 365-day calendar year — when does recorded human history finally start?">
+<meta property="og:title" content="Earth’s 4.54B-Year Calendar: Last 35 Seconds">
+<meta property="og:description" content="Compress Earth’s entire 4.54-billion-year history into a single 365-day calendar year — when does recorded human history finally start?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #660 · Bizarre Earth science, volcanoes, earthquakes &amp; deep time · PanchangAudit · GLOBAL</div>
+  <h1>Compress Earth’s entire 4.54-billion-year history into a single 365-day calendar year — when does recorded human history finally start?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Seconds remaining before Dec 31 midnight (log₁₀ scale)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard Earth age = 4.54 billion years mapped linearly to 365.25 × 86,400 = 31,557,600 s.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Deep-time milestones on Earth’s 1-year calendar</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>For the first 10 months of Earth&#x27;s year (Jan–Oct), there wasn&#x27;t even a single visible plant, worm, or fish anywhere on the planet!</p><p>All of Rome, the pyramids, Newton, electricity, and the internet happened in the final <strong>35 seconds</strong> before midnight fireworks.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Every time you compare human lifespans (80 yr = 0.56 seconds!) against geological epochs, deep-time perspective snaps instantly into focus.</li><li>Try the interactive calculator to translate ANY historical date into Dec 31 seconds-to-midnight.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { secBeforeMidnight, daysBeforeMidnight } from './js/model.js';
+renderChrome({"brandMain": "1 sec = 143.9 yr", "brandSub": "Earth Calendar", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.events.map(e => ({ ...e, s: secBeforeMidnight(e.yr), d: daysBeforeMidnight(e.yr) }));
+document.getElementById('thesis').innerHTML = `Map Earth’s 4.54 billion years onto 1 year: <strong>dinosaurs die Dec 26</strong>, <strong>Homo sapiens arrives 35 min before midnight</strong>, and ALL <strong>5,000 years of written history</strong> occupy the last <strong>${fmt.n(rows[5].s, 1)} seconds</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[2].d, 1)} d</b><span>Dinosaurs extinct</span></div><div class="kpi warn"><b>${fmt.n(rows[3].s / 60, 1)} min</b><span>Homo sapiens</span></div><div class="kpi bad"><b>${fmt.n(rows[5].s, 1)} s</b><span>Written history</span></div><div class="kpi bad"><b>${fmt.n(rows[6].s, 2)} s</b><span>Industrial Rev</span></div>`;
+const W = 680, H = 225, sx = scale(0, 7.6, 175, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 18 + i * 29;
+  text(g, 168, y + 14, r.name, { 'text-anchor': 'end', 'font-size': 10.2 });
+  svg('rect', { x: 175, y, width: Math.max(6, sx(Math.log10(Math.max(1, r.s))) - 175), height: 20, rx: 3, fill: r.s < 100 ? COL.terra : r.s < 5000 ? COL.ochre : COL.teal }, g);
+  text(g, sx(Math.log10(Math.max(1, r.s))) + 6, y + 14, r.d >= 1 ? `${r.d.toFixed(1)} d` : r.s >= 60 ? `${(r.s/60).toFixed(1)} min` : `${r.s.toFixed(1)} s`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Milestone</th><th class="n">Years Ago</th><th class="n">Before Midnight</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.yr >= 1e6 ? (r.yr/1e6).toFixed(0)+' Myr' : fmt.n(r.yr, 0)+' yr'}</td><td class="n">${r.d >= 1 ? r.d.toFixed(1)+' days' : r.s >= 60 ? (r.s/60).toFixed(1)+' min' : r.s.toFixed(1)+' sec'}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

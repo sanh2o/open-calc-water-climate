@@ -1,0 +1,7 @@
+index,study_num,slug,param,value
+1,656,seismic-p-vs-s-wave-early-warning-seconds,dists_km,20
+2,656,seismic-p-vs-s-wave-early-warning-seconds,dists_km,50
+3,656,seismic-p-vs-s-wave-early-warning-seconds,dists_km,100
+4,656,seismic-p-vs-s-wave-early-warning-seconds,dists_km,150
+5,656,seismic-p-vs-s-wave-early-warning-seconds,dists_km,250
+6,656,seismic-p-vs-s-wave-early-warning-seconds,dists_km,400

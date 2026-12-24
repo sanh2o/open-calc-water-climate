@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 459,
+    "slug": "interstellar-voyager-radio-inverse-square",
+    "title": "Listening to Voyager 1 Across 165 AU",
+    "question": "Voyager 1 whispers back to Earth with a refrigerator-bulb 23-watt radio from 25 billion km away — how faint is the signal?",
+    "parent": "SamratYantraAudit",
+    "section": "Z",
+    "section_name": "Cosmic, deep-earth & planetary-scale what-ifs",
+    "places": [
+      "GLOBAL",
+      "US",
+      "AU",
+      "ES"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "tx_w": 23,
+  "targets": [
+    {
+      "name": "Moon (0.0026 AU)",
+      "au": 0.00257
+    },
+    {
+      "name": "Mars avg (1.5 AU)",
+      "au": 1.5
+    },
+    {
+      "name": "Jupiter (5.2 AU)",
+      "au": 5.2
+    },
+    {
+      "name": "Pluto (39.5 AU)",
+      "au": 39.5
+    },
+    {
+      "name": "Voyager 1 (165 AU)",
+      "au": 165
+    }
+  ]
+}

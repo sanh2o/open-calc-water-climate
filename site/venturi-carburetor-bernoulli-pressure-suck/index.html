@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Venturi Effect: Why Narrowing a Pipe Pulls 15× Suction</title>
+<meta name="description" content="Squeeze a garden hose or carburetor throat to half its diameter — why does pressure plunge violently enough to suck fuel uphill?">
+<meta property="og:title" content="Venturi Effect: Why Narrowing a Pipe Pulls 15× Suction">
+<meta property="og:description" content="Squeeze a garden hose or carburetor throat to half its diameter — why does pressure plunge violently enough to suck fuel uphill?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #754 · Pipes, Dams, Siphons, Nozzles &amp; Fluid Weirdness · HydroAuditSeries · GLOBAL</div>
+  <h1>Squeeze a garden hose or carburetor throat to half its diameter — why does pressure plunge violently enough to suck fuel uphill?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Pressure-drop multiplier ((D₁/D₂)⁴ − 1) vs throat diameter ratio</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Incompressible inviscid fluid; real Venturi nozzles lose ~5–15% head to friction recovery.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Contraction ratio D₁/D₂ → speed boost &amp; pressure drop (v₁ = 2 m/s water)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every perfume atomizer, lawn-fertilizer sprayer, old motorcycle carburetor, and laboratory water aspirator exploits this exact quartic Bernoulli drop!</p><p>Cut diameter too far (D₁/D₂ &gt; 3) and liquid water pressure drops below vapor pressure — exploding into roaring cavitation bubbles!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Notice speed rises by d⁻² while ΔP rises by d⁻⁴ — even a gentle 25% squeeze (1.33× ratio) triples dynamic suction!</li><li>Gradual 7° downstream flare recovers &gt; 90% of pressure smoothly instead of churning waste turbulence.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { venturiSpeed, venturiDropKpa } from './js/model.js';
+renderChrome({"brandMain": "½ρv²((D₁/D₂)⁴−1)", "brandSub": "Venturi Suck", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.ratios.map(r => ({ r, v2: venturiSpeed(2, r), dp: venturiDropKpa(2, r), mult: Math.pow(r, 4) - 1 }));
+document.getElementById('thesis').innerHTML = `Halving pipe diameter (<strong>D₁/D₂ = 2.0</strong>) rockets speed <strong>4×</strong> and triggers a <strong>${fmt.n(rows[4].dp, 0)} kPa drop (15× dynamic head!)</strong> — squeeze to <strong>3.0×</strong> and suction hits <strong>${fmt.n(rows[6].dp, 0)} kPa</strong> (instant cavitation!)`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>0 kPa</b><span>Straight (1.0×)</span></div><div class="kpi warn"><b>${fmt.n(rows[2].dp, 1)} kPa</b><span>1.5× ratio</span></div><div class="kpi bad"><b>${fmt.n(rows[4].dp, 0)} kPa</b><span>2.0× (15× q₁)</span></div><div class="kpi bad"><b>${fmt.n(rows[6].dp, 0)} kPa</b><span>3.0× (80× q₁)</span></div>`;
+const W = 680, H = 205, sx = scale(0.9, 3.1, 56, W - 26), sy = scale(0, 175, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.r)},${sy(r.dp)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.r), cy: sy(r.dp), r: 5, fill: r.dp > 95 ? COL.terra : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">D₁ / D₂</th><th class="n">v₂ (m/s)</th><th class="n">ΔP / q₁</th><th class="n">ΔP (kPa)</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.r.toFixed(2)}×</td><td class="n">${fmt.n(r.v2, 1)}</td><td class="n">${fmt.n(r.mult, 1)}×</td><td class="n">${fmt.n(r.dp, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

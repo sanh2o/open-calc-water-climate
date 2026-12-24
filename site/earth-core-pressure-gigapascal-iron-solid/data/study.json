@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "num": 652,
+    "slug": "earth-core-pressure-gigapascal-iron-solid",
+    "title": "Earth’s Center: 3.6 Million Atmospheres",
+    "question": "Earth’s inner core is hotter than the surface of the Sun (~5,500 °C) — so why is it frozen completely SOLID?",
+    "parent": "IndiaEarthAtlas",
+    "section": "AT",
+    "section_name": "Bizarre Earth science, volcanoes, earthquakes & deep time",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "layers": [
+    {
+      "name": "Crust base",
+      "km": 35,
+      "gpa": 1.0
+    },
+    {
+      "name": "Transition zone",
+      "km": 410,
+      "gpa": 13.4
+    },
+    {
+      "name": "Lower mantle top",
+      "km": 670,
+      "gpa": 23.8
+    },
+    {
+      "name": "Core-mantle (CMB)",
+      "km": 2891,
+      "gpa": 136.0
+    },
+    {
+      "name": "Inner core edge",
+      "km": 5150,
+      "gpa": 329.0
+    },
+    {
+      "name": "Earth center",
+      "km": 6371,
+      "gpa": 364.0
+    }
+  ]
+}

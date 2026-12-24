@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Draining Tank Paradox: Top 75% = Bottom 25% Time</title>
+<meta name="description" content="Dial tank water height (m) and area ratio A_tank / a_hole">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #757 · Pipes, Dams, Siphons, Nozzles &amp; Fluid Weirdness</div>
+  <h1>Dial tank water height (m) and area ratio A_tank / a_hole</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Initial height H (m) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="0.5" max="5" step="0.5" value="2"></div>
+<div class="ctl"><label>Tank/hole area ratio <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="50" max="500" step="25" value="200"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Tank level (%) vs elapsed time (s)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { totalDrainS } from './js/model.js';
+renderChrome({"brandMain": "t ∝ √H − √h", "brandSub": "Torricelli Drain", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rh = document.getElementById('r-h'), ra = document.getElementById('r-a');
+function render() {
+  const H = +rh.value, A = +ra.value, T = totalDrainS(A, H);
+  document.getElementById('l-h').textContent = `${H.toFixed(1)} m`;
+  document.getElementById('l-a').textContent = `${A}:1`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(T, 0)} s</b><span>Ideal drain T</span></div><div class="kpi warn"><b>${fmt.n(T * 1.64, 0)} s</b><span>Real (C_d=0.61)</span></div><div class="kpi"><b>${fmt.n(T * 0.5, 0)} s</b><span>Top 75% done</span></div><div class="kpi"><b>${fmt.n(Math.sqrt(2 * 9.81 * H), 1)} m/s</b><span>Initial jet v</span></div>`;
+  document.getElementById('cc-note').textContent = `Parabolic h(t) = H·(1 − t/T)² finishes slowly near the bottom!`;
+  const host = clear(document.getElementById('cc')), W = 560, Hc = 175, sx = scale(0, Math.max(10, T), 48, W - 24), sy = scale(0, 105, 148, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${Hc}`, class: 'chart' }, host);
+  const pts = []; for (let i = 0; i <= 30; i++) { const f = i / 30; pts.push(`${i === 0 ? 'M' : 'L'}${sx(T * f)},${sy(100 * (1 - f) * (1 - f))}`); }
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(T * 0.5), cy: sy(25), r: 6, fill: COL.terra }, g);
+}
+[rh, ra].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

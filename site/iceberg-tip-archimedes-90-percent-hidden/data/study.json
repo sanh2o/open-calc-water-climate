@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "num": 611,
+    "slug": "iceberg-tip-archimedes-90-percent-hidden",
+    "title": "Tip of the Iceberg: Exact 89.5% Submerged",
+    "question": "Why does almost 90% of a glacial iceberg hide underwater — and why do icy freshwater lakes show even LESS above the surface?",
+    "parent": "TeraCanada",
+    "section": "AP",
+    "section_name": "Bizarre maritime, ocean, tides, ships & buoyancy math",
+    "places": [
+      "CA",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cases": [
+    {
+      "name": "Bubbly firn berg (sea)",
+      "rho_i": 850,
+      "rho_w": 1025
+    },
+    {
+      "name": "Typical white berg (sea)",
+      "rho_i": 890,
+      "rho_w": 1025
+    },
+    {
+      "name": "Pure glacial ice (sea)",
+      "rho_i": 917,
+      "rho_w": 1025
+    },
+    {
+      "name": "Pure ice (fresh lake)",
+      "rho_i": 917,
+      "rho_w": 1000
+    },
+    {
+      "name": "Silt-laden dirty ice (sea)",
+      "rho_i": 960,
+      "rho_w": 1025
+    }
+  ]
+}

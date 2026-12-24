@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Earthquake Magnitude: +1.0 = 31.6× Energy!</title>
+<meta name="description" content="Compare two earthquake magnitudes (M₁ vs M₂)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #651 · Bizarre Earth science, volcanoes, earthquakes &amp; deep time</div>
+  <h1>Compare two earthquake magnitudes (M₁ vs M₂)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Magnitude A <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="3" max="9.5" step="0.1" value="6"></div>
+<div class="ctl"><label>Magnitude B <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="3" max="9.5" step="0.1" value="7.8"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Energy multiplier B / A (log₁₀)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { quakeRatio, quakeTntMt } from './js/model.js';
+renderChrome({"brandMain": "E=10^(1.5M+4.8)", "brandSub": "Seismic Energy", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra = document.getElementById('r-a'), rb = document.getElementById('r-b');
+function render() {
+  const a = +ra.value, b = +rb.value, hi = Math.max(a, b), lo = Math.min(a, b), rx = quakeRatio(hi, lo);
+  document.getElementById('l-a').textContent = `M ${a.toFixed(1)}`;
+  document.getElementById('l-b').textContent = `M ${b.toFixed(1)}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi bad"><b>${rx > 1e5 ? rx.toExponential(1) : fmt.n(rx, 0)}×</b><span>Energy ratio</span></div><div class="kpi warn"><b>${fmt.n(Math.pow(10, hi - lo), 1)}×</b><span>Wave amp</span></div><div class="kpi"><b>ΔM = ${(hi - lo).toFixed(1)}</b><span>Gap</span></div><div class="kpi"><b>${quakeTntMt(hi) < 1 ? (quakeTntMt(hi)*1000).toFixed(1)+' kt' : quakeTntMt(hi).toFixed(1)+' MT'}</b><span>Larger TNT</span></div>`;
+  document.getElementById('cc-note').textContent = `A gap of ${(hi - lo).toFixed(1)} equals ${rx > 1e5 ? rx.toExponential(1) : fmt.n(rx, 0)}× more radiated seismic energy!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(3, 9.5, 48, W - 24), sy = scale(9, 19.5, 155, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('path', { d: `M${sx(3)},${sy(4.8 + 4.5)} L${sx(9.5)},${sy(4.8 + 14.25)}`, fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(a), cy: sy(4.8 + 1.5 * a), r: 6, fill: COL.teal, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+  svg('circle', { cx: sx(b), cy: sy(4.8 + 1.5 * b), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[ra, rb].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Earth’s Center: 3.6 Million Atmospheres</title>
+<meta name="description" content="Earth’s inner core is hotter than the surface of the Sun (~5,500 °C) — so why is it frozen completely SOLID?">
+<meta property="og:title" content="Earth’s Center: 3.6 Million Atmospheres">
+<meta property="og:description" content="Earth’s inner core is hotter than the surface of the Sun (~5,500 °C) — so why is it frozen completely SOLID?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #652 · Bizarre Earth science, volcanoes, earthquakes &amp; deep time · IndiaEarthAtlas · GLOBAL</div>
+  <h1>Earth’s inner core is hotter than the surface of the Sun (~5,500 °C) — so why is it frozen completely SOLID?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Internal Earth pressure (GPa) from surface to 6,371 km center (PREM)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard PREM benchmark depths (Dziewonski &amp; Anderson 1981); 1 GPa = 9,869 atm.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">PREM internal Earth pressure milestones</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every layer below you bears the relentless gravity-crushed weight of thousands of kilometers of rock and metal stacked overhead!</p><p>Even Mariana Trench&#x27;s legendary 1,100 atm (0.11 GPa) is literally rounding error next to Earth&#x27;s 3,600,000 atm core.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Diamond-anvil cells mimic Earth&#x27;s core by squeezing tiny dust specks between two gem tips to hit &gt; 300 GPa!</li><li>The solid inner core slowly grows (~0.5 mm/yr), releasing latent heat that powers Earth&#x27;s magnetic shield.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { gpaToMatm } from './js/model.js';
+renderChrome({"brandMain": "P_center ≈ 364 GPa", "brandSub": "PREM Pressure", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.layers.map(l => ({ ...l, matm: gpaToMatm(l.gpa) }));
+document.getElementById('thesis').innerHTML = `From surface to core, pressure explodes to <strong>136 GPa at the outer core</strong> and <strong>364 GPa (3.59 MILLION atm!)</strong> at Earth’s center — pinning super-hot iron into a solid crystal!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>1.0 GPa</b><span>Crust base (35 km)</span></div><div class="kpi warn"><b>23.8 GPa</b><span>Lower mantle</span></div><div class="kpi bad"><b>136 GPa</b><span>Outer core (CMB)</span></div><div class="kpi bad"><b>364 GPa</b><span>Center (3.6M atm)</span></div>`;
+const W = 680, H = 205, sx = scale(0, 6550, 56, W - 26), sy = scale(0, 390, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: `M${sx(0)},${sy(0)} ` + rows.map(r => `L${sx(r.km)},${sy(r.gpa)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.6 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.km), cy: sy(r.gpa), r: 5, fill: COL.teal }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Layer</th><th class="n">Depth (km)</th><th class="n">Pressure (GPa)</th><th class="n">Million atm</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${fmt.n(r.km, 0)}</td><td class="n">${r.gpa.toFixed(1)}</td><td class="n">${r.matm.toFixed(3)}M</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

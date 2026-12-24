@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Tip of the Iceberg: Exact 89.5% Submerged</title>
+<meta name="description" content="Why does almost 90% of a glacial iceberg hide underwater — and why do icy freshwater lakes show even LESS above the surface?">
+<meta property="og:title" content="Tip of the Iceberg: Exact 89.5% Submerged">
+<meta property="og:description" content="Why does almost 90% of a glacial iceberg hide underwater — and why do icy freshwater lakes show even LESS above the surface?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #611 · Bizarre maritime, ocean, tides, ships &amp; buoyancy math · TeraCanada · CA · GLOBAL</div>
+  <h1>Why does almost 90% of a glacial iceberg hide underwater — and why do icy freshwater lakes show even LESS above the surface?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Submerged volume fraction (%) across ice &amp; water types</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard densities: pure ice 917 kg/m³, seawater 1,025 kg/m³, freshwater 1,000 kg/m³.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Hidden iceberg fraction by ice density &amp; water type</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Because ice traps air bubbles when snow compacts, young white bergs can be as light as ~850 kg/m³ (showing ~17%!) — while ancient compressed blue ice sinks right down to 89.5%.</p><p>Note the subtle geometry twist: melting sea ice doesn&#x27;t raise sea levels by Archimedes displacement (minus tiny salinity effect), whereas land-based glaciers DO!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Never judge keel depth from height alone — jagged bergs can extend deep draft blades far beneath ships.</li><li>Salinity boosts buoyancy: briny polar waters float ice slightly higher than freshwater estuaries.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { submergedFrac } from './js/model.js';
+renderChrome({"brandMain": "f = ρ_ice / ρ_sea", "brandSub": "Iceberg Draft", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.cases.map(c => ({ ...c, sub: submergedFrac(c.rho_i, c.rho_w), tip: 1 - submergedFrac(c.rho_i, c.rho_w) }));
+document.getElementById('thesis').innerHTML = `Pure glacial ice (<strong>917 kg/m³</strong>) hides <strong>${fmt.pct(rows[2].sub, 1)}</strong> underwater in seawater — and <strong>${fmt.pct(rows[3].sub, 1)}</strong> in a freshwater lake!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.pct(rows[0].tip, 1)}</b><span>Bubbly tip</span></div><div class="kpi warn"><b>${fmt.pct(rows[2].tip, 1)}</b><span>Pure ice (sea)</span></div><div class="kpi bad"><b>${fmt.pct(rows[3].tip, 1)}</b><span>Freshwater tip</span></div><div class="kpi bad"><b>${fmt.pct(rows[4].sub, 1)}</b><span>Dirty berg sub</span></div>`;
+const W = 680, H = 205, sx = scale(0, 100, 165, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 35;
+  text(g, 158, y + 16, r.name, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 165, y, width: sx(r.sub * 100) - 165, height: 22, rx: 3, fill: COL.teal }, g);
+  svg('rect', { x: sx(r.sub * 100), y, width: Math.max(4, sx(100) - sx(r.sub * 100)), height: 22, rx: 3, fill: COL.ochre }, g);
+  text(g, sx(100) + 6, y + 16, `${fmt.pct(r.sub, 1)} sub`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Case</th><th class="n">Ice ρ</th><th class="n">Water ρ</th><th class="n">Hidden %</th><th class="n">Tip %</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.rho_i}</td><td class="n">${r.rho_w}</td><td class="n">${fmt.pct(r.sub, 1)}</td><td class="n">${fmt.pct(r.tip, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

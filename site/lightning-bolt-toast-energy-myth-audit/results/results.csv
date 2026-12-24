@@ -1,0 +1,5 @@
+bolt,gj,raw_kwh,usable_10pct_kwh,home_days,toast_slices
+"Small CG bolt (0.5 GJ)",0.5,138.9,13.9,1.39,556
+"Typical CG bolt (1.0 GJ)",1,277.8,27.8,2.78,1111
+"Strong bolt (3.0 GJ)",3,833.3,83.3,8.33,3333
+"Rare superbolt (5.0 GJ)",5,1388.9,138.9,13.89,5556

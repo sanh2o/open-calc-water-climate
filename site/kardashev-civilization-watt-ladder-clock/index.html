@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Humanity’s Kardashev Countdown Clock</title>
+<meta name="description" content="How close is humanity to Type I civilization — and when would waste heat boil the planet first?">
+<meta property="og:title" content="Humanity’s Kardashev Countdown Clock">
+<meta property="og:description" content="How close is humanity to Type I civilization — and when would waste heat boil the planet first?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #460 · Cosmic, deep-earth &amp; planetary-scale what-ifs · GridAtlas · GLOBAL · US · CN · IN</div>
+  <h1>How close is humanity to Type I civilization — and when would waste heat boil the planet first?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Continuous Kardashev index K from 19 TW (today) to Type I / II</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Because K is logarithmic, going from K = 0.73 to K = 1.00 requires a mind-bending 500× jump in energy!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Civilization ladder &amp; years at 2%/yr energy growth</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Humans love feeling futuristic because we carry pocket supercomputers — yet energetically we are still a K = 0.73 species burning fossilized ancient sunlight.</p><p>Here is the eerie thermodynamic twist: keep compounding energy use at just 2%/year on Earth&#x27;s surface and pure <em>waste heat</em> hits ~1% of incoming sunlight centuries before Type I!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Every +0.1 step on the Kardashev scale multiplies total power consumption by exactly 10×!</li><li>Solar power <em>captured on Earth</em> avoids adding net new heat compared with burning stored fossil/nuclear energy.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { kardashevK, yearsToTarget } from './js/model.js';
+renderChrome({"brandMain": "K ≈ 0.73", "brandSub": "Sagan–Kardashev Scale", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.rungs.map(r => ({ ...r, k: kardashevK(r.w), yrs2: yearsToTarget(19e12, r.w, 2.0) }));
+document.getElementById('thesis').innerHTML = `At ~<strong>19 TW</strong>, humanity scores <strong>K = ${fmt.n(rows[1].k, 3)}</strong> on Carl Sagan’s ladder. Reaching <strong>Type I (10<sup>16</sup> W)</strong> takes <strong>${fmt.n(rows[3].yrs2, 0)} years</strong> at 2%/yr growth — and <strong>Type II</strong> requires <strong>${fmt.n(rows[4].yrs2, 0)} years!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>K = ${fmt.n(rows[1].k, 3)}</b><span>Humanity today (19 TW)</span></div><div class="kpi"><b>10×</b><span>Power jump per +0.1 K</span></div><div class="kpi good"><b>${fmt.n(rows[3].yrs2, 0)} yrs</b><span>To Type I @ 2%/yr</span></div><div class="kpi indigo"><b>${fmt.n(rows[4].yrs2, 0)} yrs</b><span>To Type II @ 2%/yr</span></div>`;
+const W = 680, H = 205, sx = scale(0, 2.2, 200, W - 70);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => { const y = 14 + i * 33; text(g, 192, y + 16, r.name, { 'text-anchor': 'end', 'font-size': 10 }); const b = svg('rect', { x: 200, y: y + 2, width: Math.max(3, sx(r.k) - 200), height: 22, rx: 3, fill: r.k >= 1 ? COL.indigo : COL.teal }, g); text(g, sx(r.k) + 6, y + 16, `K = ${fmt.n(r.k, 2)}`, { class: 'lbl' }); hover(b, `<b>${r.name}</b><br>At 2%/yr: ${r.yrs2 > 0 ? fmt.n(r.yrs2, 0) + ' yrs' : 'reached'}`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Rung</th><th class="n">K Index</th><th class="n">Years @ 2%/yr</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${fmt.n(r.k, 3)}</td><td class="n">${r.yrs2 === 0 ? 'Reached' : fmt.n(r.yrs2, 0) + ' yr'}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

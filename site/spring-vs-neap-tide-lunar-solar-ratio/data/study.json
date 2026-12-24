@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "num": 617,
+    "slug": "spring-vs-neap-tide-lunar-solar-ratio",
+    "title": "Spring vs Neap Tides: Why Sun Beats Half the Moon",
+    "question": "The Sun pulls Earth 179× harder than the Moon — so why are Moon tides more than twice as tall as Sun tides?",
+    "parent": "IndiaEarthAtlas",
+    "section": "AP",
+    "section_name": "Bizarre maritime, ocean, tides, ships & buoyancy math",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CA"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "angles": [
+    0,
+    30,
+    45,
+    60,
+    90,
+    120,
+    150,
+    180
+  ]
+}

@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Scuba Boyle’s Law: Every 10 m Adds 1 Bar</title>
+<meta name="description" content="Dial dive depth (m) and surface tank endurance (min)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #614 · Bizarre maritime, ocean, tides, ships &amp; buoyancy math</div>
+  <h1>Dial dive depth (m) and surface tank endurance (min)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Dive depth (m) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="0" max="60" step="1" value="25"></div>
+<div class="ctl"><label>Surface tank (min) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="30" max="120" step="5" value="60"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Boyle’s hyperbola V = 100 / (1 + d/10)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { pressureBar, volPct, tankMin } from './js/model.js';
+renderChrome({"brandMain": "P(d) = 1 + d / 10", "brandSub": "Scuba Boyle Law", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rd = document.getElementById('r-d'), rt = document.getElementById('r-t');
+function render() {
+  const d = +rd.value, t0 = +rt.value, p = pressureBar(d), v = volPct(d), tm = tankMin(d, t0);
+  document.getElementById('l-d').textContent = `${d} m`;
+  document.getElementById('l-t').textContent = `${t0} min`;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${fmt.n(p, 1)} bar</b><span>Ambient press</span></div><div class="kpi"><b>${fmt.n(v, 1)}%</b><span>Balloon vol</span></div><div class="kpi bad"><b>${fmt.n(tm, 1)} min</b><span>Tank left</span></div><div class="kpi good"><b>${fmt.n(p, 1)}×</b><span>Ascent expand</span></div>`;
+  document.getElementById('cc-note').textContent = `A breath held at ${d} m would try to expand ${p.toFixed(1)}× if you shot straight to the surface!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(0, 60, 48, W - 24), sy = scale(0, 105, 155, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let k = 0; k <= 60; k += 2) pts.push(`${k === 0 ? 'M' : 'L'}${sx(k)},${sy(volPct(k))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(d), cy: sy(v), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rd, rt].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

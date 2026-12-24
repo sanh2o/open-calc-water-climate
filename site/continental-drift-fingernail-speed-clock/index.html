@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Plate Tectonics vs. Your Fingernails</title>
+<meta name="description" content="Does India really crash into the Himalayas faster than your fingernails grow?">
+<meta property="og:title" content="Plate Tectonics vs. Your Fingernails">
+<meta property="og:description" content="Does India really crash into the Himalayas faster than your fingernails grow?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #455 · Cosmic, deep-earth &amp; planetary-scale what-ifs · IndiaGeoHarness · IN · AU · US · EU · ZA</div>
+  <h1>Does India really crash into the Himalayas faster than your fingernails grow?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Annual speed (mm/year): tectonic plates vs. biological growth</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">In a single 80-year human life, India slides ~4 metres farther north into Asia!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Cumulative drift over 1 human life (80 yr) and 1 million years</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>We feel continents as eternal, frozen bedrock — yet GPS stations catch North America and Europe sliding apart across the Atlantic at roughly fingernail speed.</p><p>Give fingernail speed 250 million years and it breaks up Pangaea, raises the Himalayas, and rearranges every coastline on the globe.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Tectonic intuition anchor: multiply mm/yr directly by 1 to read <em>km per million years</em>!</li><li>India&#x27;s continuing ~50 mm/yr push explains ongoing Himalayan seismic strain from Kashmir to Assam.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { driftMeters, vsFingernail } from './js/model.js';
+renderChrome({"brandMain": "50 mm/yr", "brandSub": "Geological Drift Clock", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.rates.map(r => ({ ...r, life: driftMeters(r.mm_yr, 80), ratio: vsFingernail(r.mm_yr) }));
+document.getElementById('thesis').innerHTML = `In a single <strong>80-year human life</strong>, the <strong>Indian Plate</strong> rams north by <strong>${fmt.n(rows[3].life, 1)} metres</strong> (<strong>${fmt.n(rows[3].ratio, 2)}× fingernail speed!</strong>) — while the Pacific glides <strong>${fmt.n(rows[5].life, 1)} m</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>36 mm/yr</b><span>Human fingernail</span></div><div class="kpi warn"><b>50 mm/yr</b><span>Indian Plate (4.0 m/life)</span></div><div class="kpi bad"><b>68 mm/yr</b><span>Australian Plate</span></div><div class="kpi bad"><b>80 mm/yr</b><span>Pacific Plate</span></div>`;
+const W = 680, H = 210, sx = scale(0, 92, 195, W - 70);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => { const y = 12 + i * 32; text(g, 187, y + 16, r.name, { 'text-anchor': 'end', 'font-size': 10 }); const b = svg('rect', { x: 195, y: y + 2, width: Math.max(3, sx(r.mm_yr) - 195), height: 21, rx: 3, fill: r.kind === 'bio' ? COL.sage : r.mm_yr > 36 ? COL.terra : COL.indigo }, g); text(g, sx(r.mm_yr) + 6, y + 16, `${r.mm_yr} mm/yr`, { class: 'lbl' }); hover(b, `<b>${r.name}</b><br>80 yr: ${fmt.n(r.life, 1)} m · ${fmt.n(r.ratio, 2)}× fingernail`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Plate / Ref</th><th class="n">mm/yr</th><th class="n">80-yr Life (m)</th><th class="n">1 Myr (km)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.mm_yr}</td><td class="n">${fmt.n(r.life, 2)} m</td><td class="n">${r.mm_yr} km</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 757,
+    "slug": "torricelli-draining-tank-sqrt-time-law",
+    "title": "Draining Tank Paradox: Top 75% = Bottom 25% Time",
+    "question": "Pull the plug on a full water tank — why does draining the last tiny quarter take the exact same time as the entire top three-quarters?",
+    "parent": "IndiaWaterSim",
+    "section": "BD",
+    "section_name": "Pipes, Dams, Siphons, Nozzles & Fluid Weirdness",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "levels": [
+    100,
+    75,
+    50,
+    25,
+    10,
+    5,
+    0
+  ]
+}
