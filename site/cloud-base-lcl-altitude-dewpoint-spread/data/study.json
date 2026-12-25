@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 862,
+    "slug": "cloud-base-lcl-altitude-dewpoint-spread",
+    "title": "Cloud Base Formula: Predicting Cumulus Height From Dewpoint",
+    "question": "Can you estimate the exact height of flat-bottomed clouds overhead using just two thermometer numbers?",
+    "parent": "IndiaEarthAtlas",
+    "section": "BO",
+    "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "air": [
+    {
+      "name": "Monsoon fog (2 °C gap)",
+      "t": 27,
+      "td": 25
+    },
+    {
+      "name": "Coastal summer (5 °C)",
+      "t": 30,
+      "td": 25
+    },
+    {
+      "name": "Pleasant day (8 °C)",
+      "t": 24,
+      "td": 16
+    },
+    {
+      "name": "Prairie afternoon (12 °C)",
+      "t": 26,
+      "td": 14
+    },
+    {
+      "name": "Semi-arid (18 °C)",
+      "t": 32,
+      "td": 14
+    },
+    {
+      "name": "Dry desert (26 °C)",
+      "t": 38,
+      "td": 12
+    }
+  ]
+}

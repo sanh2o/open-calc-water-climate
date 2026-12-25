@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>River Flood Power: The Terrifying Sixth-Power Law</title>
+<meta name="description" content="If a mountain flash flood doubles river speed from 2 m/s to 4 m/s, how much HEAVIER a boulder can it roll straight down the canyon?">
+<meta property="og:title" content="River Flood Power: The Terrifying Sixth-Power Law">
+<meta property="og:description" content="If a mountain flash flood doubles river speed from 2 m/s to 4 m/s, how much HEAVIER a boulder can it roll straight down the canyon?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #866 · Atmospheric Physics, Rivers, Ice, Soils &amp; Extreme Weather · HydroAuditSeries · GLOBAL · IN · US</div>
+  <h1>If a mountain flash flood doubles river speed from 2 m/s to 4 m/s, how much HEAVIER a boulder can it roll straight down the canyon?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Log₁₀(Max boulder mass in kg) moved under the sixth-power law (M ∝ v⁶)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Why one rare 1-in-100-year cloudburst moves more massive boulders than 99 quiet years combined!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Max rock diameter (cm) and mass (kg) across 6 river speeds (anchored at 0.5 kg @ 1 m/s)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every time someone wonders how a tranquil Himalayan stream ever moved a house-sized granite boulder down a valley, the answer is <strong>v⁶</strong>: one afternoon's glacier-lake outburst or cloudburst does 1,000 years of geomorphic bulldozing!</p><p>The exact same scaling lets storm waves smash multi-ton concrete tetrapods out of breakwaters.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>2× faster water = 64× heavier boulders!</strong> (3× = 729×!)</li><li>House-sized boulders beside quiet mountain streams are footprints of rare high-velocity bursts.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { maxRockMassKg, maxRockDiamCm, competenceRatio } from './js/model.js';
+renderChrome({"brandMain": "m_max ∝ v⁶", "brandSub": "Sixth-Power Law", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const m2 = maxRockMassKg(2), m4 = maxRockMassKg(4);
+document.getElementById('thesis').innerHTML = `Double flood speed from <strong>2 → 4 m/s</strong> and boulder-rolling competence rockets <strong>64×</strong> — from <strong>${fmt.n(m2, 0)} kg → ${fmt.n(m4, 0)} kg!</strong> Triple it and it leaps <strong>729×!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>64×</b><span>Heavier rock @ 2× v</span></div><div class="kpi warn"><b>729×</b><span>Heavier rock @ 3× v</span></div><div class="kpi"><b>${Math.round(maxRockMassKg(4)).toLocaleString()} kg</b><span>4 m/s flash flood</span></div><div class="kpi bad"><b>${fmt.n(maxRockMassKg(6) / 1000, 1)} t</b><span>6 m/s GLOF burst</span></div>`;
+const W = 680, H = 220, sy = scale(-3, 4.8, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.flows.forEach((f, i) => {
+  const lm = Math.log10(maxRockMassKg(f.v)), x = 58 + i * 100;
+  svg('rect', { x, y: sy(lm), width: 48, height: Math.max(3, 180 - sy(lm)), rx: 3, fill: f.v >= 4 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, `${f.v} m/s`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 24, sy(lm) - 5, maxRockMassKg(f.v) >= 1000 ? `${(maxRockMassKg(f.v) / 1000).toFixed(1)}t` : `${maxRockMassKg(f.v).toFixed(1)}k`, { 'text-anchor': 'middle', 'font-size': 9 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Flow Regime</th><th class="n">v (m/s)</th><th class="n">Diam (cm)</th><th class="n">Mass (kg)</th><th class="n">vs 1 m/s</th></tr></thead><tbody>` + data.flows.map(f => {
+  const m = maxRockMassKg(f.v);
+  return `<tr><td>${f.name}</td><td class="n">${f.v.toFixed(1)}</td><td class="n">${Math.round(maxRockDiamCm(f.v))}</td><td class="n">${m >= 100 ? Math.round(m).toLocaleString() : m.toFixed(2)}</td><td class="n">${competenceRatio(f.v, 1) >= 10 ? Math.round(competenceRatio(f.v, 1)).toLocaleString() : competenceRatio(f.v, 1).toFixed(2)}×</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

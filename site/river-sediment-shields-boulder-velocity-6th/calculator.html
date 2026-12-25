@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · River Flood Power: The Terrifying Sixth-Power Law</title>
+<meta name="description" content="Dial flood speed (m/s) and reference baseline comparison">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #866 · Atmospheric Physics, Rivers, Ice, Soils &amp; Extreme Weather</div>
+  <h1>Dial flood speed (m/s) and reference baseline comparison</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Flood speed (m/s) <span class="v" id="l-v"></span></label><input id="r-v" type="range" min="0.5" max="6.0" step="0.1" value="2.5"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Competence multiplier (M / M_1m/s) skyrockets as v⁶</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { maxRockMassKg, maxRockDiamCm, competenceRatio } from './js/model.js';
+renderChrome({"brandMain": "m_max ∝ v⁶", "brandSub": "Sixth-Power Law", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rv = document.getElementById('r-v');
+function render() {
+  const v = +rv.value, m = maxRockMassKg(v), dcm = maxRockDiamCm(v), cr = competenceRatio(v, 1);
+  document.getElementById('l-v').textContent = `${v.toFixed(1)} m/s`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${m > 500 ? 'bad' : 'good'}"><b>${m >= 1000 ? (m / 1000).toFixed(2) + ' t' : m.toFixed(1) + ' kg'}</b><span>Movable boulder</span></div><div class="kpi warn"><b>${Math.round(dcm)} cm</b><span>Rock diameter</span></div><div class="kpi"><b>${cr >= 10 ? Math.round(cr).toLocaleString() : cr.toFixed(2)}×</b><span>vs 1.0 m/s</span></div><div class="kpi"><b>${(v * 3.6).toFixed(1)} km/h</b><span>Water speed</span></div>`;
+  document.getElementById('cc-note').textContent = `Bridge piers in steep valleys must withstand rare extreme bursts — a 50% speed jump moves 11.4× heavier rocks!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0.5, 6.0, 48, W - 24), sy = scale(-3, 4.5, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  let p = '';
+  for (let x = 0.5; x <= 6.01; x += 0.15) p += `${x === 0.5 ? 'M' : 'L'}${sx(x)},${sy(Math.log10(maxRockMassKg(x)))}`;
+  svg('path', { d: p, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(v), cy: sy(Math.log10(m)), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Flood velocity (m/s) — vertical axis = log₁₀(rock mass kg)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rv].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

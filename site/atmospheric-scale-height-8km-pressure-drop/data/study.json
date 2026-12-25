@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 870,
+    "slug": "atmospheric-scale-height-8km-pressure-drop",
+    "title": "Barometric Formula: Half the Sky Every 5.5 km",
+    "question": "If Earth’s atmosphere stretched evenly, it'd stop at just 8.4 km — so why does air pressure cut cleanly in half every 5.5 km you climb?",
+    "parent": "IndiaEarthAtlas",
+    "section": "BO",
+    "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CA"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "alts": [
+    {
+      "name": "Sea level (0 km)",
+      "km": 0
+    },
+    {
+      "name": "Denver (1.6 km)",
+      "km": 1.6
+    },
+    {
+      "name": "Ladakh / Leh (3.5 km)",
+      "km": 3.5
+    },
+    {
+      "name": "Kilimanjaro (5.9 km)",
+      "km": 5.9
+    },
+    {
+      "name": "Mount Everest (8.85 km)",
+      "km": 8.85
+    },
+    {
+      "name": "Cruise jet (11.0 km)",
+      "km": 11.0
+    }
+  ]
+}

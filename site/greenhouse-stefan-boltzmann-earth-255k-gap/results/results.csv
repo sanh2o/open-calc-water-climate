@@ -1,0 +1,7 @@
+name,solar,albedo,actualK
+"Mercury (no air)",9083,0.088,440
+"Venus (thick CO₂)",2601,0.76,737
+"Earth (natural GH)",1361,0.3,288
+"Moon (bare rock)",1361,0.12,255
+"Mars (thin CO₂)",586,0.25,210
+"Snowball Earth",1361,0.65,214

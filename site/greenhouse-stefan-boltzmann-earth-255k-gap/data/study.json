@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "num": 867,
+    "slug": "greenhouse-stefan-boltzmann-earth-255k-gap",
+    "title": "Planetary Energy Balance: Why Earth Isn’t Frozen at −18 °C",
+    "question": "Without greenhouse gases, how cold would Earth actually be under today's sunlight — and how does albedo flip a planet into a snowball?",
+    "parent": "IndiaEarthAtlas",
+    "section": "BO",
+    "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "planets": [
+    {
+      "name": "Mercury (no air)",
+      "solar": 9083,
+      "albedo": 0.088,
+      "actualK": 440
+    },
+    {
+      "name": "Venus (thick CO₂)",
+      "solar": 2601,
+      "albedo": 0.76,
+      "actualK": 737
+    },
+    {
+      "name": "Earth (natural GH)",
+      "solar": 1361,
+      "albedo": 0.3,
+      "actualK": 288
+    },
+    {
+      "name": "Moon (bare rock)",
+      "solar": 1361,
+      "albedo": 0.12,
+      "actualK": 255
+    },
+    {
+      "name": "Mars (thin CO₂)",
+      "solar": 586,
+      "albedo": 0.25,
+      "actualK": 210
+    },
+    {
+      "name": "Snowball Earth",
+      "solar": 1361,
+      "albedo": 0.65,
+      "actualK": 214
+    }
+  ]
+}

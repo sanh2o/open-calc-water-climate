@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 869,
+    "slug": "soil-infiltration-horton-urban-runoff-cliff",
+    "title": "Paving Over Soil: Why Cities Multiply Flash Floods 5×",
+    "question": "When a city replaces a grassy meadow with concrete parking lots, how many TIMES faster do storm drains flood?",
+    "parent": "IndiaWaterSim",
+    "section": "BO",
+    "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+    "places": [
+      "IN",
+      "US",
+      "CA",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "surfaces": [
+    {
+      "name": "Dense forest",
+      "c": 0.12
+    },
+    {
+      "name": "Grassy meadow",
+      "c": 0.18
+    },
+    {
+      "name": "Rural farmland",
+      "c": 0.3
+    },
+    {
+      "name": "Suburban homes",
+      "c": 0.45
+    },
+    {
+      "name": "Dense apartments",
+      "c": 0.72
+    },
+    {
+      "name": "Asphalt / concrete",
+      "c": 0.92
+    }
+  ]
+}

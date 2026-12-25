@@ -1,9 +1,9 @@
 {
   "schema": "open-calc-theme-v1",
-  "repo": "sanh2o/open-calc-water-climate",
+  "repo": "open-calc-water-climate",
   "theme": "Water, earth & climate",
-  "title": "Water, Earth & Climate Studies (63)",
-  "count": 63,
+  "title": "Water, Earth & Climate Studies (73)",
+  "count": 73,
   "studies": [
     {
       "num": 113,
@@ -1584,6 +1584,267 @@
       "tone": "cobalt",
       "status": "published",
       "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 861,
+      "slug": "clausius-clapeyron-7pct-per-c-rain-surge",
+      "chunk": 77,
+      "section": "BO",
+      "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+      "title": "Clausius–Clapeyron: Why +3 °C Packs 23% More Rain",
+      "question": "Why does warming air by just 3 °C supercharge extreme cloudbursts by more than 20% — far faster than average rainfall?",
+      "hook": "August-Roche-Magnus saturation vapor pressure climbs ~6.5–7% per °C around 20 °C! Going from 15",
+      "key_stat": "August-Roche-Magnus saturation vapor pressure climbs ~6.5–7% per °C around 20 °C! Going from 15 °C → 30 °C triples water vapor capacity (17.1 → 42.4 hPa) — turning warm monsoons into extreme rain engines!",
+      "blurb": "Exact Magnus–Tetens Clausius–Clapeyron saturation vapor pressure curve quantifying moisture holding capacity (g/m³) and % surge per °C warming.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CA",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 862,
+      "slug": "cloud-base-lcl-altitude-dewpoint-spread",
+      "chunk": 77,
+      "section": "BO",
+      "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+      "title": "Cloud Base Formula: Predicting Cumulus Height From Dewpoint",
+      "question": "Can you estimate the exact height of flat-bottomed clouds overhead using just two thermometer numbers?",
+      "hook": "Espy’s exact lifting condensation level (LCL) rule says h_m ≈ 125 × (T − T_d)! Humid monsoon",
+      "key_stat": "Espy’s exact lifting condensation level (LCL) rule says h_m ≈ 125 × (T − T_d)! Humid monsoon air (2 °C spread) drops cloud decks to just 250 m — while dry desert air (24 °C spread) pushes cumulus bottoms up to 3,000 m!",
+      "blurb": "Espy's adiabatic Lifting Condensation Level (LCL) calculator predicting flat cumulus cloud base altitude (m and ft AGL) from air temperature and dewpoint.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 863,
+      "slug": "snowpack-swe-density-roof-collapse-load",
+      "chunk": 77,
+      "section": "BO",
+      "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+      "title": "Snowpack Weight: Why Wet Spring Snow Crushes Roofs",
+      "question": "Why can 30 cm of slushy wet spring snow weigh 5× MORE than a full meter of fluffy dry powder?",
+      "hook": "Fresh powder packs just ~70 kg/m³ (0.7 kPa per meter!), while wet packed spring snow hits 450",
+      "key_stat": "Fresh powder packs just ~70 kg/m³ (0.7 kPa per meter!), while wet packed spring snow hits 450 kg/m³ — and rain-soaked slush climbs to 600 kg/m³ (600 kg on EVERY single square meter, easily crushing flat roofs!)",
+      "blurb": "Converts snow depth (cm) and snowpack density (kg/m³) into Snow Water Equivalent (mm), roof pressure (kPa), and total tons resting overhead.",
+      "parent": "TeraCanada",
+      "places": [
+        "CA",
+        "US",
+        "NO",
+        "JP"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 864,
+      "slug": "glacier-glen-flow-law-slope-cubed-creep",
+      "chunk": 77,
+      "section": "BO",
+      "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+      "title": "Glen’s Flow Law: Why Thick Glaciers Surge as H⁴",
+      "question": "If a glacier gets just 2× thicker, why does its internal ice creep race downhill SIXTEEN times faster?",
+      "hook": "Ice isn't a normal linear fluid — Glen’s flow law sets n = 3! Integrating shear stress yields",
+      "key_stat": "Ice isn't a normal linear fluid — Glen’s flow law sets n = 3! Integrating shear stress yields surface creep u_s = [2A/(n+1)] · (ρ·g·sin α)ⁿ · H^(n+1) ∝ H⁴·(sin α)³! Doubling thickness explodes speed by 16×!",
+      "blurb": "Exact Glen's flow-law (n = 3) glacier deformation calculator mapping ice thickness (H) and bed slope (α) to surface velocity (m/yr).",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "CA",
+        "NO",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 865,
+      "slug": "coriolis-rossby-number-bathtub-myth-math",
+      "chunk": 77,
+      "section": "BO",
+      "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+      "title": "Coriolis & The Bathtub Myth: The Rossby Number Proof",
+      "question": "Does Earth’s spin actually make toilet water drain backwards in Australia — or is it weaker than a stray eyelash ripple?",
+      "hook": "The dimensionless Rossby number Ro = U / (f·L) compares inertia to Earth’s spin! Synoptic",
+      "key_stat": "The dimensionless Rossby number Ro = U / (f·L) compares inertia to Earth’s spin! Synoptic storms and ocean gyres (Ro < 1; hurricanes ≈ 0.2–1.3) feel Coriolis strongly. Your bathtub drain (U=0.5 m/s, L=0.5 m) hits Ro ≈ 10,000 — Earth’s spin is 10,000× TOO WEAK to steer it!",
+      "blurb": "Dimensionless Rossby number (Ro = U / fL) calculator comparing hurricanes, ocean gyres, rivers, tornadoes, baseballs, and bathtub drains.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 866,
+      "slug": "river-sediment-shields-boulder-velocity-6th",
+      "chunk": 77,
+      "section": "BO",
+      "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+      "title": "River Flood Power: The Terrifying Sixth-Power Law",
+      "question": "If a mountain flash flood doubles river speed from 2 m/s to 4 m/s, how much HEAVIER a boulder can it roll straight down the canyon?",
+      "hook": "Drag force grows as v² while a boulder's submerged weight scales as D³ — so diameter D ∝ v² and",
+      "key_stat": "Drag force grows as v² while a boulder's submerged weight scales as D³ — so diameter D ∝ v² and MASS M ∝ D³ ∝ v⁶! Doubling flood speed lets water move a rock 64× HEAVIER (from 10 kg to 640 kg!)",
+      "blurb": "Sixth-power competence scaling (M_max ∝ v⁶) comparing normal stream flows vs. Himalayan cloudburst and dam-break boulder transport.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 867,
+      "slug": "greenhouse-stefan-boltzmann-earth-255k-gap",
+      "chunk": 77,
+      "section": "BO",
+      "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+      "title": "Planetary Energy Balance: Why Earth Isn’t Frozen at −18 °C",
+      "question": "Without greenhouse gases, how cold would Earth actually be under today's sunlight — and how does albedo flip a planet into a snowball?",
+      "hook": "Stefan-Boltzmann radiation balance puts a bare-air Earth (albedo α = 0.30, S = 1,361 W/m²) at",
+      "key_stat": "Stefan-Boltzmann radiation balance puts a bare-air Earth (albedo α = 0.30, S = 1,361 W/m²) at exactly 255 K (−18 °C)! Our natural greenhouse blanket adds +33 °C to hold surface life at a comfortable 288 K (+15 °C)!",
+      "blurb": "Exact zero-dimensional planetary radiative equilibrium calculator comparing Mercury, Venus, Earth, Mars, and Moon effective vs. real surface temperatures.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 868,
+      "slug": "tsunami-runup-green-law-shoaling-height",
+      "chunk": 77,
+      "section": "BO",
+      "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+      "title": "Green’s Law: How a 0.5 m Tsunami Grows Into a 6 m Wall",
+      "question": "How does an invisible half-meter ripple crossing the deep Pacific suddenly rear up into a towering coastal wall of water?",
+      "hook": "Energy flux conservation gives Green’s Law: H₂ = H₁ · (D₁ / D₂)^(1/4) while speed slows as",
+      "key_stat": "Energy flux conservation gives Green’s Law: H₂ = H₁ · (D₁ / D₂)^(1/4) while speed slows as √(g·D)! As ocean depth shrinks 4,000 m → 1 m, a 0.5 m wave slows 63× (713 → 11 km/h!) and piles up 7.9× taller to 4.0 m — before local bay funneling!",
+      "blurb": "Shallow-water wave shoaling engine coupling √(g·D) phase speed, wavelength compression, and Green's Law (D₁/D₂)^(1/4) amplitude amplification.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "JP",
+        "ID",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 869,
+      "slug": "soil-infiltration-horton-urban-runoff-cliff",
+      "chunk": 77,
+      "section": "BO",
+      "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+      "title": "Paving Over Soil: Why Cities Multiply Flash Floods 5×",
+      "question": "When a city replaces a grassy meadow with concrete parking lots, how many TIMES faster do storm drains flood?",
+      "hook": "Under the Rational Method Q = C · i · A, forest/grass absorbs ~80–85% of rain (C = 0.15–0.20)",
+      "key_stat": "Under the Rational Method Q = C · i · A, forest/grass absorbs ~80–85% of rain (C = 0.15–0.20), while asphalt shoots 90–95% straight into storm gutters (C = 0.90–0.95) — multiplying peak flood flow by 5× to 6× with zero change in rainfall!",
+      "blurb": "Rational-method runoff coefficient calculator comparing peak storm discharge (m³/s) and rainwater volume across forests, lawns, suburbs, and paved cities.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "IN",
+        "US",
+        "CA",
+        "GLOBAL"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 870,
+      "slug": "atmospheric-scale-height-8km-pressure-drop",
+      "chunk": 77,
+      "section": "BO",
+      "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+      "title": "Barometric Formula: Half the Sky Every 5.5 km",
+      "question": "If Earth’s atmosphere stretched evenly, it'd stop at just 8.4 km — so why does air pressure cut cleanly in half every 5.5 km you climb?",
+      "hook": "Exponential scale height H = R·T / (M·g) ≈ 8.4 km (5.5 km halving altitude)! At Everest (8.85",
+      "key_stat": "Exponential scale height H = R·T / (M·g) ≈ 8.4 km (5.5 km halving altitude)! At Everest (8.85 km), air holds just ~33% of sea-level oxygen — and at 100 km (Kármán line), 99.9999% of air sits below you!",
+      "blurb": "Isothermal barometric formula P(z) = P₀·exp(−z/H) calculating sea-level air pressure %, boiling point proxy, and oxygen density across elevations.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CA"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
       "tab_labels": [
         "Overview",
         "Calculator",

@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Clausius–Clapeyron: Why +3 °C Packs 23% More Rain</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #861</div>
+  <h1>How Clausius–Clapeyron: Why +3 °C Packs 23% More Rain is computed</h1>
+  <p class="thesis">August-Roche-Magnus formula for saturation vapor pressure e_s(T) = 6.1094·exp(17.625·T/(T+243.04)) hPa and ideal-gas vapor density.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">e_s(T) = 6.1094 · exp(17.625·T / (T + 243.04)) hPa<br>ρ_v = e_s / (R_v · T_K)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Alduchov, O. A. &amp; Eskridge, R. E. (1996), Improved Magnus Form Approximation (JAM):</strong> Standard meteorological saturation vapor pressure coefficients.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Thermodynamic capacity ceiling only; actual regional storm rain depends on vertical uplift dynamics and wind moisture convergence.</li><li>Super-Clausius-Clapeyron short-duration bursts require latent-heat feedback modeling.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "e_s ∝ exp(L/R_vT)", "brandSub": "+7% Rain / °C", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

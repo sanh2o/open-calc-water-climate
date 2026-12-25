@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 868,
+    "slug": "tsunami-runup-green-law-shoaling-height",
+    "title": "Green’s Law: How a 0.5 m Tsunami Grows Into a 6 m Wall",
+    "question": "How does an invisible half-meter ripple crossing the deep Pacific suddenly rear up into a towering coastal wall of water?",
+    "parent": "HydroAuditSeries",
+    "section": "BO",
+    "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+    "places": [
+      "JP",
+      "ID",
+      "IN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "depths": [
+    {
+      "name": "Abyssal plain (4,000 m)",
+      "d": 4000
+    },
+    {
+      "name": "Continental slope (1,000 m)",
+      "d": 1000
+    },
+    {
+      "name": "Outer shelf (200 m)",
+      "d": 200
+    },
+    {
+      "name": "Inner shelf (50 m)",
+      "d": 50
+    },
+    {
+      "name": "Nearshore (10 m)",
+      "d": 10
+    },
+    {
+      "name": "Breaker line (2 m)",
+      "d": 2
+    }
+  ]
+}

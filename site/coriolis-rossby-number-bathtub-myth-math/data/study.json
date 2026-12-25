@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "num": 865,
+    "slug": "coriolis-rossby-number-bathtub-myth-math",
+    "title": "Coriolis & The Bathtub Myth: The Rossby Number Proof",
+    "question": "Does Earth’s spin actually make toilet water drain backwards in Australia — or is it weaker than a stray eyelash ripple?",
+    "parent": "HydroAuditSeries",
+    "section": "BO",
+    "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "flows": [
+    {
+      "name": "Ocean gyre (1,000 km)",
+      "u": 0.5,
+      "lM": 1000000.0,
+      "lat": 40
+    },
+    {
+      "name": "Hurricane (500 km)",
+      "u": 40,
+      "lM": 500000.0,
+      "lat": 25
+    },
+    {
+      "name": "Weather front (1,000 km)",
+      "u": 15,
+      "lM": 1000000.0,
+      "lat": 45
+    },
+    {
+      "name": "Tornado (100 m)",
+      "u": 50,
+      "lM": 100,
+      "lat": 35
+    },
+    {
+      "name": "Baseball pitch (18 m)",
+      "u": 40,
+      "lM": 18,
+      "lat": 40
+    },
+    {
+      "name": "Bathtub drain (0.5 m)",
+      "u": 0.5,
+      "lM": 0.5,
+      "lat": 45
+    }
+  ]
+}

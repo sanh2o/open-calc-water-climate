@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Green’s Law: How a 0.5 m Tsunami Grows Into a 6 m Wall</title>
+<meta name="description" content="How does an invisible half-meter ripple crossing the deep Pacific suddenly rear up into a towering coastal wall of water?">
+<meta property="og:title" content="Green’s Law: How a 0.5 m Tsunami Grows Into a 6 m Wall">
+<meta property="og:description" content="How does an invisible half-meter ripple crossing the deep Pacific suddenly rear up into a towering coastal wall of water?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #868 · Atmospheric Physics, Rivers, Ice, Soils &amp; Extreme Weather · HydroAuditSeries · JP · ID · IN · GLOBAL</div>
+  <h1>How does an invisible half-meter ripple crossing the deep Pacific suddenly rear up into a towering coastal wall of water?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Wave height (m, starting from 0.5 m deep-ocean tsunami at 4,000 m) as seafloor shallows</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Speed falls like a stone (√D), squeezing 200 km of wave energy vertically into a tall coastal crest!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Speed (km/h), amplification factor, and height across 6 depths (H₀ = 0.5 m @ 4,000 m)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Ships floating in 4,000 m open ocean literally <strong>never feel a tsunami pass underneath</strong> — it's a gentle 0.5 m swell stretched over 150 km! All the violence happens in the final 10 minutes as seafloor drag compresses the wave train!</p><p>That's why warning boats are told to steer straight out toward DEEP water rather than hugging the harbor.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>16× shallower water = 2× taller wave, 4× slower speed!</strong></li><li>Ships in deep water barely notice passing tsunamis — the final shallow shelf packs all the punch.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { waveSpeedKmh, greenHeight, shoalingFactor } from './js/model.js';
+renderChrome({"brandMain": "H₂ = H₁ · (D₁/D₂)^(1/4)", "brandSub": "Green Shoaling Law", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const spdDeep = waveSpeedKmh(4000), h2 = greenHeight(0.5, 4000, 2), spd2 = waveSpeedKmh(2);
+document.getElementById('thesis').innerHTML = `At <strong>4,000 m depth</strong>, a 0.5 m tsunami races at <strong>${Math.round(spdDeep)} km/h</strong> (jet speed!). Reaching <strong>2 m shallow water</strong>, it brakes to <strong>${Math.round(spd2)} km/h</strong> and swells <strong>${fmt.n(shoalingFactor(4000, 2), 1)}×</strong> to <strong>${fmt.n(h2, 1)} m!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${Math.round(spdDeep)} km/h</b><span>Deep-ocean speed</span></div><div class="kpi warn"><b>0.5 m</b><span>Open-sea amplitude</span></div><div class="kpi bad"><b>${fmt.n(h2, 1)} m</b><span>Height @ 2 m depth</span></div><div class="kpi"><b>${fmt.n(shoalingFactor(4000, 2), 1)}×</b><span>Green amplification</span></div>`;
+const W = 680, H = 220, sy = scale(0, 4.0, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.depths.forEach((dp, i) => {
+  const ht = greenHeight(0.5, 4000, dp.d), x = 58 + i * 100;
+  svg('rect', { x, y: sy(ht), width: 48, height: Math.max(2, 180 - sy(ht)), rx: 3, fill: ht > 1.8 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, `${dp.d}m`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 24, sy(ht) - 5, `${ht.toFixed(2)}m`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Zone</th><th class="n">Depth (m)</th><th class="n">Speed km/h</th><th class="n">Green ×</th><th class="n">Height (m)</th></tr></thead><tbody>` + data.depths.map(dp => `<tr><td>${dp.name}</td><td class="n">${dp.d}</td><td class="n">${Math.round(waveSpeedKmh(dp.d))}</td><td class="n">${shoalingFactor(4000, dp.d).toFixed(2)}×</td><td class="n">${greenHeight(0.5, 4000, dp.d).toFixed(2)} m</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

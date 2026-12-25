@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 863,
+    "slug": "snowpack-swe-density-roof-collapse-load",
+    "title": "Snowpack Weight: Why Wet Spring Snow Crushes Roofs",
+    "question": "Why can 30 cm of slushy wet spring snow weigh 5× MORE than a full meter of fluffy dry powder?",
+    "parent": "TeraCanada",
+    "section": "BO",
+    "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+    "places": [
+      "CA",
+      "US",
+      "NO",
+      "JP"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "snowTypes": [
+    {
+      "name": "Dry champagne powder",
+      "rho": 70
+    },
+    {
+      "name": "Normal cold snow",
+      "rho": 120
+    },
+    {
+      "name": "Settled winter pack",
+      "rho": 250
+    },
+    {
+      "name": "Wet coastal snow",
+      "rho": 380
+    },
+    {
+      "name": "Heavy spring slush",
+      "rho": 500
+    },
+    {
+      "name": "Refrozen ice crust",
+      "rho": 750
+    }
+  ]
+}

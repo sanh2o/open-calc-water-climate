@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Planetary Energy Balance: Why Earth Isn’t Frozen at −18 °C</title>
+<meta name="description" content="Without greenhouse gases, how cold would Earth actually be under today&#x27;s sunlight — and how does albedo flip a planet into a snowball?">
+<meta property="og:title" content="Planetary Energy Balance: Why Earth Isn’t Frozen at −18 °C">
+<meta property="og:description" content="Without greenhouse gases, how cold would Earth actually be under today&#x27;s sunlight — and how does albedo flip a planet into a snowball?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #867 · Atmospheric Physics, Rivers, Ice, Soils &amp; Extreme Weather · IndiaEarthAtlas · GLOBAL</div>
+  <h1>Without greenhouse gases, how cold would Earth actually be under today&#x27;s sunlight — and how does albedo flip a planet into a snowball?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Bare radiative equilibrium temp (°C, teal) vs. actual greenhouse-warmed surface (°C, terracotta)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Venus reflects 76% of sunlight (colder equilibrium than Earth!) yet bakes at +464 °C under a runaway CO₂ blanket!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Radiative balance across 6 solar-system worlds</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Why the divide-by-4? Sunlight hits Earth's flat shadow disc (<strong>πR²</strong>), while heat radiates back out over the entire spinning sphere (<strong>4πR²</strong>)!</p><p>That single 4-line physics equation explains why ice-albedo feedback tipped ancient Earth into deep Snowball episodes.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Bare Earth = −18 °C</strong>; natural greenhouse lift = <strong>+33 °C</strong>!</li><li>Venus beats Mercury by <strong>+297 °C</strong> purely from CO₂ optical thickness.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { equilibriumTempK, kelvinToC } from './js/model.js';
+renderChrome({"brandMain": "T = [S(1−α)/4σ]^(1/4)", "brandSub": "255 K Bare Earth", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const eK = equilibriumTempK(1361, 0.30), vK = equilibriumTempK(2601, 0.76);
+document.getElementById('thesis').innerHTML = `Bare Earth equilibrates at <strong>${Math.round(eK)} K (${Math.round(kelvinToC(eK))} °C)</strong> — our natural atmosphere adds <strong>+${Math.round(288 - eK)} °C</strong>! Venus reflects 76% of light (<strong>${Math.round(kelvinToC(vK))} °C</strong> bare!) yet cooks at <strong>+464 °C!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>255 K (−18°C)</b><span>Earth bare eq.</span></div><div class="kpi warn"><b>+33 °C</b><span>Natural GH lift</span></div><div class="kpi bad"><b>+510 °C</b><span>Venus GH lift!</span></div><div class="kpi"><b>−59 °C</b><span>Snowball (α=0.65)</span></div>`;
+const W = 680, H = 220, sy = scale(-80, 500, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 50, y1: sy(0), x2: W - 20, y2: sy(0), stroke: COL.ink, 'stroke-dasharray': '3 3' }, g);
+data.planets.forEach((p, i) => {
+  const eqC = kelvinToC(equilibriumTempK(p.solar, p.albedo)), acC = kelvinToC(p.actualK), x = 58 + i * 100;
+  svg('rect', { x, y: Math.min(sy(0), sy(eqC)), width: 26, height: Math.max(2, Math.abs(sy(eqC) - sy(0))), fill: COL.teal }, g);
+  svg('rect', { x: x + 30, y: Math.min(sy(0), sy(acC)), width: 26, height: Math.max(2, Math.abs(sy(acC) - sy(0))), fill: COL.terra }, g);
+  text(g, x + 28, 200, p.name.split(' (')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>World</th><th class="n">Solar W/m²</th><th class="n">Albedo</th><th class="n">Bare T (°C)</th><th class="n">Actual (°C)</th><th class="n">GH Lift</th></tr></thead><tbody>` + data.planets.map(p => {
+  const eq = equilibriumTempK(p.solar, p.albedo);
+  return `<tr><td>${p.name}</td><td class="n">${p.solar}</td><td class="n">${p.albedo.toFixed(2)}</td><td class="n">${Math.round(kelvinToC(eq))}</td><td class="n">${Math.round(kelvinToC(p.actualK))}</td><td class="n">+${Math.round(p.actualK - eq)} K</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

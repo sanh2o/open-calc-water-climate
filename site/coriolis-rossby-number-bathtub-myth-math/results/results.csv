@@ -1,0 +1,7 @@
+name,u,lM,lat
+"Ocean gyre (1,000 km)",0.5,1000000,40
+"Hurricane (500 km)",40,500000,25
+"Weather front (1,000 km)",15,1000000,45
+"Tornado (100 m)",50,100,35
+"Baseball pitch (18 m)",40,18,40
+"Bathtub drain (0.5 m)",0.5,0.5,45

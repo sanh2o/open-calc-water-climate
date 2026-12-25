@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 861,
+    "slug": "clausius-clapeyron-7pct-per-c-rain-surge",
+    "title": "Clausius–Clapeyron: Why +3 °C Packs 23% More Rain",
+    "question": "Why does warming air by just 3 °C supercharge extreme cloudbursts by more than 20% — far faster than average rainfall?",
+    "parent": "IndiaWaterSim",
+    "section": "BO",
+    "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CA",
+      "EU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "temps": [
+    {
+      "name": "Freezing (0 °C)",
+      "t": 0
+    },
+    {
+      "name": "Cool (10 °C)",
+      "t": 10
+    },
+    {
+      "name": "Mild (20 °C)",
+      "t": 20
+    },
+    {
+      "name": "Warm (25 °C)",
+      "t": 25
+    },
+    {
+      "name": "Monsoon (30 °C)",
+      "t": 30
+    },
+    {
+      "name": "Heatwave (40 °C)",
+      "t": 40
+    }
+  ]
+}

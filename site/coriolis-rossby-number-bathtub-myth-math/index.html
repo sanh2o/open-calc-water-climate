@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Coriolis &amp; The Bathtub Myth: The Rossby Number Proof</title>
+<meta name="description" content="Does Earth’s spin actually make toilet water drain backwards in Australia — or is it weaker than a stray eyelash ripple?">
+<meta property="og:title" content="Coriolis &amp; The Bathtub Myth: The Rossby Number Proof">
+<meta property="og:description" content="Does Earth’s spin actually make toilet water drain backwards in Australia — or is it weaker than a stray eyelash ripple?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #865 · Atmospheric Physics, Rivers, Ice, Soils &amp; Extreme Weather · HydroAuditSeries · GLOBAL</div>
+  <h1>Does Earth’s spin actually make toilet water drain backwards in Australia — or is it weaker than a stray eyelash ripple?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Log₁₀(Rossby Number) — below 0 (dashed) = Earth’s spin rules; above 0 = spin is irrelevant!</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Bathtub drains sit 4 orders of magnitude above the spin-control line (dominated by bowl shape and residual swirl)!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Scale, speed, Coriolis parameter f, and Rossby number across 6 systems</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Yes, Shapiro (1962) DID detect Coriolis drain direction in a <strong>meticulously isolated 2-meter laboratory tank left completely still for 24 hours</strong>! In any ordinary sink or toilet, faucet jets and asymmetry swamp it 10,000-to-1.</p><p>Same reason hurricanes CANNOT form within ~5° of the Equator: sin(φ) → 0 kills Coriolis f!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>If <strong>Ro &lt; 1</strong> (hurricanes, ocean gyres), Earth’s spin bends the flow.</li><li>Bathtub drains hit <strong>Ro ≈ 10,000</strong> — bowl shape and residual swirl win easily!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { coriolisF, rossbyNumber } from './js/model.js';
+renderChrome({"brandMain": "Ro = U / (f · L)", "brandSub": "Rossby Number", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const roH = rossbyNumber(40, 5e5, 25), roT = rossbyNumber(0.5, 0.5, 45);
+document.getElementById('thesis').innerHTML = `A hurricane scores <strong>Ro = ${fmt.n(roH, 2)}</strong> (spin dominates!). Your bathtub drain scores <strong>Ro ≈ ${Math.round(roT).toLocaleString()}</strong> — meaning water inertia beats Earth’s spin by <strong>${Math.round(roT).toLocaleString()}×!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rossbyNumber(0.5, 1e6, 40).toFixed(3)}</b><span>Ocean gyre Ro</span></div><div class="kpi good"><b>${roH.toFixed(2)}</b><span>Hurricane Ro</span></div><div class="kpi bad"><b>${Math.round(rossbyNumber(50, 100, 35)).toLocaleString()}</b><span>Tornado Ro</span></div><div class="kpi bad"><b>${Math.round(roT).toLocaleString()}</b><span>Bathtub drain Ro!</span></div>`;
+const W = 680, H = 220, sy = scale(-3, 5, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 50, y1: sy(0), x2: W - 20, y2: sy(0), stroke: COL.sage, 'stroke-dasharray': '5 3', 'stroke-width': 2 }, g);
+data.flows.forEach((fl, i) => {
+  const lr = Math.log10(rossbyNumber(fl.u, fl.lM, fl.lat)), x = 58 + i * 100;
+  const y0 = Math.min(sy(0), sy(lr)), h = Math.max(3, Math.abs(sy(lr) - sy(0)));
+  svg('rect', { x, y: y0, width: 48, height: h, rx: 3, fill: lr < 0.2 ? COL.teal : COL.terra }, g);
+  text(g, x + 24, 200, fl.name.split(' (')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>System</th><th class="n">U (m/s)</th><th class="n">L (m)</th><th class="n">Rossby Ro</th><th class="n">Spin Matters?</th></tr></thead><tbody>` + data.flows.map(fl => {
+  const ro = rossbyNumber(fl.u, fl.lM, fl.lat);
+  return `<tr><td>${fl.name}</td><td class="n">${fl.u}</td><td class="n">${fl.lM >= 1000 ? (fl.lM / 1000) + ' km' : fl.lM}</td><td class="n">${ro < 10 ? ro.toFixed(2) : Math.round(ro).toLocaleString()}</td><td class="n">${ro < 2 ? 'YES' : 'NO'}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

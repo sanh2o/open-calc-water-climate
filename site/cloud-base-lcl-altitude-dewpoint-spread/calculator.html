@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Cloud Base Formula: Predicting Cumulus Height From Dewpoint</title>
+<meta name="description" content="Dial surface temperature (°C) and dewpoint (°C)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #862 · Atmospheric Physics, Rivers, Ice, Soils &amp; Extreme Weather</div>
+  <h1>Dial surface temperature (°C) and dewpoint (°C)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Surface temp T (°C) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="5" max="45" step="1" value="28"></div>
+<div class="ctl"><label>Dewpoint T_d (°C) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="-5" max="35" step="1" value="18"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Rising air parcel cools (teal) until colliding with dewpoint line (ochre) = cloud base!</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { lclMeters, lclFeet, tempAtHeight } from './js/model.js';
+renderChrome({"brandMain": "h_LCL = 125·(T − T_d)", "brandSub": "Cloud Base Altitude", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rt = document.getElementById('r-t'), rd = document.getElementById('r-d');
+function render() {
+  const t = +rt.value, td = Math.min(t, +rd.value);
+  const h = lclMeters(t, td), ft = lclFeet(t, td), tc = tempAtHeight(t, h);
+  document.getElementById('l-t').textContent = `${t} °C`;
+  document.getElementById('l-d').textContent = `${td} °C`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${Math.round(h).toLocaleString()} m</b><span>Cloud base AGL</span></div><div class="kpi warn"><b>${Math.round(ft).toLocaleString()} ft</b><span>Pilot ceiling</span></div><div class="kpi"><b>${t - td} °C</b><span>Spread (T − Td)</span></div><div class="kpi"><b>${tc.toFixed(1)} °C</b><span>Cloud-base temp</span></div>`;
+  document.getElementById('cc-note').textContent = `That’s why cumulus clouds have razor-flat bottoms — every rising thermal hits 100% RH at the exact same altitude!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0, 4000, 48, W - 24), sy = scale(-15, 45, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('path', { d: `M${sx(0)},${sy(t)} L${sx(4000)},${sy(Math.max(-15, t - 39.2))}`, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('path', { d: `M${sx(0)},${sy(td)} L${sx(4000)},${sy(Math.max(-15, td - 7.2))}`, fill: 'none', stroke: COL.ochre, 'stroke-dasharray': '4 3', 'stroke-width': 2 }, g);
+  svg('circle', { cx: sx(Math.min(4000, h)), cy: sy(Math.max(-15, tc)), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Altitude (0 → 4,000 m AGL) — intersection = flat cloud bottom!', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rt, rd].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

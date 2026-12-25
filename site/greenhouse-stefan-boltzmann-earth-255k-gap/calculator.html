@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Planetary Energy Balance: Why Earth Isn’t Frozen at −18 °C</title>
+<meta name="description" content="Dial solar irradiance (W/m²), planetary albedo, and greenhouse warming (+K)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #867 · Atmospheric Physics, Rivers, Ice, Soils &amp; Extreme Weather</div>
+  <h1>Dial solar irradiance (W/m²), planetary albedo, and greenhouse warming (+K)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Solar constant (W/m²) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="400" max="3000" step="20" value="1361"></div>
+<div class="ctl"><label>Albedo (0=black, 0.9=ice) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="0.05" max="0.85" step="0.01" value="0.30"></div>
+<div class="ctl"><label>Greenhouse lift (+K) <span class="v" id="l-g"></span></label><input id="r-g" type="range" min="0" max="100" step="1" value="33"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Surface temperature (°C) vs. planetary albedo (dashed = freezing 0 °C)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { equilibriumTempK, kelvinToC } from './js/model.js';
+renderChrome({"brandMain": "T = [S(1−α)/4σ]^(1/4)", "brandSub": "255 K Bare Earth", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rs = document.getElementById('r-s'), ra = document.getElementById('r-a'), rg = document.getElementById('r-g');
+function render() {
+  const s = +rs.value, a = +ra.value, gh = +rg.value;
+  const eq = equilibriumTempK(s, a), surfC = kelvinToC(eq + gh);
+  document.getElementById('l-s').textContent = `${s} W/m²`;
+  document.getElementById('l-a').textContent = a.toFixed(2);
+  document.getElementById('l-g').textContent = `+${gh} K`;
+  document.getElementById('ck').innerHTML = `<div class="kpi"><b>${Math.round(eq)} K</b><span>Bare equilibrium</span></div><div class="kpi ${surfC > 0 && surfC < 45 ? 'good' : 'bad'}"><b>${surfC.toFixed(1)} °C</b><span>Surface temp</span></div><div class="kpi warn"><b>${Math.round((s * (1 - a)) / 4)} W/m²</b><span>Absorbed flux</span></div><div class="kpi"><b>${surfC < 0 ? 'Frozen' : surfC < 45 ? 'Liquid' : 'Hot!'}</b><span>Ocean phase</span></div>`;
+  document.getElementById('cc-note').textContent = `Because Earth absorbs 1/4 of solar cross-section (πR² / 4πR²), raising albedo by +0.10 drops bare T by ~9 K!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0.05, 0.85, 48, W - 24), sy = scale(-80, 120, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 48, y1: sy(0), x2: W - 24, y2: sy(0), stroke: COL.sage, 'stroke-dasharray': '4 3' }, g);
+  let d = '';
+  for (let al = 0.05; al <= 0.851; al += 0.02) d += `${al === 0.05 ? 'M' : 'L'}${sx(al)},${sy(Math.min(120, Math.max(-80, kelvinToC(equilibriumTempK(s, al) + gh))))}`;
+  svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(a), cy: sy(Math.min(120, Math.max(-80, surfC))), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Planetary albedo (0.05 dark → 0.85 fresh ice)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rs, ra, rg].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

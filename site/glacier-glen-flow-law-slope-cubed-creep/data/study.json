@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 864,
+    "slug": "glacier-glen-flow-law-slope-cubed-creep",
+    "title": "Glen’s Flow Law: Why Thick Glaciers Surge as H⁴",
+    "question": "If a glacier gets just 2× thicker, why does its internal ice creep race downhill SIXTEEN times faster?",
+    "parent": "HydroAuditSeries",
+    "section": "BO",
+    "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+    "places": [
+      "CA",
+      "NO",
+      "IN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "glaciers": [
+    {
+      "name": "Thin cirque (50 m)",
+      "h": 50,
+      "deg": 6
+    },
+    {
+      "name": "Small alpine (100 m)",
+      "h": 100,
+      "deg": 6
+    },
+    {
+      "name": "Valley glacier (200 m)",
+      "h": 200,
+      "deg": 4
+    },
+    {
+      "name": "Deep fjord (400 m)",
+      "h": 400,
+      "deg": 3
+    },
+    {
+      "name": "Ice-cap edge (600 m)",
+      "h": 600,
+      "deg": 1.5
+    },
+    {
+      "name": "Ice sheet core (1,000 m)",
+      "h": 1000,
+      "deg": 0.6
+    }
+  ]
+}

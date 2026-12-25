@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Paving Over Soil: Why Cities Multiply Flash Floods 5×</title>
+<meta name="description" content="Dial storm rain intensity (mm/hr), catchment area (ha), and paved %">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #869 · Atmospheric Physics, Rivers, Ice, Soils &amp; Extreme Weather</div>
+  <h1>Dial storm rain intensity (mm/hr), catchment area (ha), and paved %</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Rain intensity (mm/hr) <span class="v" id="l-i"></span></label><input id="r-i" type="range" min="10" max="120" step="5" value="60"></div>
+<div class="ctl"><label>Catchment area (ha) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="10" max="500" step="10" value="100"></div>
+<div class="ctl"><label>Impervious paved (%) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="0" max="100" step="5" value="75"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Peak runoff (m³/s) vs. share of catchment paved over (0% → 100%)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { runoffM3s, runoffLitersPerHr } from './js/model.js';
+renderChrome({"brandMain": "Q = C · i · A", "brandSub": "Urban Runoff Jump", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ri = document.getElementById('r-i'), ra = document.getElementById('r-a'), rp = document.getElementById('r-p');
+function render() {
+  const iMm = +ri.value, aHa = +ra.value, pf = +rp.value / 100;
+  const cEff = 0.18 * (1 - pf) + 0.92 * pf;
+  const q = runoffM3s(cEff, iMm, aHa), volM3Hr = q * 3600;
+  document.getElementById('l-i').textContent = `${iMm} mm/hr`;
+  document.getElementById('l-a').textContent = `${aHa} ha`;
+  document.getElementById('l-p').textContent = `${+rp.value}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${pf > 0.6 ? 'bad' : 'good'}"><b>${q.toFixed(1)} m³/s</b><span>Peak storm flow</span></div><div class="kpi warn"><b>${cEff.toFixed(2)}</b><span>Composite C</span></div><div class="kpi"><b>${Math.round(volM3Hr / 2500)}</b><span>Olympic pools / hr</span></div><div class="kpi"><b>${(cEff / 0.18).toFixed(1)}×</b><span>vs natural meadow</span></div>`;
+  document.getElementById('cc-note').textContent = `Swapping 25% of parking lots to permeable pavers or bioswales trims peak load immediately!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0, 100, 48, W - 24);
+  const mx = runoffM3s(0.92, iMm, aHa) * 1.1;
+  const sy = scale(0, Math.max(1, mx), 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('path', { d: `M${sx(0)},${sy(runoffM3s(0.18, iMm, aHa))} L${sx(100)},${sy(runoffM3s(0.92, iMm, aHa))}`, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(+rp.value), cy: sy(q), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Impervious paved share (0% meadow → 100% concrete)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[ri, ra, rp].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

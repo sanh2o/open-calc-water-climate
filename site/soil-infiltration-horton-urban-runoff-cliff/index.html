@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Paving Over Soil: Why Cities Multiply Flash Floods 5×</title>
+<meta name="description" content="When a city replaces a grassy meadow with concrete parking lots, how many TIMES faster do storm drains flood?">
+<meta property="og:title" content="Paving Over Soil: Why Cities Multiply Flash Floods 5×">
+<meta property="og:description" content="When a city replaces a grassy meadow with concrete parking lots, how many TIMES faster do storm drains flood?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #869 · Atmospheric Physics, Rivers, Ice, Soils &amp; Extreme Weather · IndiaWaterSim · IN · US · CA · GLOBAL</div>
+  <h1>When a city replaces a grassy meadow with concrete parking lots, how many TIMES faster do storm drains flood?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Peak stormwater runoff (m³/s) from a 100-hectare catchment in a 60 mm/hr cloudburst</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Zero extra rain needed — replacing meadow (C=0.18) with asphalt (C=0.92) sends 5.1× more water down the drains!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Runoff coefficient C, peak flow (m³/s), and infiltrated share across 6 land covers</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Cities often blame 'unprecedented rain' for street flooding right after turning their last porous lakes and open fields into concrete malls — multiplying runoff <strong>5× without adding one single raindrop</strong>!</p><p>Sponge-city tools (bioswales, rain gardens, permeable pavements, restored lakes) pull composite C right back down.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Pocket rule: <strong>1 mm rain × 1 m² = 1 liter</strong>!</li><li>Paving a grassy watershed multiplies peak floodwater by <strong>~5×</strong> even before climate change adds intensity!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { runoffM3s, runoffLitersPerHr } from './js/model.js';
+renderChrome({"brandMain": "Q = C · i · A", "brandSub": "Urban Runoff Jump", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const qGr = runoffM3s(0.18, 60, 100), qAs = runoffM3s(0.92, 60, 100);
+document.getElementById('thesis').innerHTML = `Same <strong>60 mm/hr storm</strong> over <strong>100 hectares</strong>: a grassy meadow sheds <strong>${fmt.n(qGr, 1)} m³/s</strong>; asphalt pavement dumps <strong>${fmt.n(qAs, 1)} m³/s</strong> — a <strong>${fmt.n(qAs / qGr, 1)}× flood multiplier!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(qGr, 1)} m³/s</b><span>Meadow runoff (C=0.18)</span></div><div class="kpi bad"><b>${fmt.n(qAs, 1)} m³/s</b><span>Asphalt runoff (C=0.92)</span></div><div class="kpi warn"><b>${fmt.n(qAs / qGr, 1)}×</b><span>Paving multiplier</span></div><div class="kpi"><b>1 L / m²</b><span>Per 1 mm rain</span></div>`;
+const W = 680, H = 220, sy = scale(0, 17, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.surfaces.forEach((s, i) => {
+  const q = runoffM3s(s.c, 60, 100), x = 58 + i * 100;
+  svg('rect', { x, y: sy(q), width: 48, height: Math.max(2, 180 - sy(q)), rx: 3, fill: s.c > 0.6 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, s.name.split(' ')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(q) - 5, `${q.toFixed(1)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Surface</th><th class="n">Runoff C</th><th class="n">Absorbed %</th><th class="n">Peak m³/s</th><th class="n">vs Meadow</th></tr></thead><tbody>` + data.surfaces.map(s => {
+  const q = runoffM3s(s.c, 60, 100);
+  return `<tr><td>${s.name}</td><td class="n">${s.c.toFixed(2)}</td><td class="n">${fmt.pct(1 - s.c, 0)}</td><td class="n">${q.toFixed(2)}</td><td class="n">${(s.c / 0.18).toFixed(1)}×</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

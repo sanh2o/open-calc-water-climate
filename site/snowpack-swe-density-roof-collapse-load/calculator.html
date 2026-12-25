@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Snowpack Weight: Why Wet Spring Snow Crushes Roofs</title>
+<meta name="description" content="Dial snow depth (cm), density (kg/m³), and roof footprint (m²)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #863 · Atmospheric Physics, Rivers, Ice, Soils &amp; Extreme Weather</div>
+  <h1>Dial snow depth (cm), density (kg/m³), and roof footprint (m²)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Snow depth (cm) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="10" max="150" step="5" value="60"></div>
+<div class="ctl"><label>Density ρ (kg/m³) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="60" max="800" step="10" value="300"></div>
+<div class="ctl"><label>Roof area (m²) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="40" max="300" step="10" value="120"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Total roof load (metric tons) vs. snowpack density</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { snowLoadKpa, snowKgPerM2, sweMm } from './js/model.js';
+renderChrome({"brandMain": "Load = ρ · g · d", "brandSub": "Snow Roof Load", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rd = document.getElementById('r-d'), rr = document.getElementById('r-r'), ra = document.getElementById('r-a');
+function render() {
+  const d = +rd.value, rho = +rr.value, a = +ra.value;
+  const kpa = snowLoadKpa(d, rho), tons = (snowKgPerM2(d, rho) * a) / 1000;
+  document.getElementById('l-d').textContent = `${d} cm`;
+  document.getElementById('l-r').textContent = `${rho} kg/m³`;
+  document.getElementById('l-a').textContent = `${a} m²`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${kpa > 1.8 ? 'bad' : 'good'}"><b>${kpa.toFixed(2)} kPa</b><span>Roof pressure</span></div><div class="kpi warn"><b>${fmt.n(tons, 1)} t</b><span>Total roof weight</span></div><div class="kpi"><b>${Math.round(sweMm(d, rho))} mm</b><span>Liquid SWE</span></div><div class="kpi"><b>${Math.round(snowKgPerM2(d, rho))}</b><span>kg / m²</span></div>`;
+  document.getElementById('cc-note').textContent = `That’s equivalent to parking ${(tons / 1.6).toFixed(1)} midsize cars right on top of your roof trusses!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(60, 800, 48, W - 24);
+  const mx = (snowKgPerM2(d, 800) * a) / 1000 * 1.1;
+  const sy = scale(0, Math.max(5, mx), 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('path', { d: `M${sx(60)},${sy((snowKgPerM2(d, 60) * a) / 1000)} L${sx(800)},${sy((snowKgPerM2(d, 800) * a) / 1000)}`, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(rho), cy: sy(tons), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Snowpack density (60 powder → 800 ice kg/m³)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rd, rr, ra].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

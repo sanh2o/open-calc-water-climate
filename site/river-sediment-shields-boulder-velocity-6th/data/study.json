@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 866,
+    "slug": "river-sediment-shields-boulder-velocity-6th",
+    "title": "River Flood Power: The Terrifying Sixth-Power Law",
+    "question": "If a mountain flash flood doubles river speed from 2 m/s to 4 m/s, how much HEAVIER a boulder can it roll straight down the canyon?",
+    "parent": "HydroAuditSeries",
+    "section": "BO",
+    "section_name": "Atmospheric Physics, Rivers, Ice, Soils & Extreme Weather",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "flows": [
+    {
+      "name": "Lazy river (0.5 m/s)",
+      "v": 0.5
+    },
+    {
+      "name": "Brisk stream (1.0 m/s)",
+      "v": 1.0
+    },
+    {
+      "name": "Normal flood (1.5 m/s)",
+      "v": 1.5
+    },
+    {
+      "name": "Major flood (2.5 m/s)",
+      "v": 2.5
+    },
+    {
+      "name": "Flash canyon (4.0 m/s)",
+      "v": 4.0
+    },
+    {
+      "name": "GLOF burst (6.0 m/s)",
+      "v": 6.0
+    }
+  ]
+}

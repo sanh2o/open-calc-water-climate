@@ -1,12 +1,12 @@
-# Water, Earth & Climate Studies (63)
+# Water, Earth & Climate Studies (73)
 
-63 interactive open-data calculation studies covering reservoirs, groundwater, subsidence, floods, heat islands, glaciers, rivers, and coastal risks worldwide.
+73 interactive open-data calculation studies covering reservoirs, groundwater, subsidence, floods, heat islands, glaciers, rivers, and coastal risks worldwide.
 
 - **Live Scrollable Hub:** https://sanh2o.github.io/open-calc-water-climate/
 - **Portfolio Index:** https://sanh2o.github.io/
 - **Machine-readable Catalog:** `site/data/catalog.json`
 
-## Studies (63)
+## Studies (73)
 
 | # | Study | Question | Calculator |
 |---:|---|---|---|
@@ -73,7 +73,13 @@
 | #758 | [Flettner Rotor Ships: Spinning Towers That Beat Sails](https://sanh2o.github.io/open-calc-water-climate/flettner-rotor-ship-spinning-cylinder-sail/) | Those bizarre spinning giant tubes on modern cargo ships — how do they out-pull cloth sails by up to 8× per square meter? | [flettner-rotor-ship-spinning-cylinder-sail](https://sanh2o.github.io/open-calc-water-climate/flettner-rotor-ship-spinning-cylinder-sail/calculator.html) |
 | #759 | [Drip vs Flood Irrigation: Halving Groundwater Draw](https://sanh2o.github.io/open-calc-water-climate/drip-irrigation-vs-flood-evaporation-ratio/) | To deliver 5,000 m³ of water straight into a hectare of crop roots, how much groundwater does open flooding waste compared to drip lines? | [drip-irrigation-vs-flood-evaporation-ratio](https://sanh2o.github.io/open-calc-water-climate/drip-irrigation-vs-flood-evaporation-ratio/calculator.html) |
 | #760 | [Hydro Turbine Math: Mountain Jet vs Giant River](https://sanh2o.github.io/open-calc-water-climate/hydroelectric-head-vs-flow-megawatt-tradeoff/) | Both generate 100 MW — why does an Alpine Pelton plant fit inside a tiny pipe while a river Kaplan dam swallows Niagara-sized flow? | [hydroelectric-head-vs-flow-megawatt-tradeoff](https://sanh2o.github.io/open-calc-water-climate/hydroelectric-head-vs-flow-megawatt-tradeoff/calculator.html) |
-
-## License & Limits
-
-MIT License. All calculators use static client-side JavaScript and open benchmark parameters; each study includes a *What This Calculation Cannot Say* section in its `results/RESULTS.md`.
+| #861 | [Clausius–Clapeyron: Why +3 °C Packs 23% More Rain](https://sanh2o.github.io/open-calc-water-climate/clausius-clapeyron-7pct-per-c-rain-surge/) | Why does warming air by just 3 °C supercharge extreme cloudbursts by more than 20% — far faster than average rainfall? | [clausius-clapeyron-7pct-per-c-rain-surge](https://sanh2o.github.io/open-calc-water-climate/clausius-clapeyron-7pct-per-c-rain-surge/calculator.html) |
+| #862 | [Cloud Base Formula: Predicting Cumulus Height From Dewpoint](https://sanh2o.github.io/open-calc-water-climate/cloud-base-lcl-altitude-dewpoint-spread/) | Can you estimate the exact height of flat-bottomed clouds overhead using just two thermometer numbers? | [cloud-base-lcl-altitude-dewpoint-spread](https://sanh2o.github.io/open-calc-water-climate/cloud-base-lcl-altitude-dewpoint-spread/calculator.html) |
+| #863 | [Snowpack Weight: Why Wet Spring Snow Crushes Roofs](https://sanh2o.github.io/open-calc-water-climate/snowpack-swe-density-roof-collapse-load/) | Why can 30 cm of slushy wet spring snow weigh 5× MORE than a full meter of fluffy dry powder? | [snowpack-swe-density-roof-collapse-load](https://sanh2o.github.io/open-calc-water-climate/snowpack-swe-density-roof-collapse-load/calculator.html) |
+| #864 | [Glen’s Flow Law: Why Thick Glaciers Surge as H⁴](https://sanh2o.github.io/open-calc-water-climate/glacier-glen-flow-law-slope-cubed-creep/) | If a glacier gets just 2× thicker, why does its internal ice creep race downhill SIXTEEN times faster? | [glacier-glen-flow-law-slope-cubed-creep](https://sanh2o.github.io/open-calc-water-climate/glacier-glen-flow-law-slope-cubed-creep/calculator.html) |
+| #865 | [Coriolis & The Bathtub Myth: The Rossby Number Proof](https://sanh2o.github.io/open-calc-water-climate/coriolis-rossby-number-bathtub-myth-math/) | Does Earth’s spin actually make toilet water drain backwards in Australia — or is it weaker than a stray eyelash ripple? | [coriolis-rossby-number-bathtub-myth-math](https://sanh2o.github.io/open-calc-water-climate/coriolis-rossby-number-bathtub-myth-math/calculator.html) |
+| #866 | [River Flood Power: The Terrifying Sixth-Power Law](https://sanh2o.github.io/open-calc-water-climate/river-sediment-shields-boulder-velocity-6th/) | If a mountain flash flood doubles river speed from 2 m/s to 4 m/s, how much HEAVIER a boulder can it roll straight down the canyon? | [river-sediment-shields-boulder-velocity-6th](https://sanh2o.github.io/open-calc-water-climate/river-sediment-shields-boulder-velocity-6th/calculator.html) |
+| #867 | [Planetary Energy Balance: Why Earth Isn’t Frozen at −18 °C](https://sanh2o.github.io/open-calc-water-climate/greenhouse-stefan-boltzmann-earth-255k-gap/) | Without greenhouse gases, how cold would Earth actually be under today's sunlight — and how does albedo flip a planet into a snowball? | [greenhouse-stefan-boltzmann-earth-255k-gap](https://sanh2o.github.io/open-calc-water-climate/greenhouse-stefan-boltzmann-earth-255k-gap/calculator.html) |
+| #868 | [Green’s Law: How a 0.5 m Tsunami Grows Into a 6 m Wall](https://sanh2o.github.io/open-calc-water-climate/tsunami-runup-green-law-shoaling-height/) | How does an invisible half-meter ripple crossing the deep Pacific suddenly rear up into a towering coastal wall of water? | [tsunami-runup-green-law-shoaling-height](https://sanh2o.github.io/open-calc-water-climate/tsunami-runup-green-law-shoaling-height/calculator.html) |
+| #869 | [Paving Over Soil: Why Cities Multiply Flash Floods 5×](https://sanh2o.github.io/open-calc-water-climate/soil-infiltration-horton-urban-runoff-cliff/) | When a city replaces a grassy meadow with concrete parking lots, how many TIMES faster do storm drains flood? | [soil-infiltration-horton-urban-runoff-cliff](https://sanh2o.github.io/open-calc-water-climate/soil-infiltration-horton-urban-runoff-cliff/calculator.html) |
+| #870 | [Barometric Formula: Half the Sky Every 5.5 km](https://sanh2o.github.io/open-calc-water-climate/atmospheric-scale-height-8km-pressure-drop/) | If Earth’s atmosphere stretched evenly, it'd stop at just 8.4 km — so why does air pressure cut cleanly in half every 5.5 km you climb? | [atmospheric-scale-height-8km-pressure-drop](https://sanh2o.github.io/open-calc-water-climate/atmospheric-scale-height-8km-pressure-drop/calculator.html) |
