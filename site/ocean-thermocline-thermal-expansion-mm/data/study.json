@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 970,
+    "slug": "ocean-thermocline-thermal-expansion-mm",
+    "title": "Ocean Thermal Expansion: Why +1 °C Swells the Sea by 21 cm",
+    "question": "If zero glaciers ever melted, how many centimeters would oceans still rise just from water warming up?",
+    "parent": "IndiaEarthAtlas",
+    "section": "BY",
+    "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "NL",
+      "US"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "layers": [
+    {
+      "name": "Mixed layer (100 m)",
+      "hM": 100,
+      "dt": 1.0
+    },
+    {
+      "name": "Upper ocean (300 m)",
+      "hM": 300,
+      "dt": 1.0
+    },
+    {
+      "name": "Thermocline (700 m)",
+      "hM": 700,
+      "dt": 1.0
+    },
+    {
+      "name": "Top 1,000 m (+1 °C)",
+      "hM": 1000,
+      "dt": 1.0
+    },
+    {
+      "name": "Top 2,000 m (+1 °C)",
+      "hM": 2000,
+      "dt": 1.0
+    },
+    {
+      "name": "Full ocean (3,700 m, +1 °C)",
+      "hM": 3700,
+      "dt": 1.0
+    }
+  ]
+}

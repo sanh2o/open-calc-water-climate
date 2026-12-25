@@ -1,0 +1,7 @@
+name,hM,dt
+"Mixed layer (100 m)",100,1
+"Upper ocean (300 m)",300,1
+"Thermocline (700 m)",700,1
+"Top 1,000 m (+1 °C)",1000,1
+"Top 2,000 m (+1 °C)",2000,1
+"Full ocean (3,700 m, +1 °C)",3700,1

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 962,
+    "slug": "ekman-spiral-wind-45deg-ocean-transport",
+    "title": "The Ekman Spiral: Why Ocean Wind Pushes Water 90° Sideways",
+    "question": "If steady wind blows straight north across the sea, which direction does the entire upper ocean layer actually drift?",
+    "parent": "IndiaEarthAtlas",
+    "section": "BY",
+    "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "PE",
+      "IN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "depths": [
+    {
+      "name": "Surface (z=0)",
+      "zFrac": 0.0
+    },
+    {
+      "name": "0.25 × D_E",
+      "zFrac": 0.25
+    },
+    {
+      "name": "0.50 × D_E",
+      "zFrac": 0.5
+    },
+    {
+      "name": "0.75 × D_E",
+      "zFrac": 0.75
+    },
+    {
+      "name": "1.00 × D_E (reverse!)",
+      "zFrac": 1.0
+    }
+  ]
+}

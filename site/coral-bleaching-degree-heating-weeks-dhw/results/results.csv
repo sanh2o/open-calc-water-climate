@@ -1,0 +1,7 @@
+name,excessC,weeks
+"Brief spike (+1.5°C, 1 wk)",1.5,1
+"Sub-threshold (+0.8°C, 10 wk)",0.8,10
+"Watch edge (+1.0°C, 4 wk)",1,4
+"Alert 1 (+1.5°C, 4 wk)",1.5,4
+"Alert 2 (+2.0°C, 4 wk)",2,4
+"Severe (+2.5°C, 6 wk)",2.5,6

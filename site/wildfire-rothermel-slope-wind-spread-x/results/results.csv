@@ -1,0 +1,7 @@
+name,slopeDeg,windKmh
+"Flat calm (0°, 0 km/h)",0,0
+"Flat breeze (0°, 15 km/h)",0,15
+"Gentle hill (15°, 0 km/h)",15,0
+"Steep slope (30°, 0 km/h)",30,0
+"Slope + wind (20°, 25 km/h)",20,25
+"Canyon blowup (30°, 35 km/h)",30,35

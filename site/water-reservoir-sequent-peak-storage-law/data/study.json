@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "num": 968,
+    "slug": "water-reservoir-sequent-peak-storage-law",
+    "title": "Rippl’s Sequent Peak: Sizing a Dam for Multi-Year Droughts",
+    "question": "If annual river inflow averages 100 units, why does a single 2-year drought double the dam storage you need?",
+    "parent": "IndiaWaterSim",
+    "section": "BY",
+    "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "demands": [
+    {
+      "name": "Conservative (60/mo)",
+      "d": 60
+    },
+    {
+      "name": "Balanced (75/mo)",
+      "d": 75
+    },
+    {
+      "name": "Tight (85/mo)",
+      "d": 85
+    },
+    {
+      "name": "Stretched (92/mo)",
+      "d": 92
+    },
+    {
+      "name": "Near-limit (98/mo)",
+      "d": 98
+    }
+  ]
+}

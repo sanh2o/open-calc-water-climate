@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 967,
+    "slug": "coral-bleaching-degree-heating-weeks-dhw",
+    "title": "Coral Bleaching Threshold: Degree Heating Weeks (DHW)",
+    "question": "Why does +1 °C ocean water for 8 weeks bleach a reef just as hard as +2 °C for 4 weeks?",
+    "parent": "IndiaEarthAtlas",
+    "section": "BY",
+    "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+    "places": [
+      "GLOBAL",
+      "AU",
+      "IN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "events": [
+    {
+      "name": "Brief spike (+1.5°C, 1 wk)",
+      "excessC": 1.5,
+      "weeks": 1
+    },
+    {
+      "name": "Sub-threshold (+0.8°C, 10 wk)",
+      "excessC": 0.8,
+      "weeks": 10
+    },
+    {
+      "name": "Watch edge (+1.0°C, 4 wk)",
+      "excessC": 1.0,
+      "weeks": 4
+    },
+    {
+      "name": "Alert 1 (+1.5°C, 4 wk)",
+      "excessC": 1.5,
+      "weeks": 4
+    },
+    {
+      "name": "Alert 2 (+2.0°C, 4 wk)",
+      "excessC": 2.0,
+      "weeks": 4
+    },
+    {
+      "name": "Severe (+2.5°C, 6 wk)",
+      "excessC": 2.5,
+      "weeks": 6
+    }
+  ]
+}

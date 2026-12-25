@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Coral Bleaching Threshold: Degree Heating Weeks (DHW)</title>
+<meta name="description" content="Why does +1 °C ocean water for 8 weeks bleach a reef just as hard as +2 °C for 4 weeks?">
+<meta property="og:title" content="Coral Bleaching Threshold: Degree Heating Weeks (DHW)">
+<meta property="og:description" content="Why does +1 °C ocean water for 8 weeks bleach a reef just as hard as +2 °C for 4 weeks?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #967 · Hydrology, Oceanography, Glaciology, Atmospheric &amp; Climate Physics · IndiaEarthAtlas · GLOBAL · AU · IN</div>
+  <h1>Why does +1 °C ocean water for 8 weeks bleach a reef just as hard as +2 °C for 4 weeks?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>NOAA Degree Heating Weeks (°C-weeks) vs. 4 and 8 alert thresholds</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Values below +1 °C excess accumulate 0 DHW; 12-week rolling cap.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Cumulative thermal stress and bleaching alert level</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That +1.0 °C threshold gate explains why reefs that survived for millennia can suffer 4 mass-bleaching events in a single decade once background sea surface temperatures tick up by just 1 °C!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>DHW = Σ(ΔT ≥ 1 °C × weeks)</strong> tracks cumulative reef heat dose.</li><li><strong>4 DHW</strong> = Bleaching Alert 1; <strong>8 DHW</strong> = Severe Alert 2.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { dhwScore, bleachAlert } from './js/model.js';
+renderChrome({"brandMain": "DHW = Σ(ΔT · wk)", "brandSub": "Coral Heat Stress", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+document.getElementById('thesis').innerHTML = `Coral reefs track <strong>cumulative heat dose</strong>! Water <strong>+0.8 °C above MMM</strong> for 10 weeks stays at <strong>0 DHW</strong>. Cross the +1 °C trigger and <strong>+2.0 °C for 4 weeks</strong> hits <strong>DHW = 8.0</strong> — matching Alert Level 2 severe bleaching!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>0.0</b><span>+0.8 °C × 10 wk</span></div><div class="kpi warn"><b>4.0 DHW</b><span>Alert 1 threshold</span></div><div class="kpi bad"><b>8.0 DHW</b><span>Alert 2 threshold</span></div><div class="kpi bad"><b>15.0 DHW</b><span>+2.5 °C × 6 wk</span></div>`;
+const W = 680, H = 220, sy = scale(0, 17, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 45, y1: sy(4), x2: W - 20, y2: sy(4), stroke: COL.ochre, 'stroke-dasharray': '4 3' }, g);
+svg('line', { x1: 45, y1: sy(8), x2: W - 20, y2: sy(8), stroke: COL.terra, 'stroke-dasharray': '4 3' }, g);
+data.events.forEach((ev, i) => {
+  const s = dhwScore(ev.excessC, ev.weeks), x = 52 + i * 102;
+  svg('rect', { x, y: sy(s), width: 46, height: Math.max(2, 180 - sy(s)), rx: 3, fill: s >= 8 ? COL.terra : (s >= 4 ? COL.ochre : COL.teal) }, g);
+  text(g, x + 23, 198, ev.name.split(' (')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 23, sy(s) - 5, `${s.toFixed(1)}`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Event</th><th class="n">ΔT (°C)</th><th class="n">Weeks</th><th class="n">DHW</th><th>Status</th></tr></thead><tbody>` + data.events.map(ev => {
+  const s = dhwScore(ev.excessC, ev.weeks);
+  return `<tr><td>${ev.name}</td><td class="n">+${ev.excessC.toFixed(1)}</td><td class="n">${ev.weeks}</td><td class="n">${s.toFixed(1)}</td><td>${bleachAlert(s)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

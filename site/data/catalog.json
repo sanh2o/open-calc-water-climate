@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-water-climate",
   "theme": "Water, earth & climate",
-  "title": "Water, Earth & Climate Studies (73)",
-  "count": 73,
+  "title": "Water, Earth & Climate Studies (83)",
+  "count": 83,
   "studies": [
     {
       "num": 113,
@@ -1841,6 +1841,271 @@
         "GLOBAL",
         "IN",
         "CA"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 961,
+      "slug": "manning-open-channel-river-flood-stage",
+      "chunk": 87,
+      "section": "BY",
+      "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+      "title": "Manning’s River Equation: Why Smooth Concrete Floods Downstream",
+      "question": "If you pave a rough muddy river bed in smooth concrete, how much faster — and higher-peak — does the flood shoot?",
+      "hook": "Velocity varies inversely with Manning roughness n! Swapping a vegetated natural river (n =",
+      "key_stat": "Velocity varies inversely with Manning roughness n! Swapping a vegetated natural river (n = 0.045) for smooth concrete (n = 0.013) speeds water up 3.5× — carrying 3.5× more flow at the exact same depth and slamming downstream towns sooner!",
+      "blurb": "Exact Manning open-channel hydraulics calculator comparing flow velocity, discharge Q, and flood stage across natural and lined channels.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 962,
+      "slug": "ekman-spiral-wind-45deg-ocean-transport",
+      "chunk": 87,
+      "section": "BY",
+      "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+      "title": "The Ekman Spiral: Why Ocean Wind Pushes Water 90° Sideways",
+      "question": "If steady wind blows straight north across the sea, which direction does the entire upper ocean layer actually drift?",
+      "hook": "Vagn Ekman (1905) proved surface drift bends 45° right of the wind in the Northern Hemisphere",
+      "key_stat": "Vagn Ekman (1905) proved surface drift bends 45° right of the wind in the Northern Hemisphere — and the depth-integrated transport moves an astonishing 90° RIGHT! That sideways push drives coastal upwelling along Peru, California, and Malabar!",
+      "blurb": "Exact Ekman spiral depth-velocity and integrated mass-transport calculator linking wind stress τ, latitude φ, and Coriolis deflection.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "PE",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 963,
+      "slug": "albedo-ice-feedback-radiative-forcing-w",
+      "chunk": 87,
+      "section": "BY",
+      "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+      "title": "Ice–Albedo Flip: Why Melting Sea Ice Supercharges Warming",
+      "question": "When bright white Arctic ice (albedo 0.60) melts into dark open ocean (albedo 0.06), how many extra watts hit each square meter?",
+      "hook": "Global average sunlight is S₀/4 ≈ 340 W/m²! Swapping 1 m² of fresh snow (α=0.80) for dark",
+      "key_stat": "Global average sunlight is S₀/4 ≈ 340 W/m²! Swapping 1 m² of fresh snow (α=0.80) for dark asphalt/ocean (α=0.06) turns away 252 W/m² LESS — soaking up massive extra heat and driving Arctic amplification (2–4× faster polar warming)!",
+      "blurb": "Direct solar radiative-forcing calculator comparing absorbed W/m² across snow, sea ice, tundra, forest, and open ocean surfaces.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "NO",
+        "CA"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 964,
+      "slug": "pan-evaporation-penman-wind-humidity-mm",
+      "chunk": 87,
+      "section": "BY",
+      "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+      "title": "Why Hot Dry Wind Drains Reservoirs Faster Than Noon Sun",
+      "question": "How much faster does an open lake evaporate in hot dry 40 °C desert wind vs. muggy 25 °C monsoon air?",
+      "hook": "Saturation vapor pressure doubles every ~11 °C (Tetens/Clausius–Clapeyron)! Combined with low",
+      "key_stat": "Saturation vapor pressure doubles every ~11 °C (Tetens/Clausius–Clapeyron)! Combined with low humidity, a 40 °C dry breeze (RH 20%, VPD = 5.9 kPa) evaporates >9× faster than humid 25 °C air (RH 80%, VPD = 0.63 kPa)!",
+      "blurb": "Tetens vapor-pressure deficit (VPD) and Dalton wind-evaporation calculator explaining summer reservoir water loss.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "AU",
+        "US"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 965,
+      "slug": "return-period-100yr-flood-30yr-mortgage",
+      "chunk": 87,
+      "section": "BY",
+      "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+      "title": "The ‘100-Year Flood’ Trap Over a 30-Year Mortgage",
+      "question": "If a house sits inside a ‘100-year flood zone’, what are the real odds it floods at least once during a 30-year mortgage?",
+      "hook": "People hear ‘once a century’ and relax! Exact Bernoulli probability P = 1 − (1 − 1/T)ⁿ reveals",
+      "key_stat": "People hear ‘once a century’ and relax! Exact Bernoulli probability P = 1 − (1 − 1/T)ⁿ reveals a 26.0% chance over 30 years (better than 1-in-4!), a 40% chance in 50 years, and a 63.4% chance over 100 years!",
+      "blurb": "Exact stationary binomial return-period probability calculator across mortgage, infrastructure, and century horizons.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 966,
+      "slug": "lapse-rate-dry-vs-moist-foehn-chinook",
+      "chunk": 87,
+      "section": "BY",
+      "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+      "title": "Chinook / Foehn Warming: Why Air Comes Down Hotter Than It Went Up",
+      "question": "How does crossing a single 3 km snowy mountain range turn chilly +10 °C coastal air into a balmy +21 °C desert wind?",
+      "hook": "Rising damp air cools slowly at the moist lapse rate (~5.5 °C/km) as rain dumps latent heat",
+      "key_stat": "Rising damp air cools slowly at the moist lapse rate (~5.5 °C/km) as rain dumps latent heat — then descends dry and clear, heating rapidly at 9.8 °C/km! Crossing a 2.5 km cloud zone leaves a net +10.8 °C warming bonus on the lee side!",
+      "blurb": "Exact windward/leeward lapse-rate thermodynamic calculator modeling Chinook/Foehn rain-shadow warming across mountain barriers.",
+      "parent": "TeraCanada",
+      "places": [
+        "GLOBAL",
+        "CA",
+        "EU",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 967,
+      "slug": "coral-bleaching-degree-heating-weeks-dhw",
+      "chunk": 87,
+      "section": "BY",
+      "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+      "title": "Coral Bleaching Threshold: Degree Heating Weeks (DHW)",
+      "question": "Why does +1 °C ocean water for 8 weeks bleach a reef just as hard as +2 °C for 4 weeks?",
+      "hook": "NOAA’s Coral Reef Watch tracks cumulative thermal stress in Degree Heating Weeks (°C-weeks",
+      "key_stat": "NOAA’s Coral Reef Watch tracks cumulative thermal stress in Degree Heating Weeks (°C-weeks above max monthly mean, only counting ΔT ≥ 1 °C)! DHW = 4 triggers significant bleaching; DHW = 8 triggers severe widespread bleaching and mortality!",
+      "blurb": "Exact NOAA Degree Heating Weeks (DHW) cumulative ocean-heat-stress calculator quantifying bleaching alert thresholds.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "AU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 968,
+      "slug": "water-reservoir-sequent-peak-storage-law",
+      "chunk": 87,
+      "section": "BY",
+      "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+      "title": "Rippl’s Sequent Peak: Sizing a Dam for Multi-Year Droughts",
+      "question": "If annual river inflow averages 100 units, why does a single 2-year drought double the dam storage you need?",
+      "hook": "Rippl’s 1883 Sequent-Peak algorithm proves minimum reservoir storage equals the MAXIMUM",
+      "key_stat": "Rippl’s 1883 Sequent-Peak algorithm proves minimum reservoir storage equals the MAXIMUM cumulative shortfall max(Σ(demand − inflow))! Demanding 90% of mean flow across back-to-back dry years explodes storage from 15 to 90+ units!",
+      "blurb": "Exact Rippl sequent-peak reservoir sizing calculator tracking cumulative dry-year deficits across a 12-month monsoon/drought cycle.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 969,
+      "slug": "wildfire-rothermel-slope-wind-spread-x",
+      "chunk": 87,
+      "section": "BY",
+      "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+      "title": "Wildfire Slope & Wind: Why Uphill Fires Outrun Sprinters",
+      "question": "Why does a wildfire climbing a steep 30° canyon race uphill 4–6× faster than on flat ground?",
+      "hook": "Slope pre-heats unburned fuel right above the flames! Under the classic fire-behavior rule of",
+      "key_stat": "Slope pre-heats unburned fuel right above the flames! Under the classic fire-behavior rule of thumb (doubling every ~15° slope) plus Rothermel wind boost, a 30° slope multiplies spread rate ~4× — adding a 30 km/h tailwind pushes it past 12×!",
+      "blurb": "Rothermel-inspired wildfire rate-of-spread multiplier combining terrain slope factor φ_s and wind factor φ_w.",
+      "parent": "TeraCanada",
+      "places": [
+        "GLOBAL",
+        "CA",
+        "AU",
+        "US"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 970,
+      "slug": "ocean-thermocline-thermal-expansion-mm",
+      "chunk": 87,
+      "section": "BY",
+      "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+      "title": "Ocean Thermal Expansion: Why +1 °C Swells the Sea by 21 cm",
+      "question": "If zero glaciers ever melted, how many centimeters would oceans still rise just from water warming up?",
+      "hook": "Seawater’s thermal expansion coefficient α ≈ 2.1×10⁻⁴ /°C near 15 °C! Warm just the top 1,000 m",
+      "key_stat": "Seawater’s thermal expansion coefficient α ≈ 2.1×10⁻⁴ /°C near 15 °C! Warm just the top 1,000 m ocean layer by +1.0 °C and it swells +21 cm (8.3 inches!) — warm the full 3,700 m mean depth by +1.0 °C and it rises ~78 cm!",
+      "blurb": "Exact thermosteric sea-level rise calculator linking ocean warming depth H, temperature anomaly ΔT, and temperature-dependent expansion α(T).",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "NL",
+        "US"
       ],
       "tone": "indigo",
       "status": "published",

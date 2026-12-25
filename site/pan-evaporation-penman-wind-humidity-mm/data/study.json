@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 964,
+    "slug": "pan-evaporation-penman-wind-humidity-mm",
+    "title": "Why Hot Dry Wind Drains Reservoirs Faster Than Noon Sun",
+    "question": "How much faster does an open lake evaporate in hot dry 40 °C desert wind vs. muggy 25 °C monsoon air?",
+    "parent": "IndiaWaterSim",
+    "section": "BY",
+    "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "AU",
+      "US"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "climates": [
+    {
+      "name": "Humid monsoon (25°C, 80%)",
+      "t": 25,
+      "rh": 80,
+      "u": 2
+    },
+    {
+      "name": "Mild spring (20°C, 50%)",
+      "t": 20,
+      "rh": 50,
+      "u": 3
+    },
+    {
+      "name": "Tropical coast (32°C, 70%)",
+      "t": 32,
+      "rh": 70,
+      "u": 4
+    },
+    {
+      "name": "Hot dry summer (38°C, 25%)",
+      "t": 38,
+      "rh": 25,
+      "u": 4
+    },
+    {
+      "name": "Desert gale (42°C, 15%)",
+      "t": 42,
+      "rh": 15,
+      "u": 6
+    },
+    {
+      "name": "Cool winter (10°C, 60%)",
+      "t": 10,
+      "rh": 60,
+      "u": 2
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Wildfire Slope &amp; Wind: Why Uphill Fires Outrun Sprinters</title>
+<meta name="description" content="Adjust hill slope (°), tailwind (km/h), and base flat spread R₀ (m/min)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #969 · Hydrology, Oceanography, Glaciology, Atmospheric &amp; Climate Physics</div>
+  <h1>Adjust hill slope (°), tailwind (km/h), and base flat spread R₀ (m/min)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Terrain slope (°) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="0" max="40" step="1" value="20"></div>
+<div class="ctl"><label>Aligned wind (km/h) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="0" max="60" step="2" value="20"></div>
+<div class="ctl"><label>Flat calm R₀ (m/min) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="1" max="10" step="0.5" value="3"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Spread multiplier vs. slope angle (0° → 40°) at your wind speed</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { slopeFactor, windFactor, spreadMultiplier } from './js/model.js';
+renderChrome({"brandMain": "R = R₀(1 + φ_w + φ_s)", "brandSub": "Wildfire Spread", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rs=document.getElementById('r-s'), rw=document.getElementById('r-w'), rr=document.getElementById('r-r');
+function render() {
+  const sl=+rs.value, wi=+rw.value, r0=+rr.value;
+  const mult=spreadMultiplier(sl,wi), spd=r0*mult;
+  document.getElementById('l-s').textContent=`${sl}°`; document.getElementById('l-w').textContent=`${wi} km/h`; document.getElementById('l-r').textContent=`${r0.toFixed(1)} m/min`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${mult>6?'bad':'warn'}"><b>${mult.toFixed(1)}×</b><span>Spread multiplier</span></div><div class="kpi bad"><b>${spd.toFixed(1)} m/min</b><span>Front speed</span></div><div class="kpi"><b>${(spd*0.06).toFixed(2)} km/h</b><span>Front km/h</span></div><div class="kpi"><b>${slopeFactor(sl).toFixed(2)} / ${windFactor(wi).toFixed(2)}</b><span>φ_s / φ_w</span></div>`;
+  document.getElementById('cc-note').textContent = `Because firefighters never outrun an uphill wind-driven front, downhill escape routes or cleared ridges are vital!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(0,40,48,W-20), maxM=Math.max(10,spreadMultiplier(40,wi)*1.1), sy=scale(0,maxM,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let a=0;a<=40;a+=2) d+=`${a===0?'M':'L'}${sx(a)},${sy(spreadMultiplier(a,wi))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(sl),cy:sy(mult),r:5.5,fill:COL.terra},g);
+  text(g,W/2,165,'Uphill slope angle (0° → 40°)',{'text-anchor':'middle','font-size':10});
+}
+[rs,rw,rr].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

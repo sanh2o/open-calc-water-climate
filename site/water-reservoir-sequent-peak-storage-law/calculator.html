@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Rippl’s Sequent Peak: Sizing a Dam for Multi-Year Droughts</title>
+<meta name="description" content="Adjust steady city water demand (vs. mean monsoon inflow = 100/mo)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #968 · Hydrology, Oceanography, Glaciology, Atmospheric &amp; Climate Physics</div>
+  <h1>Adjust steady city water demand (vs. mean monsoon inflow = 100/mo)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Monthly demand draft <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="30" max="99" step="1" value="80"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Seasonal cumulative storage deficit (peaks right before monsoon onset!)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { MONSOON_INFLOW, sequentPeakStorage, deficitSeries } from './js/model.js';
+renderChrome({"brandMain": "S = max(CumDeficit)", "brandSub": "Sequent Peak", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rd=document.getElementById('r-d');
+function render() {
+  const dm=+rd.value, st=sequentPeakStorage(MONSOON_INFLOW,dm), ds=deficitSeries(MONSOON_INFLOW.concat(MONSOON_INFLOW),dm).slice(12);
+  document.getElementById('l-d').textContent=`${dm} / mo`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${st>400?'bad':'good'}"><b>${st} units</b><span>Min storage S*</span></div><div class="kpi warn"><b>${(st/1200*100).toFixed(1)}%</b><span>% of annual flow</span></div><div class="kpi"><b>${(st/dm).toFixed(1)} mo</b><span>Months of buffer</span></div><div class="kpi"><b>${(100-dm).toFixed(0)}/mo</b><span>Spill margin</span></div>`;
+  document.getElementById('cc-note').textContent = `Because monsoon rain stops for 8 straight months, storage drains continuously from November until June!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(0,11,48,W-20), sy=scale(0,Math.max(100,st*1.1),145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; ds.forEach((val,i)=>{ d+=`${i===0?'M':'L'}${sx(i)},${sy(val)}`; });
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('line',{x1:48,y1:sy(st),x2:W-20,y2:sy(st),stroke:COL.terra,'stroke-dasharray':'4 3'},g);
+  text(g,W/2,165,'Months (Jan → Dec) — dashed = required storage S*',{'text-anchor':'middle','font-size':10});
+}
+[rd].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

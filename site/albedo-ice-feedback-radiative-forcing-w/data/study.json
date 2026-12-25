@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 963,
+    "slug": "albedo-ice-feedback-radiative-forcing-w",
+    "title": "Ice–Albedo Flip: Why Melting Sea Ice Supercharges Warming",
+    "question": "When bright white Arctic ice (albedo 0.60) melts into dark open ocean (albedo 0.06), how many extra watts hit each square meter?",
+    "parent": "IndiaEarthAtlas",
+    "section": "BY",
+    "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+    "places": [
+      "GLOBAL",
+      "NO",
+      "CA"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "surfaces": [
+    {
+      "name": "Fresh snow (0.85)",
+      "alpha": 0.85
+    },
+    {
+      "name": "Arctic sea ice (0.60)",
+      "alpha": 0.6
+    },
+    {
+      "name": "Desert sand (0.35)",
+      "alpha": 0.35
+    },
+    {
+      "name": "Grass / tundra (0.20)",
+      "alpha": 0.2
+    },
+    {
+      "name": "Dark forest (0.12)",
+      "alpha": 0.12
+    },
+    {
+      "name": "Open ocean (0.06)",
+      "alpha": 0.06
+    }
+  ]
+}

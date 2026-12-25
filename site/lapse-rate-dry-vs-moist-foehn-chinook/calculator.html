@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Chinook / Foehn Warming: Why Air Comes Down Hotter Than It Went Up</title>
+<meta name="description" content="Adjust mountain peak height, cloud condensation level, and starting temp">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #966 · Hydrology, Oceanography, Glaciology, Atmospheric &amp; Climate Physics</div>
+  <h1>Adjust mountain peak height, cloud condensation level, and starting temp</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Peak height (km) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="0.5" max="6.0" step="0.1" value="2.5"></div>
+<div class="ctl"><label>Cloud base (km) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="0.2" max="4.0" step="0.1" value="0.8"></div>
+<div class="ctl"><label>Windward temp (°C) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="-10" max="35" step="1" value="12"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Air parcel temperature path up windward slope &amp; down leeward side</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { leeTempC, netFoehnWarmingC } from './js/model.js';
+renderChrome({"brandMain": "9.8 vs 5.5 °C/km", "brandSub": "Foehn / Chinook", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rp=document.getElementById('r-p'), rc=document.getElementById('r-c'), rt=document.getElementById('r-t');
+function render() {
+  const pk=+rp.value, cb=Math.min(pk,+rc.value), t0=+rt.value;
+  const tCb=t0-9.8*cb, tPk=tCb-5.5*(pk-cb), tLee=leeTempC(t0,pk,cb), bon=netFoehnWarmingC(pk,cb);
+  document.getElementById('l-p').textContent=`${pk.toFixed(1)} km`; document.getElementById('l-c').textContent=`${cb.toFixed(1)} km`; document.getElementById('l-t').textContent=`${t0}°C`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${t0}°C</b><span>Windward start</span></div><div class="kpi"><b>${tPk.toFixed(1)}°C</b><span>Summit temp</span></div><div class="kpi bad"><b>${tLee.toFixed(1)}°C</b><span>Leeward temp</span></div><div class="kpi warn"><b>+${bon.toFixed(1)}°C</b><span>Chinook bonus</span></div>`;
+  document.getElementById('cc-note').textContent = `That exact latent-heat pump famously jumped Spearfish, South Dakota by +27 °C in 2 minutes (1943)!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(0,2,48,W-20), sy=scale(Math.min(-35,tPk-5),Math.max(45,tLee+5),145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  svg('path',{d:`M${sx(0)},${sy(t0)}L${sx(cb/pk)},${sy(tCb)}L${sx(1)},${sy(tPk)}`,fill:'none',stroke:COL.indigo,'stroke-width':2.5},g);
+  svg('path',{d:`M${sx(1)},${sy(tPk)}L${sx(2)},${sy(tLee)}`,fill:'none',stroke:COL.terra,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(1),cy:sy(tPk),r:4.5,fill:COL.ochre},g);
+  svg('circle',{cx:sx(2),cy:sy(tLee),r:5,fill:COL.terra},g);
+  text(g,W/2,165,'Windward base → Summit → Leeward base (same elevation!)',{'text-anchor':'middle','font-size':10});
+}
+[rp,rc,rt].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

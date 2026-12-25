@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 961,
+    "slug": "manning-open-channel-river-flood-stage",
+    "title": "Manning’s River Equation: Why Smooth Concrete Floods Downstream",
+    "question": "If you pave a rough muddy river bed in smooth concrete, how much faster — and higher-peak — does the flood shoot?",
+    "parent": "HydroAuditSeries",
+    "section": "BY",
+    "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "beds": [
+    {
+      "name": "Smooth concrete (0.013)",
+      "n": 0.013
+    },
+    {
+      "name": "Rough concrete (0.017)",
+      "n": 0.017
+    },
+    {
+      "name": "Clean earth (0.025)",
+      "n": 0.025
+    },
+    {
+      "name": "Gravel cobble (0.035)",
+      "n": 0.035
+    },
+    {
+      "name": "Weedy stream (0.045)",
+      "n": 0.045
+    },
+    {
+      "name": "Dense brush bank (0.080)",
+      "n": 0.08
+    }
+  ]
+}

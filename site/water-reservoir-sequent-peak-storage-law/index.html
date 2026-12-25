@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Rippl’s Sequent Peak: Sizing a Dam for Multi-Year Droughts</title>
+<meta name="description" content="If annual river inflow averages 100 units, why does a single 2-year drought double the dam storage you need?">
+<meta property="og:title" content="Rippl’s Sequent Peak: Sizing a Dam for Multi-Year Droughts">
+<meta property="og:description" content="If annual river inflow averages 100 units, why does a single 2-year drought double the dam storage you need?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #968 · Hydrology, Oceanography, Glaciology, Atmospheric &amp; Climate Physics · IndiaWaterSim · GLOBAL · IN · US</div>
+  <h1>If annual river inflow averages 100 units, why does a single 2-year drought double the dam storage you need?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Required reservoir storage (units) vs. constant monthly city draft</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Mean inflow = 100/mo; pushing draft toward 100 bends required storage steeply upward!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Required monsoon-buffer storage across 5 draft levels</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Rippl's 1883 mass-curve algorithm is still taught in every civil engineering class worldwide — and adding real multi-year drought variability makes storage explode even faster!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>S* = max cumulative (Demand − Inflow)</strong> sizes every dam.</li><li>Chasing <strong>98%</strong> of annual monsoon flow demands <strong>~45%+</strong> storage capacity.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { MONSOON_INFLOW, sequentPeakStorage, deficitSeries } from './js/model.js';
+renderChrome({"brandMain": "S = max(CumDeficit)", "brandSub": "Sequent Peak", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const s60 = sequentPeakStorage(MONSOON_INFLOW, 60), s98 = sequentPeakStorage(MONSOON_INFLOW, 98);
+document.getElementById('thesis').innerHTML = `With 88% of rain arriving in just 4 monsoon months (mean = 100/mo), supplying a steady <strong>60/mo</strong> needs <strong>${s60} units</strong> of storage. Pushing draft to <strong>98/mo</strong> nearly doubles required dam size to <strong>${s98} units</strong> — <strong>${(s98/1200*100).toFixed(0)}% of the entire year's river!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${s60}</b><span>Storage @ 60/mo</span></div><div class="kpi"><b>${sequentPeakStorage(MONSOON_INFLOW,75)}</b><span>Storage @ 75/mo</span></div><div class="kpi warn"><b>${sequentPeakStorage(MONSOON_INFLOW,85)}</b><span>Storage @ 85/mo</span></div><div class="kpi bad"><b>${s98}</b><span>Storage @ 98/mo</span></div>`;
+const W = 680, H = 220, sy = scale(0, 620, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.demands.forEach((dm, i) => {
+  const st = sequentPeakStorage(MONSOON_INFLOW, dm.d), x = 70 + i * 116;
+  svg('rect', { x, y: sy(st), width: 48, height: Math.max(2, 180 - sy(st)), rx: 3, fill: st > 400 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, `${dm.d}/mo`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 24, sy(st) - 5, `${st}`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Policy</th><th class="n">Draft/mo</th><th class="n">Util %</th><th class="n">Min Storage</th><th class="n">% Annual Flow</th></tr></thead><tbody>` + data.demands.map(dm => {
+  const st = sequentPeakStorage(MONSOON_INFLOW, dm.d);
+  return `<tr><td>${dm.name}</td><td class="n">${dm.d}</td><td class="n">${dm.d}%</td><td class="n">${st}</td><td class="n">${(st/1200*100).toFixed(1)}%</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

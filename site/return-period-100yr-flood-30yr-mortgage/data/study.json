@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 965,
+    "slug": "return-period-100yr-flood-30yr-mortgage",
+    "title": "The ‘100-Year Flood’ Trap Over a 30-Year Mortgage",
+    "question": "If a house sits inside a ‘100-year flood zone’, what are the real odds it floods at least once during a 30-year mortgage?",
+    "parent": "HydroAuditSeries",
+    "section": "BY",
+    "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "periods": [
+    {
+      "name": "10-yr flood",
+      "T": 10
+    },
+    {
+      "name": "25-yr flood",
+      "T": 25
+    },
+    {
+      "name": "50-yr flood",
+      "T": 50
+    },
+    {
+      "name": "100-yr flood",
+      "T": 100
+    },
+    {
+      "name": "200-yr flood",
+      "T": 200
+    },
+    {
+      "name": "500-yr flood",
+      "T": 500
+    }
+  ]
+}

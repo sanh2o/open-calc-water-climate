@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Wildfire Slope &amp; Wind: Why Uphill Fires Outrun Sprinters</title>
+<meta name="description" content="Why does a wildfire climbing a steep 30° canyon race uphill 4–6× faster than on flat ground?">
+<meta property="og:title" content="Wildfire Slope &amp; Wind: Why Uphill Fires Outrun Sprinters">
+<meta property="og:description" content="Why does a wildfire climbing a steep 30° canyon race uphill 4–6× faster than on flat ground?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #969 · Hydrology, Oceanography, Glaciology, Atmospheric &amp; Climate Physics · TeraCanada · GLOBAL · CA · AU · US</div>
+  <h1>Why does a wildfire climbing a steep 30° canyon race uphill 4–6× faster than on flat ground?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Relative wildfire spread speed (× flat calm baseline R₀)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Additive slope tan²θ + wind^1.6 turns moderate hillsides into terrifying canyon surges!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Slope factor φ_s, wind factor φ_w, and total spread multiplier</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Notice how brutally slope and wind stack: when firefighters talk about 'chimney canyons', they mean terrain where steep slope + funneling wind align directly along the exact same vector!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>R = R₀ · (1 + φ_s + φ_w)</strong> separates slope and wind amplification.</li><li>A <strong>30° canyon + 35 km/h wind</strong> accelerates spread past <strong>13×</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { slopeFactor, windFactor, spreadMultiplier } from './js/model.js';
+renderChrome({"brandMain": "R = R₀(1 + φ_w + φ_s)", "brandSub": "Wildfire Spread", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const s30 = spreadMultiplier(30, 0), sw = spreadMultiplier(30, 35);
+document.getElementById('thesis').innerHTML = `Even with <strong>zero wind</strong>, a <strong>30° canyon slope</strong> boosts fire spread <strong>${s30.toFixed(1)}× faster</strong> as flames tilt straight into uphill brush! Add a <strong>35 km/h tailwind</strong> and spread jumps to <strong>${sw.toFixed(1)}×</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>1.0×</b><span>Flat calm</span></div><div class="kpi warn"><b>${spreadMultiplier(15,0).toFixed(1)}×</b><span>15° slope calm</span></div><div class="kpi bad"><b>${s30.toFixed(1)}×</b><span>30° slope calm</span></div><div class="kpi bad"><b>${sw.toFixed(1)}×</b><span>30° + 35 km/h</span></div>`;
+const W = 680, H = 220, sy = scale(0, 16, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.terrains.forEach((tr, i) => {
+  const m = spreadMultiplier(tr.slopeDeg, tr.windKmh), x = 52 + i * 102;
+  svg('rect', { x, y: Math.max(24, sy(m)), width: 46, height: Math.max(2, 180 - Math.max(24, sy(m))), rx: 3, fill: m > 4 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, tr.name.split(' (')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 23, Math.max(24, sy(m)) - 5, `${m.toFixed(1)}×`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Condition</th><th class="n">Slope</th><th class="n">Wind</th><th class="n">φ_s</th><th class="n">φ_w</th><th class="n">Total ×</th></tr></thead><tbody>` + data.terrains.map(tr => `<tr><td>${tr.name}</td><td class="n">${tr.slopeDeg}°</td><td class="n">${tr.windKmh} km/h</td><td class="n">${slopeFactor(tr.slopeDeg).toFixed(2)}</td><td class="n">${windFactor(tr.windKmh).toFixed(2)}</td><td class="n">${spreadMultiplier(tr.slopeDeg,tr.windKmh).toFixed(2)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

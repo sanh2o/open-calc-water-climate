@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · The Ekman Spiral: Why Ocean Wind Pushes Water 90° Sideways</title>
+<meta name="description" content="Adjust wind speed, latitude, and depth along the spiral">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #962 · Hydrology, Oceanography, Glaciology, Atmospheric &amp; Climate Physics</div>
+  <h1>Adjust wind speed, latitude, and depth along the spiral</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Wind speed (m/s) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="3" max="25" step="1" value="10"></div>
+<div class="ctl"><label>Latitude (°) <span class="v" id="l-l"></span></label><input id="r-l" type="range" min="10" max="70" step="2" value="35"></div>
+<div class="ctl"><label>Depth z / D_E <span class="v" id="l-z"></span></label><input id="r-z" type="range" min="0" max="1" step="0.05" value="0.25"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Top-down Ekman current spiral (wind blows UP ↑)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ekmanSpeedRatio, ekmanAngleDeg, ekmanTransportM2S } from './js/model.js';
+renderChrome({"brandMain": "M_E = τ / f", "brandSub": "Ekman Transport", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rw=document.getElementById('r-w'), rl=document.getElementById('r-l'), rz=document.getElementById('r-z');
+function render() {
+  const w=+rw.value, lat=+rl.value, z=+rz.value;
+  const sp=ekmanSpeedRatio(z), ang=ekmanAngleDeg(z,true), mE=ekmanTransportM2S(w,lat);
+  document.getElementById('l-w').textContent=`${w} m/s`; document.getElementById('l-l').textContent=`${lat}°`; document.getElementById('l-z').textContent=z.toFixed(2);
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${mE.toFixed(2)} m²/s</b><span>90° transport</span></div><div class="kpi warn"><b>${(sp*100).toFixed(1)}%</b><span>Speed @ z</span></div><div class="kpi"><b>${ang.toFixed(0)}° R</b><span>Angle vs wind</span></div><div class="kpi"><b>${(mE*1000/1).toFixed(0)} t/s·km</b><span>Per km coast</span></div>`;
+  document.getElementById('cc-note').textContent = `Because integrated flow runs 90° right, equatorward wind along California pushes warm water offshore and pulls deep nutrients up!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, cx=240, cy=130, R=100;
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  svg('line',{x1:cx,y1:cy,x2:cx,y2:cy-95,stroke:COL.line2,'stroke-dasharray':'4 3','stroke-width':2},g);
+  text(g,cx,cy-100,'WIND ↑',{'text-anchor':'middle','font-size':10});
+  for(let k=0;k<=10;k++){
+    const zk=k/10, rad=ekmanSpeedRatio(zk)*R, th=(ekmanAngleDeg(zk,true)*Math.PI)/180;
+    const x=cx+Math.sin(th)*rad, y=cy-Math.cos(th)*rad;
+    svg('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:Math.abs(zk-z)<0.03?COL.terra:COL.teal,'stroke-width':Math.abs(zk-z)<0.03?3:1.4},g);
+    svg('circle',{cx:x,cy:y,r:Math.abs(zk-z)<0.03?5:2.5,fill:Math.abs(zk-z)<0.03?COL.terra:COL.teal},g);
+  }
+  text(g,cx+90,cy+6,'Net 90° →',{'font-size':10,fill:COL.indigo});
+}
+[rw,rl,rz].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

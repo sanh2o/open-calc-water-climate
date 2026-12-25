@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · The ‘100-Year Flood’ Trap Over a 30-Year Mortgage</title>
+<meta name="description" content="Choose event return period T and ownership/design horizon n">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #965 · Hydrology, Oceanography, Glaciology, Atmospheric &amp; Climate Physics</div>
+  <h1>Choose event return period T and ownership/design horizon n</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Return period T (years) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="10" max="500" step="10" value="100"></div>
+<div class="ctl"><label>Horizon n (years) <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="1" max="100" step="1" value="30"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Cumulative chance of ≥1 event across 1 → 100 years</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { probAtLeastOne, yearsForProb } from './js/model.js';
+renderChrome({"brandMain": "1 − (1 − 1/T)ⁿ", "brandSub": "Flood Return Odds", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rt=document.getElementById('r-t'), rn=document.getElementById('r-n');
+function render() {
+  const T=+rt.value, n=+rn.value, pr=probAtLeastOne(T,n), t50=yearsForProb(T,0.5);
+  document.getElementById('l-t').textContent=`${T} yr`; document.getElementById('l-n').textContent=`${n} yr`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${pr>0.25?'bad':'good'}"><b>${(pr*100).toFixed(1)}%</b><span>≥1 hit in ${n} yr</span></div><div class="kpi"><b>${(100/T).toFixed(2)}%</b><span>Annual chance</span></div><div class="kpi warn"><b>${t50.toFixed(0)} yr</b><span>50% coin-flip yr</span></div><div class="kpi"><b>${((1-pr)*100).toFixed(1)}%</b><span>Stay dry odds</span></div>`;
+  document.getElementById('cc-note').textContent = `Because the flood has no memory, getting hit this year does NOT earn you 99 safe years!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(0,100,48,W-20), sy=scale(0,1,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  svg('line',{x1:48,y1:sy(0.5),x2:W-20,y2:sy(0.5),stroke:COL.line2,'stroke-dasharray':'4 3'},g);
+  let d=''; for(let y=0;y<=100;y+=2) d+=`${y===0?'M':'L'}${sx(y)},${sy(probAtLeastOne(T,y))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(n),cy:sy(pr),r:5.5,fill:COL.terra},g);
+  text(g,W/2,165,'Horizon (0 → 100 years) — dashed = 50/50 mark',{'text-anchor':'middle','font-size':10});
+}
+[rt,rn].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

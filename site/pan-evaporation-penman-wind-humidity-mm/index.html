@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Hot Dry Wind Drains Reservoirs Faster Than Noon Sun</title>
+<meta name="description" content="How much faster does an open lake evaporate in hot dry 40 °C desert wind vs. muggy 25 °C monsoon air?">
+<meta property="og:title" content="Why Hot Dry Wind Drains Reservoirs Faster Than Noon Sun">
+<meta property="og:description" content="How much faster does an open lake evaporate in hot dry 40 °C desert wind vs. muggy 25 °C monsoon air?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #964 · Hydrology, Oceanography, Glaciology, Atmospheric &amp; Climate Physics · IndiaWaterSim · GLOBAL · IN · AU · US</div>
+  <h1>How much faster does an open lake evaporate in hot dry 40 °C desert wind vs. muggy 25 °C monsoon air?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Estimated aerodynamic evaporation rate (mm/day) across 6 climates</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">High temperature + dry air + wind compounds vapor-pressure deficit dramatically!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Vapor-pressure deficit (kPa) and daily lake/pan evaporation (mm/day)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That exponential thirst curve explains why shallow wide reservoirs in semi-arid India lose 1.5–2.2 meters of pure water height every single year straight into the sky — often dwarfing drinking-water withdrawals!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>VPD = e_s(T) · (1 − RH)</strong> grows exponentially with temperature.</li><li>Hot dry winds drain shallow reservoirs <strong>5–10× faster</strong> than humid air.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { satVaporKpa, vpdKpa, evapMmDay } from './js/model.js';
+renderChrome({"brandMain": "E_p ∝ VPD · (1 + 0.5u)", "brandSub": "Evaporation Rate", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const eMon = evapMmDay(25, 80, 2), eSum = evapMmDay(38, 25, 4);
+document.getElementById('thesis').innerHTML = `Humid monsoon air (25 °C, 80% RH) holds VPD of just <strong>${vpdKpa(25,80).toFixed(2)} kPa</strong> (~<strong>${eMon.toFixed(1)} mm/day</strong>). Shift to hot dry summer (38 °C, 25% RH, 4 m/s breeze) and evaporation explodes <strong>${(eSum/eMon).toFixed(0)}× faster</strong> to <strong>${eSum.toFixed(1)} mm/day</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${eMon.toFixed(1)} mm/d</b><span>Monsoon (25°C, 80%)</span></div><div class="kpi warn"><b>${evapMmDay(32,70,4).toFixed(1)} mm/d</b><span>Coast (32°C, 70%)</span></div><div class="kpi bad"><b>${eSum.toFixed(1)} mm/d</b><span>Summer (38°C, 25%)</span></div><div class="kpi bad"><b>${evapMmDay(42,15,6).toFixed(0)} mm/d</b><span>Desert gale</span></div>`;
+const W = 680, H = 220, sy = scale(0, 82, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.climates.forEach((c, i) => {
+  const e = evapMmDay(c.t, c.rh, c.u), x = 52 + i * 102;
+  svg('rect', { x, y: Math.max(24, sy(e)), width: 46, height: Math.max(2, 180 - Math.max(24, sy(e))), rx: 3, fill: e > 20 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, c.name.split(' (')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 23, Math.max(24, sy(e)) - 5, `${e.toFixed(0)}`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Climate</th><th class="n">e_s (kPa)</th><th class="n">VPD (kPa)</th><th class="n">Wind</th><th class="n">mm / day</th></tr></thead><tbody>` + data.climates.map(c => `<tr><td>${c.name}</td><td class="n">${satVaporKpa(c.t).toFixed(2)}</td><td class="n">${vpdKpa(c.t,c.rh).toFixed(2)}</td><td class="n">${c.u} m/s</td><td class="n">${evapMmDay(c.t,c.rh,c.u).toFixed(1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

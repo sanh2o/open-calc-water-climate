@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 966,
+    "slug": "lapse-rate-dry-vs-moist-foehn-chinook",
+    "title": "Chinook / Foehn Warming: Why Air Comes Down Hotter Than It Went Up",
+    "question": "How does crossing a single 3 km snowy mountain range turn chilly +10 °C coastal air into a balmy +21 °C desert wind?",
+    "parent": "TeraCanada",
+    "section": "BY",
+    "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+    "places": [
+      "GLOBAL",
+      "CA",
+      "CH",
+      "IN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ranges": [
+    {
+      "name": "Western Ghats (1.2 km)",
+      "climbKm": 1.2,
+      "cloudBaseKm": 0.6
+    },
+    {
+      "name": "Appalachians (1.5 km)",
+      "climbKm": 1.5,
+      "cloudBaseKm": 0.8
+    },
+    {
+      "name": "Canadian Rockies (2.5 km)",
+      "climbKm": 2.5,
+      "cloudBaseKm": 0.8
+    },
+    {
+      "name": "Swiss Alps (3.0 km)",
+      "climbKm": 3.0,
+      "cloudBaseKm": 1.0
+    },
+    {
+      "name": "Andes (4.5 km)",
+      "climbKm": 4.5,
+      "cloudBaseKm": 1.2
+    },
+    {
+      "name": "Himalaya wall (5.5 km)",
+      "climbKm": 5.5,
+      "cloudBaseKm": 1.5
+    }
+  ]
+}

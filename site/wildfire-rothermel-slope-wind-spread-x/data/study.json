@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 969,
+    "slug": "wildfire-rothermel-slope-wind-spread-x",
+    "title": "Wildfire Slope & Wind: Why Uphill Fires Outrun Sprinters",
+    "question": "Why does a wildfire climbing a steep 30° canyon race uphill 4–6× faster than on flat ground?",
+    "parent": "TeraCanada",
+    "section": "BY",
+    "section_name": "Hydrology, Oceanography, Glaciology, Atmospheric & Climate Physics",
+    "places": [
+      "GLOBAL",
+      "CA",
+      "AU",
+      "US"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "terrains": [
+    {
+      "name": "Flat calm (0°, 0 km/h)",
+      "slopeDeg": 0,
+      "windKmh": 0
+    },
+    {
+      "name": "Flat breeze (0°, 15 km/h)",
+      "slopeDeg": 0,
+      "windKmh": 15
+    },
+    {
+      "name": "Gentle hill (15°, 0 km/h)",
+      "slopeDeg": 15,
+      "windKmh": 0
+    },
+    {
+      "name": "Steep slope (30°, 0 km/h)",
+      "slopeDeg": 30,
+      "windKmh": 0
+    },
+    {
+      "name": "Slope + wind (20°, 25 km/h)",
+      "slopeDeg": 20,
+      "windKmh": 25
+    },
+    {
+      "name": "Canyon blowup (30°, 35 km/h)",
+      "slopeDeg": 30,
+      "windKmh": 35
+    }
+  ]
+}
