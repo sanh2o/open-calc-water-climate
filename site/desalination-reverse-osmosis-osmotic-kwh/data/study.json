@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1062,
+    "slug": "desalination-reverse-osmosis-osmotic-kwh",
+    "title": "Desalination Physics: The Hard Osmotic Wall Behind Seawater RO",
+    "question": "What is the absolute laws-of-physics minimum energy to pull 1 m³ of fresh water out of seawater — and how close do modern plants get?",
+    "parent": "IndiaWaterSim",
+    "section": "CI",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+    "places": [
+      "GLOBAL",
+      "AE",
+      "SA",
+      "IN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "waters": [
+    {
+      "name": "Brackish well (3 g/L)",
+      "tdsGl": 3,
+      "actualKwh": 0.7
+    },
+    {
+      "name": "Estuary (15 g/L)",
+      "tdsGl": 15,
+      "actualKwh": 1.6
+    },
+    {
+      "name": "Baltic sea (10 g/L)",
+      "tdsGl": 10,
+      "actualKwh": 1.2
+    },
+    {
+      "name": "Ocean seawater (35 g/L)",
+      "tdsGl": 35,
+      "actualKwh": 3.2
+    },
+    {
+      "name": "Persian Gulf (45 g/L)",
+      "tdsGl": 45,
+      "actualKwh": 3.9
+    },
+    {
+      "name": "Dead Sea brine (300 g/L)",
+      "tdsGl": 300,
+      "actualKwh": 24.0
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+name,rhoObj,rhoFluid
+"Cork (240)",240,1025
+"Pine wood (500)",500,1025
+"Firn snow ice (850)",850,1025
+"Glacial ice / sea",917,1025
+"Glacial ice / lake",917,1000
+"Dead Sea swimmer",1010,1240

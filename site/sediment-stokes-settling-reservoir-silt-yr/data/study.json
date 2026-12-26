@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1068,
+    "slug": "sediment-stokes-settling-reservoir-silt-yr",
+    "title": "Stokes’ Settling Law: Why Fine Clay Turns Reservoirs Muddy for Weeks",
+    "question": "If sand sinks to the bottom of a 10 m reservoir in under 2 minutes, why does microscopic clay stay suspended for YEARS?",
+    "parent": "HydroAuditSeries",
+    "section": "CI",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CN",
+      "EG"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "grains": [
+    {
+      "name": "Fine clay (1 µm)",
+      "dUm": 1
+    },
+    {
+      "name": "Coarse clay (2 µm)",
+      "dUm": 2
+    },
+    {
+      "name": "Fine silt (10 µm)",
+      "dUm": 10
+    },
+    {
+      "name": "Coarse silt (50 µm)",
+      "dUm": 50
+    },
+    {
+      "name": "Fine sand (100 µm)",
+      "dUm": 100
+    },
+    {
+      "name": "Med. sand (200 µm)",
+      "dUm": 200
+    }
+  ]
+}

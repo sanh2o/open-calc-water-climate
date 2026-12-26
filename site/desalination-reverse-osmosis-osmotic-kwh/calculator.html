@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Desalination Physics: The Hard Osmotic Wall Behind Seawater RO</title>
+<meta name="description" content="Vary feed salinity (g/L) and membrane recovery fraction">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1062 · Hydrology, Ocean Physics, Glaciers &amp; Carbon Budget II</div>
+  <h1>Vary feed salinity (g/L) and membrane recovery fraction</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Salinity TDS (g/L) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="1" max="70" step="1" value="35"></div>
+<div class="ctl"><label>Recovery fraction (%) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="20" max="80" step="5" value="50"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Ideal minimum energy (kWh/m³) rising sharply with recovery fraction</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { osmoticPressureBar, idealMinKwhPerM3 } from './js/model.js';
+renderChrome({"brandMain": "Π = i · M · R · T", "brandSub": "RO Desalination", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rs=document.getElementById('r-s'), rr=document.getElementById('r-r');
+function render() {
+  const s=+rs.value, r=+rr.value/100, pi=osmoticPressureBar(s), kmin=idealMinKwhPerM3(s,r);
+  document.getElementById('l-s').textContent=`${s} g/L`; document.getElementById('l-r').textContent=`${rr.value}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${kmin.toFixed(2)} kWh/m³</b><span>Thermodyn. floor</span></div><div class="kpi warn"><b>${pi.toFixed(1)} bar</b><span>Feed osmotic Π</span></div><div class="kpi"><b>${(pi/(1-r)).toFixed(1)} bar</b><span>Brine exit Π</span></div><div class="kpi"><b>${(kmin*3).toFixed(2)} kWh</b><span>Est. real plant</span></div>`;
+  document.getElementById('cc-note').textContent = `Because squeezing more water concentrates leftover brine, pushing recovery from 50% → 80% spikes minimum energy sharply!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(0.2,0.8,48,W-20), sy=scale(0,Math.max(2,idealMinKwhPerM3(s,0.8)*1.15),135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let rx=0.2;rx<=0.81;rx+=0.04) d+=`${rx===0.2?'M':'L'}${sx(rx)},${sy(idealMinKwhPerM3(s,rx))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(r),cy:sy(kmin),r:5.5,fill:COL.terra},g);
+  text(g,W/2,155,'Water recovery fraction (20% → 80%)',{'text-anchor':'middle','font-size':10});
+}
+[rs,rr].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

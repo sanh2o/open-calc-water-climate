@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Tip of the Iceberg: Why 89.5% Hides Underwater</title>
+<meta name="description" content="Exactly what fraction of a glacial iceberg sits submerged below cold seawater — and why do sea ice and fresh lake ice float differently?">
+<meta property="og:title" content="Tip of the Iceberg: Why 89.5% Hides Underwater">
+<meta property="og:description" content="Exactly what fraction of a glacial iceberg sits submerged below cold seawater — and why do sea ice and fresh lake ice float differently?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1069 · Hydrology, Ocean Physics, Glaciers &amp; Carbon Budget II · IndiaEarthAtlas · GLOBAL · CA · NO</div>
+  <h1>Exactly what fraction of a glacial iceberg sits submerged below cold seawater — and why do sea ice and fresh lake ice float differently?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Visible fraction sticking ABOVE the waterline (%) across 6 floating objects</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Saltier seawater adds +2.5% buoyancy — keeping glacial ice higher than in fresh glacial lakes!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Object/fluid density, submerged %, visible %, and hidden keel per 10 m visible</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Because pure fresh water ice melts into fresh water of identical mass, a melting iceberg adds ~0 mm to sea level — only land-based glaciers in Greenland & Antarctica drive sea-level rise!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>917 ÷ 1,025 = 89.5% submerged</strong> (only <strong>10.5%</strong> above waves).</li><li><strong>Saltier seawater</strong> floats ice higher than fresh lake water (<strong>8.3%</strong> visible).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { submergedFraction, visibleFractionPct, keelDepthM } from './js/model.js';
+renderChrome({"brandMain": "f_sub = ρ_ice / ρ_sea", "brandSub": "Archimedes Buoyancy", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const subSea = submergedFraction(917, 1025), visSea = visibleFractionPct(917, 1025), keel10 = keelDepthM(10, 917, 1025);
+document.getElementById('thesis').innerHTML = `Archimedes pinned the iceberg ratio to one crisp division: <strong>917 ÷ 1,025 = ${fmt.pct(subSea,1)} submerged!</strong> Spot a <strong>10 m ice cliff</strong> above the North Atlantic and <strong>${keel10.toFixed(0)} m</strong> lurks hidden below — jump into a <strong>freshwater lake</strong> and only <strong>${visibleFractionPct(917,1000).toFixed(1)}%</strong> stays visible!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.pct(subSea,1)}</b><span>Submerged (sea)</span></div><div class="kpi good"><b>${visSea.toFixed(1)}%</b><span>Visible tip (sea)</span></div><div class="kpi warn"><b>${keel10.toFixed(0)} m</b><span>Hidden per 10 m tip</span></div><div class="kpi"><b>${visibleFractionPct(917,1000).toFixed(1)}%</b><span>Visible (fresh lake)</span></div>`;
+const W = 680, H = 220, sy = scale(0, 82, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.bodies.forEach((b, i) => {
+  const vis = visibleFractionPct(b.rhoObj, b.rhoFluid), x = 52 + i * 102;
+  svg('rect', { x, y: sy(vis), width: 46, height: Math.max(2, 180 - sy(vis)), rx: 3, fill: vis < 15 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, b.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(vis) - 5, `${vis.toFixed(1)}%`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Pair</th><th class="n">ρ_obj</th><th class="n">ρ_fluid</th><th class="n">Submerged</th><th class="n">Visible</th><th class="n">Keel / 10m</th></tr></thead><tbody>` + data.bodies.map(b => `<tr><td>${b.name}</td><td class="n">${b.rhoObj}</td><td class="n">${b.rhoFluid}</td><td class="n">${fmt.pct(submergedFraction(b.rhoObj,b.rhoFluid),1)}</td><td class="n">${visibleFractionPct(b.rhoObj,b.rhoFluid).toFixed(1)}%</td><td class="n">${keelDepthM(10,b.rhoObj,b.rhoFluid).toFixed(1)} m</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-water-climate",
   "theme": "Water, earth & climate",
-  "title": "Water, Earth & Climate Studies (83)",
-  "count": 83,
+  "title": "Water, Earth & Climate Studies (93)",
+  "count": 93,
   "studies": [
     {
       "num": 113,
@@ -2110,6 +2110,273 @@
       "tone": "indigo",
       "status": "published",
       "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1061,
+      "slug": "urban-runoff-rational-method-impervious-q",
+      "chunk": 97,
+      "section": "CI",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+      "title": "Concrete Cities & Floods: Why Paving a Meadow Multiplies Peak Flow 5×",
+      "question": "When a 1 km² forest meadow gets paved into a dense concrete mall district, how hard does the exact same 60 mm/hr cloudburst hit the storm drain?",
+      "hook": "Classic civil-engineering Rational Method Q = C·i·A / 3.6 (m³/s)! Forested meadow (C = 0.15)",
+      "key_stat": "Classic civil-engineering Rational Method Q = C·i·A / 3.6 (m³/s)! Forested meadow (C = 0.15) sheds just 2.5 m³/s under a 60 mm/hr storm — pave it into asphalt (C = 0.90) and peak drain flow explodes 6.0× to 15.0 m³/s!",
+      "blurb": "Rational-method stormwater runoff calculator comparing peak m³/s discharge across land-cover imperviousness coefficients C.",
+      "parent": "GlobalFloodBench",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1062,
+      "slug": "desalination-reverse-osmosis-osmotic-kwh",
+      "chunk": 97,
+      "section": "CI",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+      "title": "Desalination Physics: The Hard Osmotic Wall Behind Seawater RO",
+      "question": "What is the absolute laws-of-physics minimum energy to pull 1 m³ of fresh water out of seawater — and how close do modern plants get?",
+      "hook": "Seawater (35 g/L NaCl) creates ~27 bar of osmotic pressure! Even an ideal reversible pump hits",
+      "key_stat": "Seawater (35 g/L NaCl) creates ~27 bar of osmotic pressure! Even an ideal reversible pump hits a hard thermodynamic floor of ~1.06 kWh/m³ (at 50% recovery) — modern RO with pressure exchangers hits ~2.9–3.5 kWh/m³, crushing thermal distillation!",
+      "blurb": "Van 't Hoff osmotic-pressure calculator computing theoretical minimum desalination kWh/m³ across brackish water, seawater, and hypersaline brine.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL",
+        "AE",
+        "SA",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1063,
+      "slug": "glacier-equilibrium-line-altitude-mass-loss",
+      "chunk": 97,
+      "section": "CI",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+      "title": "Glacier Snowline Math: Why +1.5°C Lifts Himalayan Ice 230 Meters",
+      "question": "If the climate warms by +1.5°C, how far uphill does a glacier's equilibrium snowline retreat — and how much ice area disappears?",
+      "hook": "At the standard atmospheric lapse rate (6.5°C / km), every +1.0°C shifts the equilibrium line",
+      "key_stat": "At the standard atmospheric lapse rate (6.5°C / km), every +1.0°C shifts the equilibrium line altitude (ELA) uphill by +154 meters! A +2.0°C shift lifts snowlines +308 m — stripping healthy accumulation zones from mid-altitude peaks!",
+      "blurb": "Glacier Equilibrium Line Altitude (ELA) calculator converting warming ΔT and lapse rate into vertical snowline climb and accumulation-area loss.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "EU",
+        "CA"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1064,
+      "slug": "soil-moisture-wilting-point-crop-drip-save",
+      "chunk": 97,
+      "section": "CI",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+      "title": "Soil Water Bank: Why Clay Holds 3× More Plant Water Than Sand",
+      "question": "If you pour 100 mm of irrigation onto sandy vs. loam vs. clay soil, how much stays available to roots instead of draining away?",
+      "hook": "FAO-56 Total Available Water = (Field Capacity − Permanent Wilting Point) × Root Depth! A",
+      "key_stat": "FAO-56 Total Available Water = (Field Capacity − Permanent Wilting Point) × Root Depth! A 1-meter sandy root zone holds just 60 mm of usable water — silt loam holds 200 mm (3.3× longer between waterings!)",
+      "blurb": "FAO-56 soil-water bucket calculator comparing plant-available water (mm), days between irrigations, and flood vs. drip application efficiency.",
+      "parent": "DroughtInterpLab",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "KE"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1065,
+      "slug": "keeling-ppm-gigatons-carbon-budget-years",
+      "chunk": 97,
+      "section": "CI",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+      "title": "The Carbon Budget Clock: How Many Years Left at 40 Gt CO₂/yr?",
+      "question": "If global fossil emissions stay near 40 billion tons CO₂/year, how many years remain before crossing 1.5°C vs. 2.0°C?",
+      "hook": "Adding 1 ppm CO₂ to Earth's air takes exact ~7.82 Gt CO₂ (with ~45% airborne fraction ⇒ ~17.4",
+      "key_stat": "Adding 1 ppm CO₂ to Earth's air takes exact ~7.82 Gt CO₂ (with ~45% airborne fraction ⇒ ~17.4 Gt emitted per +1 ppm observed!). At ~40 Gt/yr, a ~250 Gt 1.5°C budget drains in ~6.2 years!",
+      "blurb": "Atmospheric CO₂ mass-balance and remaining carbon-budget countdown calculator across annual emission rates and TCRE warming targets.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CN",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1066,
+      "slug": "bernoulli-venturi-pipe-pressure-cavitation",
+      "chunk": 97,
+      "section": "CI",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+      "title": "Bernoulli & Venturi Cavitation: When Fast Water Boils Cold",
+      "question": "If you squeeze a water pipe down to half its diameter, how fast does static pressure plunge toward vacuum — causing water to boil at 20°C?",
+      "hook": "Continuity v₂ = v₁·(D₁/D₂)²! Halving pipe diameter multiplies velocity 4× and dynamic pressure",
+      "key_stat": "Continuity v₂ = v₁·(D₁/D₂)²! Halving pipe diameter multiplies velocity 4× and dynamic pressure ½ρv² by a brutal 16×! From 2 bar upstream at 4 m/s, throat pressure plunges −1.20 bar in a flash — boiling into destructive cavitation bubbles!",
+      "blurb": "Bernoulli continuity & Venturi pressure-drop calculator flagging cold-water cavitation vapor-pressure thresholds.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1067,
+      "slug": "rainwater-harvesting-rooftop-cistern-liters",
+      "chunk": 97,
+      "section": "CI",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+      "title": "Rooftop Rainwater Harvesting: 1 mm on 100 m² = 100 Liters",
+      "question": "How many full months of drinking and household water does a standard 100 m² city roof catch during an Indian or tropical monsoon?",
+      "hook": "Exact metric magic: 1 mm of rain on 1 m² equals exact 1.0 Liter! A 100 m² concrete roof (C =",
+      "key_stat": "Exact metric magic: 1 mm of rain on 1 m² equals exact 1.0 Liter! A 100 m² concrete roof (C = 0.85) in Bengaluru (970 mm/yr) harvests 82,450 liters/year — in Mumbai (2,400 mm/yr), over 204,000 liters!",
+      "blurb": "Rooftop rainwater catchment calculator converting roof m², annual rainfall mm, and collection efficiency into annual liters and cistern days.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "IN",
+        "GLOBAL",
+        "AU",
+        "KE"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1068,
+      "slug": "sediment-stokes-settling-reservoir-silt-yr",
+      "chunk": 97,
+      "section": "CI",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+      "title": "Stokes’ Settling Law: Why Fine Clay Turns Reservoirs Muddy for Weeks",
+      "question": "If sand sinks to the bottom of a 10 m reservoir in under 2 minutes, why does microscopic clay stay suspended for YEARS?",
+      "hook": "Stokes settling velocity scales with DIAMETER SQUARED (d²)! Shrink a grain 1,000× from fine",
+      "key_stat": "Stokes settling velocity scales with DIAMETER SQUARED (d²)! Shrink a grain 1,000× from fine sand (1,000 µm) down to clay (1 µm) and sinking speed collapses by ONE MILLION TIMES — from seconds straight to 350 days per meter!",
+      "blurb": "Exact Stokes laminar settling velocity calculator comparing sinking speed and fall time across 10 m depth from clay to coarse sand.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CN",
+        "EG"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1069,
+      "slug": "iceberg-archimedes-10pct-freeboard-density",
+      "chunk": 97,
+      "section": "CI",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+      "title": "Tip of the Iceberg: Why 89.5% Hides Underwater",
+      "question": "Exactly what fraction of a glacial iceberg sits submerged below cold seawater — and why do sea ice and fresh lake ice float differently?",
+      "hook": "Archimedes buoyancy pins submerged fraction to exact ρ_object / ρ_fluid! Glacial ice (917",
+      "key_stat": "Archimedes buoyancy pins submerged fraction to exact ρ_object / ρ_fluid! Glacial ice (917 kg/m³) in cold seawater (1,025 kg/m³) sinks exact 89.5% beneath the surface — leaving only 10.5% visible above the waves!",
+      "blurb": "Exact Archimedes buoyancy calculator comparing submerged vs. visible freeboard across glacial ice, bubbly sea ice, oak wood, and ships.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "CA",
+        "NO"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1070,
+      "slug": "permafrost-stefan-thaw-depth-sqrt-degree-day",
+      "chunk": 97,
+      "section": "CI",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+      "title": "Permafrost Thaw Depth: Why Active Layers Follow √(Degree-Days)",
+      "question": "If Arctic summer degree-days double from 500 to 1,000 °C·days, why does thawed mud depth only grow by 1.41× instead of doubling?",
+      "hook": "Stefan's 1891 phase-change equation gives thaw depth Z = √(2·k·I / L)! Doubling heat input only",
+      "key_stat": "Stefan's 1891 phase-change equation gives thaw depth Z = √(2·k·I / L)! Doubling heat input only deepens thaw by √2 (41%) because every thawed inch insulates the frozen ice beneath — yet organic peat + high ice still drive dramatic slumping!",
+      "blurb": "Stefan 1D permafrost active-layer thaw-depth calculator linking thawing degree-days (TDD), soil conductivity k, and volumetric latent heat L.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "CA",
+        "NO"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-26",
       "tab_labels": [
         "Overview",
         "Calculator",

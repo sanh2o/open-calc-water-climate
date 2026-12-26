@@ -1,0 +1,6 @@
+name,fc,pwp,note
+"Coarse sand",0.12,0.05,"Drains fast"
+"Sandy loam",0.22,0.1,"Light crop soil"
+"Clay (tight PWP)",0.38,0.25,"High dead water"
+"Clay loam",0.33,0.18,"Strong buffer"
+"Silt loam",0.32,0.12,"Goldilocks soil!"

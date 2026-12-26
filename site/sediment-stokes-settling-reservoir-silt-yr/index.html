@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Stokes’ Settling Law: Why Fine Clay Turns Reservoirs Muddy for Weeks</title>
+<meta name="description" content="If sand sinks to the bottom of a 10 m reservoir in under 2 minutes, why does microscopic clay stay suspended for YEARS?">
+<meta property="og:title" content="Stokes’ Settling Law: Why Fine Clay Turns Reservoirs Muddy for Weeks">
+<meta property="og:description" content="If sand sinks to the bottom of a 10 m reservoir in under 2 minutes, why does microscopic clay stay suspended for YEARS?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1068 · Hydrology, Ocean Physics, Glaciers &amp; Carbon Budget II · HydroAuditSeries · GLOBAL · IN · CN · EG</div>
+  <h1>If sand sinks to the bottom of a 10 m reservoir in under 2 minutes, why does microscopic clay stay suspended for YEARS?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Stokes settling velocity (mm/sec) — d² spans 40,000× across 1 → 200 µm!</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Fine quartz/clay grains (ρ = 2,650 kg/m³) in 20°C still water (μ = 0.001 Pa·s).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Grain size (µm), sinking speed (mm/s), and time to settle 10 m depth</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That exact d² miracle explains why drinking-water plants drop alum into muddy river water: clumping 1 µm clay into 1 mm flocs makes sinking speed jump one million times!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>v_s ∝ d²</strong>: shrinking <strong>100 µm → 1 µm</strong> cuts speed <strong>10,000×</strong>.</li><li>Explains why reservoirs trap sand rapidly while fine clay stays cloudy for months.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { stokesVelocityMmS, timeToFallHours } from './js/model.js';
+renderChrome({"brandMain": "v_s = Δρ·g·d² / (18·μ)", "brandSub": "Stokes Settling", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const tClay = timeToFallHours(10, 1) / 24, tSand = timeToFallHours(10, 100) * 60;
+document.getElementById('thesis').innerHTML = `Stokes' <strong>d² law</strong> explains why rivers turn brown for months! In a still <strong>10 m reservoir</strong>, <strong>100 µm fine sand</strong> hits bottom in just <strong>${tSand.toFixed(0)} minutes</strong> — while <strong>1 µm clay</strong> takes <strong>${(tClay/365).toFixed(1)} YEARS</strong> to settle!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${tClay.toFixed(0)} d</b><span>1 µm clay (10 m)</span></div><div class="kpi warn"><b>${(timeToFallHours(10,10)/24).toFixed(1)} d</b><span>10 µm silt (10 m)</span></div><div class="kpi good"><b>${tSand.toFixed(1)} min</b><span>100 µm sand</span></div><div class="kpi"><b>1,000,000×</b><span>1000× smaller d</span></div>`;
+const W = 680, H = 220, sy = scale(0, 40, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.grains.forEach((gr, i) => {
+  const vm = stokesVelocityMmS(gr.dUm), x = 52 + i * 102;
+  svg('rect', { x, y: sy(Math.min(40, vm)), width: 46, height: Math.max(2, 180 - sy(Math.min(40, vm))), rx: 3, fill: vm < 1 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, `${gr.dUm} µm`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(Math.min(40, vm)) - 5, vm < 0.1 ? vm.toExponential(1) : vm.toFixed(1), { 'text-anchor': 'middle', 'font-size': 9 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Grain</th><th class="n">Diameter</th><th class="n">v_s (mm/s)</th><th class="n">10 m fall time</th></tr></thead><tbody>` + data.grains.map(gr => {
+  const hr = timeToFallHours(10, gr.dUm);
+  const txt = hr >= 48 ? `${(hr/24).toFixed(1)} d` : hr >= 1 ? `${hr.toFixed(1)} hr` : `${(hr*60).toFixed(1)} min`;
+  return `<tr><td>${gr.name}</td><td class="n">${gr.dUm} µm</td><td class="n">${stokesVelocityMmS(gr.dUm).toPrecision(3)}</td><td class="n">${txt}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

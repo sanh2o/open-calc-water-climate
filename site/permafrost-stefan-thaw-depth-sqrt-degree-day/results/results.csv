@@ -1,0 +1,7 @@
+name,tdd,note
+"High Arctic (250 TDD)",250,"Very cold tundra"
+"Coastal tundra (500)",500,"Classic baseline"
+"Interior AK (900)",900,"Warming summer"
+"Sub-Arctic (1,400)",1400,"Discontinuous zone"
+"Warming +4°C (2,000)",2000,"Deep active layer"
+"Boreal extreme (2,800)",2800,"Talik onset"

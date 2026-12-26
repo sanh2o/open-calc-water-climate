@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Stokes’ Settling Law: Why Fine Clay Turns Reservoirs Muddy for Weeks</title>
+<meta name="description" content="Test particle diameter (µm) and settling tank depth (m)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1068 · Hydrology, Ocean Physics, Glaciers &amp; Carbon Budget II</div>
+  <h1>Test particle diameter (µm) and settling tank depth (m)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Particle diameter (µm) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="2" max="150" step="2" value="20"></div>
+<div class="ctl"><label>Water depth (m) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="1" max="20" step="1" value="5"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Sinking speed (mm/s) soaring quadratically as d²</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { stokesVelocityMmS, timeToFallHours } from './js/model.js';
+renderChrome({"brandMain": "v_s = Δρ·g·d² / (18·μ)", "brandSub": "Stokes Settling", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rd=document.getElementById('r-d'), rh=document.getElementById('r-h');
+function render() {
+  const d=+rd.value, h=+rh.value, vm=stokesVelocityMmS(d), hr=timeToFallHours(h,d);
+  document.getElementById('l-d').textContent=`${d} µm`; document.getElementById('l-h').textContent=`${h} m`;
+  const txt = hr>=48 ? `${(hr/24).toFixed(1)} d` : hr>=1 ? `${hr.toFixed(1)} hr` : `${(hr*60).toFixed(1)} min`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${hr>24?'bad':'good'}"><b>${txt}</b><span>Fall time (${h}m)</span></div><div class="kpi warn"><b>${vm.toFixed(3)}</b><span>mm / sec</span></div><div class="kpi"><b>${(vm*3.6).toFixed(2)} m/hr</b><span>Settling rate</span></div><div class="kpi"><b>4×</b><span>Speed per 2× d</span></div>`;
+  document.getElementById('cc-note').textContent = `Water-treatment plants add alum flocculant specifically to glue 2 µm clay into 100 µm clumps — speeding settling 2,500×!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(2,150,48,W-20), sy=scale(0,Math.max(5,stokesVelocityMmS(150)*1.05),135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let pt=''; for(let dx=2;dx<=150;dx+=4) pt+=`${dx===2?'M':'L'}${sx(dx)},${sy(stokesVelocityMmS(dx))}`;
+  svg('path',{d:pt,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(d),cy:sy(vm),r:5.5,fill:COL.terra},g);
+  text(g,W/2,155,'Particle diameter d (2 → 150 µm)',{'text-anchor':'middle','font-size':10});
+}
+[rd,rh].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

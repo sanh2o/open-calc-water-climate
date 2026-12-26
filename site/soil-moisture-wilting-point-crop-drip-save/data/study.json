@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1064,
+    "slug": "soil-moisture-wilting-point-crop-drip-save",
+    "title": "Soil Water Bank: Why Clay Holds 3× More Plant Water Than Sand",
+    "question": "If you pour 100 mm of irrigation onto sandy vs. loam vs. clay soil, how much stays available to roots instead of draining away?",
+    "parent": "DroughtInterpLab",
+    "section": "CI",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "KE"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "soils": [
+    {
+      "name": "Coarse sand",
+      "fc": 0.12,
+      "pwp": 0.05,
+      "note": "Drains fast"
+    },
+    {
+      "name": "Sandy loam",
+      "fc": 0.22,
+      "pwp": 0.1,
+      "note": "Light crop soil"
+    },
+    {
+      "name": "Clay (tight PWP)",
+      "fc": 0.38,
+      "pwp": 0.25,
+      "note": "High dead water"
+    },
+    {
+      "name": "Clay loam",
+      "fc": 0.33,
+      "pwp": 0.18,
+      "note": "Strong buffer"
+    },
+    {
+      "name": "Silt loam",
+      "fc": 0.32,
+      "pwp": 0.12,
+      "note": "Goldilocks soil!"
+    }
+  ]
+}

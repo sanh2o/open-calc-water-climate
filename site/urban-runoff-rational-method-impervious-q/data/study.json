@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1061,
+    "slug": "urban-runoff-rational-method-impervious-q",
+    "title": "Concrete Cities & Floods: Why Paving a Meadow Multiplies Peak Flow 5×",
+    "question": "When a 1 km² forest meadow gets paved into a dense concrete mall district, how hard does the exact same 60 mm/hr cloudburst hit the storm drain?",
+    "parent": "GlobalFloodBench",
+    "section": "CI",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "surfaces": [
+    {
+      "name": "Dense forest (C=0.12)",
+      "c": 0.12,
+      "note": "Deep infiltration"
+    },
+    {
+      "name": "Grass meadow (C=0.18)",
+      "c": 0.18,
+      "note": "Natural soil"
+    },
+    {
+      "name": "Suburban lawns (C=0.35)",
+      "c": 0.35,
+      "note": "Mixed housing"
+    },
+    {
+      "name": "Townhouses (C=0.55)",
+      "c": 0.55,
+      "note": "Medium density"
+    },
+    {
+      "name": "Commercial core (C=0.80)",
+      "c": 0.8,
+      "note": "Roofs + roads"
+    },
+    {
+      "name": "Asphalt plaza (C=0.92)",
+      "c": 0.92,
+      "note": "Near-zero soak"
+    }
+  ]
+}

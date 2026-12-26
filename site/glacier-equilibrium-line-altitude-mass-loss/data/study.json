@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1063,
+    "slug": "glacier-equilibrium-line-altitude-mass-loss",
+    "title": "Glacier Snowline Math: Why +1.5°C Lifts Himalayan Ice 230 Meters",
+    "question": "If the climate warms by +1.5°C, how far uphill does a glacier's equilibrium snowline retreat — and how much ice area disappears?",
+    "parent": "IndiaEarthAtlas",
+    "section": "CI",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "EU",
+      "CA"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "warming": [
+    {
+      "label": "+0.5°C",
+      "dT": 0.5,
+      "note": "Mild shift"
+    },
+    {
+      "label": "+1.0°C",
+      "dT": 1.0,
+      "note": "~Modern baseline"
+    },
+    {
+      "label": "+1.5°C (Paris)",
+      "dT": 1.5,
+      "note": "Low target"
+    },
+    {
+      "label": "+2.0°C",
+      "dT": 2.0,
+      "note": "Major retreat"
+    },
+    {
+      "label": "+3.0°C",
+      "dT": 3.0,
+      "note": "Severe Alpine loss"
+    },
+    {
+      "label": "+4.0°C",
+      "dT": 4.0,
+      "note": "Near-total melt"
+    }
+  ]
+}

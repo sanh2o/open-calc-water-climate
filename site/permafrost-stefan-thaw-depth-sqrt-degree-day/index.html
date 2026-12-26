@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Permafrost Thaw Depth: Why Active Layers Follow √(Degree-Days)</title>
+<meta name="description" content="If Arctic summer degree-days double from 500 to 1,000 °C·days, why does thawed mud depth only grow by 1.41× instead of doubling?">
+<meta property="og:title" content="Permafrost Thaw Depth: Why Active Layers Follow √(Degree-Days)">
+<meta property="og:description" content="If Arctic summer degree-days double from 500 to 1,000 °C·days, why does thawed mud depth only grow by 1.41× instead of doubling?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1070 · Hydrology, Ocean Physics, Glaciers &amp; Carbon Budget II · IndiaEarthAtlas · GLOBAL · CA · NO</div>
+  <h1>If Arctic summer degree-days double from 500 to 1,000 °C·days, why does thawed mud depth only grow by 1.41× instead of doubling?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>End-of-summer active-layer thaw depth (m, k=1.2 W/m·K, 40% ice) vs. TDD</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Stefan square-root law: every extra cm of thawed soil slows heat reaching the frost table below.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Thawing degree-days, thaw depth (m), and TDD required for 2.0 m thaw</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Dry peat acts like a puffy Arctic blanket — strip vegetation off during roadbuilding and k jumps, sending summer thaw deep into ice wedges underneath the pavement!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Z = √(2·k·I / L)</strong>: <strong>4× summer warmth = 2× thaw depth</strong>.</li><li>Ice-rich soil resists thaw via <strong>334 MJ/m³</strong> latent heat.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { stefanThawMeters, tddNeededForDepth } from './js/model.js';
+renderChrome({"brandMain": "Z = √(2k·I / L)", "brandSub": "Stefan Thaw", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const z500 = stefanThawMeters(500, 1.2, 0.4), z2000 = stefanThawMeters(2000, 1.2, 0.4);
+document.getElementById('thesis').innerHTML = `Latent heat of ice acts as a stubborn thermal shield! At <strong>500 °C·days</strong> (40% ice soil), summer thaw reaches <strong>${z500.toFixed(2)} m</strong>. <strong>QUADRUPLE</strong> the summer warmth to <strong>2,000 °C·days</strong> and thaw only doubles straight to <strong>${z2000.toFixed(2)} m</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${z500.toFixed(2)} m</b><span>500 TDD thaw</span></div><div class="kpi warn"><b>${stefanThawMeters(900).toFixed(2)} m</b><span>900 TDD thaw</span></div><div class="kpi bad"><b>${z2000.toFixed(2)} m</b><span>2,000 TDD thaw</span></div><div class="kpi"><b>√TDD</b><span>Self-insulating</span></div>`;
+const W = 680, H = 220, sy = scale(0, 2.2, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.tdds.forEach((td, i) => {
+  const zm = stefanThawMeters(td.tdd, 1.2, 0.4), x = 52 + i * 102;
+  svg('rect', { x, y: sy(zm), width: 46, height: Math.max(2, 180 - sy(zm)), rx: 3, fill: zm > 1.3 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, `${td.tdd}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(zm) - 5, `${zm.toFixed(2)}m`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Regime</th><th class="n">TDD (°C·d)</th><th class="n">Thaw Z (m)</th><th class="n">Thaw (cm)</th><th>Note</th></tr></thead><tbody>` + data.tdds.map(td => {
+  const z = stefanThawMeters(td.tdd);
+  return `<tr><td>${td.name}</td><td class="n">${td.tdd.toLocaleString()}</td><td class="n">${z.toFixed(2)} m</td><td class="n">${(z*100).toFixed(0)} cm</td><td>${td.note}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

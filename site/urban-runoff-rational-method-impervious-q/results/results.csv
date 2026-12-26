@@ -1,0 +1,7 @@
+name,c,note
+"Dense forest (C=0.12)",0.12,"Deep infiltration"
+"Grass meadow (C=0.18)",0.18,"Natural soil"
+"Suburban lawns (C=0.35)",0.35,"Mixed housing"
+"Townhouses (C=0.55)",0.55,"Medium density"
+"Commercial core (C=0.80)",0.8,"Roofs + roads"
+"Asphalt plaza (C=0.92)",0.92,"Near-zero soak"

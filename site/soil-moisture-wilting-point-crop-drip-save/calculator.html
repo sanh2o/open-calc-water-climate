@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Soil Water Bank: Why Clay Holds 3× More Plant Water Than Sand</title>
+<meta name="description" content="Vary crop root depth and daily evapotranspiration (ET)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1064 · Hydrology, Ocean Physics, Glaciers &amp; Carbon Budget II</div>
+  <h1>Vary crop root depth and daily evapotranspiration (ET)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Root depth (m) <span class="v" id="l-z"></span></label><input id="r-z" type="range" min="0.3" max="2.0" step="0.1" value="1.0"></div>
+<div class="ctl"><label>Daily crop ET (mm/day) <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="2" max="10" step="0.5" value="5.0"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Gross irrigation pumped (mm) to deliver 100 mm net root water</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { availableWaterMm, daysBetweenIrrigations, grossWaterNeededMm } from './js/model.js';
+renderChrome({"brandMain": "TAW = (FC − PWP)·Z_r", "brandSub": "Soil Water Bank", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rz=document.getElementById('r-z'), re=document.getElementById('r-e');
+function render() {
+  const z=+rz.value, e=+re.value;
+  const siltTaw=availableWaterMm(0.32,0.12,z), sandTaw=availableWaterMm(0.12,0.05,z);
+  const gDrip=grossWaterNeededMm(100,0.90), gSpr=grossWaterNeededMm(100,0.75), gFl=grossWaterNeededMm(100,0.55);
+  document.getElementById('l-z').textContent=`${z.toFixed(1)} m`; document.getElementById('l-e').textContent=`${e.toFixed(1)} mm/d`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${daysBetweenIrrigations(siltTaw,0.5,e).toFixed(1)} d</b><span>Silt loam interval</span></div><div class="kpi bad"><b>${daysBetweenIrrigations(sandTaw,0.5,e).toFixed(1)} d</b><span>Sand interval</span></div><div class="kpi good"><b>${gDrip.toFixed(0)} mm</b><span>Drip (90%)</span></div><div class="kpi bad"><b>${gFl.toFixed(0)} mm</b><span>Flood (55%)</span></div>`;
+  document.getElementById('cc-note').textContent = `Swapping open-channel flood irrigation (55% eff) for drip (90%) cuts gross groundwater pumping by 39%!`;
+  const host=clear(document.getElementById('cc')), W=560, H=160, sx=scale(0,200,110,W-30);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  [['Drip (90%)',gDrip,COL.teal],['Sprinkler (75%)',gSpr,COL.indigo],['Flood (55%)',gFl,COL.terra]].forEach(([nm,val,col],i)=>{
+    const y=28+i*40;
+    svg('rect',{x:110,y,width:Math.max(3,sx(val)-110),height:24,rx:3,fill:col},g);
+    text(g,102,y+16,nm,{'text-anchor':'end','font-size':11});
+    text(g,sx(val)+6,y+16,`${val.toFixed(0)} mm pumped`,{'font-size':10});
+  });
+}
+[rz,re].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

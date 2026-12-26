@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1069,
+    "slug": "iceberg-archimedes-10pct-freeboard-density",
+    "title": "Tip of the Iceberg: Why 89.5% Hides Underwater",
+    "question": "Exactly what fraction of a glacial iceberg sits submerged below cold seawater — and why do sea ice and fresh lake ice float differently?",
+    "parent": "IndiaEarthAtlas",
+    "section": "CI",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+    "places": [
+      "GLOBAL",
+      "CA",
+      "NO"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "bodies": [
+    {
+      "name": "Cork (240)",
+      "rhoObj": 240,
+      "rhoFluid": 1025
+    },
+    {
+      "name": "Pine wood (500)",
+      "rhoObj": 500,
+      "rhoFluid": 1025
+    },
+    {
+      "name": "Firn snow ice (850)",
+      "rhoObj": 850,
+      "rhoFluid": 1025
+    },
+    {
+      "name": "Glacial ice / sea",
+      "rhoObj": 917,
+      "rhoFluid": 1025
+    },
+    {
+      "name": "Glacial ice / lake",
+      "rhoObj": 917,
+      "rhoFluid": 1000
+    },
+    {
+      "name": "Dead Sea swimmer",
+      "rhoObj": 1010,
+      "rhoFluid": 1240
+    }
+  ]
+}

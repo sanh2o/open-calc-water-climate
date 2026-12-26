@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "num": 1065,
+    "slug": "keeling-ppm-gigatons-carbon-budget-years",
+    "title": "The Carbon Budget Clock: How Many Years Left at 40 Gt CO₂/yr?",
+    "question": "If global fossil emissions stay near 40 billion tons CO₂/year, how many years remain before crossing 1.5°C vs. 2.0°C?",
+    "parent": "IndiaEarthAtlas",
+    "section": "CI",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CN",
+      "IN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "budgets": [
+    {
+      "name": "1.5°C (50% odds)",
+      "gt": 250,
+      "note": "Illustrative IPCC update"
+    },
+    {
+      "name": "1.7°C (50% odds)",
+      "gt": 600,
+      "note": "Near-term overshoot"
+    },
+    {
+      "name": "2.0°C (67% odds)",
+      "gt": 900,
+      "note": "Paris well-below 2°C"
+    },
+    {
+      "name": "2.0°C (50% odds)",
+      "gt": 1150,
+      "note": "Higher odds risk"
+    },
+    {
+      "name": "2.5°C (50% odds)",
+      "gt": 1950,
+      "note": "Severe impacts"
+    }
+  ]
+}

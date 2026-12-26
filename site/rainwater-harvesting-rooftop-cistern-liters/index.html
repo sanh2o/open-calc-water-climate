@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Rooftop Rainwater Harvesting: 1 mm on 100 m² = 100 Liters</title>
+<meta name="description" content="How many full months of drinking and household water does a standard 100 m² city roof catch during an Indian or tropical monsoon?">
+<meta property="og:title" content="Rooftop Rainwater Harvesting: 1 mm on 100 m² = 100 Liters">
+<meta property="og:description" content="How many full months of drinking and household water does a standard 100 m² city roof catch during an Indian or tropical monsoon?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1067 · Hydrology, Ocean Physics, Glaciers &amp; Carbon Budget II · IndiaWaterSim · IN · GLOBAL · AU · KE</div>
+  <h1>How many full months of drinking and household water does a standard 100 m² city roof catch during an Indian or tropical monsoon?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Annual water caught (thousand liters) by a 100 m² roof (C = 0.85, excl. Cherrapunji)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">1 mm rain × 1 m² = 1 L exactly! Cherrapunji would hit 935,000 L — off this scale by 4×!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Annual rainfall (mm), liters caught (100 m² roof), and days for 4-person home (@100 L/p/d)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>An apartment block with a 500 m² terrace in Chennai collects ~595,000 liters every year — literally 60 full municipal water tankers falling out of the sky for free!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>1 mm × 1 m² = 1 Liter</strong> exact metric magic.</li><li><strong>100 m² Mumbai roof</strong> harvests <strong>204,000 L/yr</strong> (~20 tanker loads!).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { annualHarvestLiters, householdDaysCovered } from './js/model.js';
+renderChrome({"brandMain": "V = A · R · C (Liters)", "brandSub": "Rooftop Harvest", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const lBlr = annualHarvestLiters(100, 970, 0.85), lMum = annualHarvestLiters(100, 2400, 0.85);
+document.getElementById('thesis').innerHTML = `Metric units turn roofs into reservoirs effortlessly: <strong>1 mm on 100 m² = 100 liters</strong>! At 85% capture, a modest home roof harvests <strong>${Math.round(lBlr).toLocaleString()} L/yr in Bengaluru</strong> (<strong>${householdDaysCovered(lBlr,4,100).toFixed(0)} days</strong> of full family demand!) and <strong>${Math.round(lMum).toLocaleString()} L/yr in Mumbai!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${Math.round(annualHarvestLiters(100,600,0.85)/1000)}k L</b><span>Jaipur (600 mm)</span></div><div class="kpi good"><b>${Math.round(lBlr/1000)}k L</b><span>Bengaluru (970)</span></div><div class="kpi good"><b>${Math.round(lMum/1000)}k L</b><span>Mumbai (2,400)</span></div><div class="kpi"><b>1 L / mm·m²</b><span>Exact identity</span></div>`;
+const W = 680, H = 220, sy = scale(0, 220, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.cities.slice(0, 5).forEach((ct, i) => {
+  const kl = annualHarvestLiters(100, ct.rainMm, ct.c) / 1000, x = 60 + i * 120;
+  svg('rect', { x, y: sy(kl), width: 52, height: Math.max(2, 180 - sy(kl)), rx: 3, fill: COL.teal }, g);
+  text(g, x + 26, 198, ct.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 26, sy(kl) - 5, `${kl.toFixed(0)}k L`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>City</th><th class="n">Rain mm/yr</th><th class="n">Liters (100 m²)</th><th class="n">Days (400 L/d)</th><th class="n">Tanker loads (10kL)</th></tr></thead><tbody>` + data.cities.map(ct => {
+  const lt = annualHarvestLiters(100, ct.rainMm, ct.c);
+  return `<tr><td>${ct.name}</td><td class="n">${ct.rainMm.toLocaleString()}</td><td class="n">${Math.round(lt).toLocaleString()}</td><td class="n">${householdDaysCovered(lt,4,100).toFixed(0)} d</td><td class="n">${(lt/10000).toFixed(1)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

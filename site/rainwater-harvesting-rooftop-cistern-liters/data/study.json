@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1067,
+    "slug": "rainwater-harvesting-rooftop-cistern-liters",
+    "title": "Rooftop Rainwater Harvesting: 1 mm on 100 m² = 100 Liters",
+    "question": "How many full months of drinking and household water does a standard 100 m² city roof catch during an Indian or tropical monsoon?",
+    "parent": "IndiaWaterSim",
+    "section": "CI",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+    "places": [
+      "IN",
+      "GLOBAL",
+      "AU",
+      "KE"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cities": [
+    {
+      "name": "Jaipur (semi-arid)",
+      "rainMm": 600,
+      "c": 0.85
+    },
+    {
+      "name": "Delhi",
+      "rainMm": 780,
+      "c": 0.85
+    },
+    {
+      "name": "Bengaluru",
+      "rainMm": 970,
+      "c": 0.85
+    },
+    {
+      "name": "Chennai",
+      "rainMm": 1400,
+      "c": 0.85
+    },
+    {
+      "name": "Mumbai (monsoon)",
+      "rainMm": 2400,
+      "c": 0.85
+    },
+    {
+      "name": "Cherrapunji (peak)",
+      "rainMm": 11000,
+      "c": 0.85
+    }
+  ]
+}

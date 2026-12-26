@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1070,
+    "slug": "permafrost-stefan-thaw-depth-sqrt-degree-day",
+    "title": "Permafrost Thaw Depth: Why Active Layers Follow √(Degree-Days)",
+    "question": "If Arctic summer degree-days double from 500 to 1,000 °C·days, why does thawed mud depth only grow by 1.41× instead of doubling?",
+    "parent": "IndiaEarthAtlas",
+    "section": "CI",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+    "places": [
+      "GLOBAL",
+      "CA",
+      "NO"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "tdds": [
+    {
+      "name": "High Arctic (250 TDD)",
+      "tdd": 250,
+      "note": "Very cold tundra"
+    },
+    {
+      "name": "Coastal tundra (500)",
+      "tdd": 500,
+      "note": "Classic baseline"
+    },
+    {
+      "name": "Interior AK (900)",
+      "tdd": 900,
+      "note": "Warming summer"
+    },
+    {
+      "name": "Sub-Arctic (1,400)",
+      "tdd": 1400,
+      "note": "Discontinuous zone"
+    },
+    {
+      "name": "Warming +4°C (2,000)",
+      "tdd": 2000,
+      "note": "Deep active layer"
+    },
+    {
+      "name": "Boreal extreme (2,800)",
+      "tdd": 2800,
+      "note": "Talik onset"
+    }
+  ]
+}

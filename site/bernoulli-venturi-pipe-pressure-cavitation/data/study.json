@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 1066,
+    "slug": "bernoulli-venturi-pipe-pressure-cavitation",
+    "title": "Bernoulli & Venturi Cavitation: When Fast Water Boils Cold",
+    "question": "If you squeeze a water pipe down to half its diameter, how fast does static pressure plunge toward vacuum — causing water to boil at 20°C?",
+    "parent": "HydroAuditSeries",
+    "section": "CI",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "throats": [
+    {
+      "label": "D₂/D₁ = 1.00 (straight)",
+      "ratio": 1.0
+    },
+    {
+      "label": "D₂/D₁ = 0.80",
+      "ratio": 0.8
+    },
+    {
+      "label": "D₂/D₁ = 0.65",
+      "ratio": 0.65
+    },
+    {
+      "label": "D₂/D₁ = 0.50 (half D)",
+      "ratio": 0.5
+    },
+    {
+      "label": "D₂/D₁ = 0.42",
+      "ratio": 0.42
+    },
+    {
+      "label": "D₂/D₁ = 0.36 (cavitates)",
+      "ratio": 0.36
+    }
+  ]
+}
