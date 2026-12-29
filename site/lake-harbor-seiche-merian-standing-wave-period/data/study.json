@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1259,
+    "slug": "lake-harbor-seiche-merian-standing-wave-period",
+    "title": "Lake & Harbor Seiches: How Wind Turns Entire 400-km Lakes into Sloshing Bathtubs",
+    "question": "Why does Lake Erie swing up to 4 meters end-to-end every 15 hours after a storm, while a 4-km harbor resonates violently every 11 minutes?",
+    "parent": "GlobalFloodBench",
+    "section": "DB",
+    "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CA",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Nagasaki Harbor (4 km)",
+      "lengthKm": 4,
+      "depthM": 15,
+      "modeN": 1,
+      "windMs": 20
+    },
+    {
+      "name": "Lake Geneva (73 km)",
+      "lengthKm": 73,
+      "depthM": 154,
+      "modeN": 1,
+      "windMs": 20
+    },
+    {
+      "name": "Lake Wakatipu NZ (80 km)",
+      "lengthKm": 80,
+      "depthM": 210,
+      "modeN": 1,
+      "windMs": 20
+    },
+    {
+      "name": "Lake Erie 2nd mode (n=2)",
+      "lengthKm": 388,
+      "depthM": 19,
+      "modeN": 2,
+      "windMs": 22
+    },
+    {
+      "name": "Lake Erie storm (n=1)",
+      "lengthKm": 388,
+      "depthM": 19,
+      "modeN": 1,
+      "windMs": 25
+    },
+    {
+      "name": "Lake Baikal (636 km)",
+      "lengthKm": 636,
+      "depthM": 744,
+      "modeN": 1,
+      "windMs": 20
+    }
+  ]
+}

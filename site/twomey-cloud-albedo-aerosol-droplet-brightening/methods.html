@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Twomey Cloud Brightening: Why Splitting Cloud Water into Smaller Droplets Cools Earth</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1251</div>
+  <h1>How Twomey Cloud Brightening: Why Splitting Cloud Water into Smaller Droplets Cools Earth is computed</h1>
+  <p class="thesis">Computes volume-mean and effective droplet radius from liquid water content and droplet count, deriving Mie geometric-limit optical depth τ = 3·LWP/(2·ρ·r_e) and two-stream albedo.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">r_e ≈ 1.08·(3·LWP / (4π·ρ_w·H·N))^(1/3)  |  τ = 3·LWP / (2·ρ_w·r_e)  |  A = τ / (τ + 7.7)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Twomey, S. (1977), J. Atmos. Sci. 34:</strong> The Influence of Pollution on the Shortwave Albedo of Clouds.</li><li><strong>IPCC AR6 WG1 Ch. 7 (2021):</strong> Aerosol-Cloud Interactions &amp; Radiative Forcing.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Holds liquid water path fixed; real clouds also experience Albrecht lifetime/drizzle suppression and entrainment drying adjustments.</li><li>Ignores solar zenith angle variations and overlying cloud absorption.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "\u03c4 \u221d N^(1/3)", "brandSub": "Twomey Effect", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

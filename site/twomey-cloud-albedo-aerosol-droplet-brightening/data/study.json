@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1251,
+    "slug": "twomey-cloud-albedo-aerosol-droplet-brightening",
+    "title": "Twomey Cloud Brightening: Why Splitting Cloud Water into Smaller Droplets Cools Earth",
+    "question": "If ship exhaust or sea-salt spray splits the exact same cloud water into 8× more droplets, how much brighter does a marine stratocumulus deck become?",
+    "parent": "ScienceLedger",
+    "section": "DB",
+    "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "CN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Pristine Southern Ocean",
+      "lwpGm2": 80,
+      "dropCm3": 35,
+      "thickM": 300
+    },
+    {
+      "name": "Clean marine stratus",
+      "lwpGm2": 80,
+      "dropCm3": 50,
+      "thickM": 300
+    },
+    {
+      "name": "Coastal background",
+      "lwpGm2": 80,
+      "dropCm3": 150,
+      "thickM": 300
+    },
+    {
+      "name": "Cargo ship track",
+      "lwpGm2": 80,
+      "dropCm3": 400,
+      "thickM": 300
+    },
+    {
+      "name": "Polluted continental",
+      "lwpGm2": 80,
+      "dropCm3": 800,
+      "thickM": 300
+    },
+    {
+      "name": "Thick seeded marine deck",
+      "lwpGm2": 140,
+      "dropCm3": 500,
+      "thickM": 400
+    }
+  ]
+}

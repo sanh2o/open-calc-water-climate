@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Mountain Rain Shadows: Why a 1.5 km Ridge Turns Lush Monsoons into Arid Plateaus</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1255</div>
+  <h1>How Mountain Rain Shadows: Why a 1.5 km Ridge Turns Lush Monsoons into Arid Plateaus is computed</h1>
+  <p class="thesis">Tracks air-parcel lifting condensation level, moist-adiabatic mixing-ratio condensation to crest pressure, and dry-adiabatic Foehn descent to base elevation.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">q = 0.622·e/(p − e)  |  T_lee = T_crest + 9.8·H  |  P_lee = P_wind · (q_crest / q_0)^2.2</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Roe, G. H. (2005), Annu. Rev. Earth Planet. Sci. 33:</strong> Orographic Precipitation.</li><li><strong>Smith, R. B. (1979), Adv. Geophys. 21:</strong> The Influence of Mountains on the Atmosphere.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes 100% precipitation efficiency of condensed vapor and full descent to sea level; elevated plateaus (e.g. Tibet) stay cold.</li><li>Ignores blocked flow going around mountains and convective spillover across narrow crests.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Rain Shadow", "brandSub": "Orographic Lift", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

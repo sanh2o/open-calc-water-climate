@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Cyclone Storm Surge Physics: Why Shallow Continental Shelves Turn Wind into 8-Meter Walls</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1252</div>
+  <h1>How Cyclone Storm Surge Physics: Why Shallow Continental Shelves Turn Wind into 8-Meter Walls is computed</h1>
+  <p class="thesis">Combines hydrostatic inverted-barometer sea-surface rise with 1D steady shallow-water wind-stress equilibrium using Powell&#x27;s high-wind drag coefficient cap.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Δη_baro = ΔP / (ρ_w·g)  |  Δη_wind = (ρ_a·C_d·U²·L) / (ρ_w·g·h)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Pugh, D. &amp; Woodworth, P. (2014):</strong> Sea-Level Science, Cambridge Univ. Press.</li><li><strong>Powell, M. D. et al. (2003), Nature 422:</strong> Reduced drag coefficient for high wind speeds in tropical cyclones.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Steady-state 1D shelf balance omits funneling estuaries, Coriolis Ekman transport, astronomical high tide, and breaking wave setup.</li><li>Fast-moving storms may not reach full steady-state setup across very wide shelves.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "U\u00b2 \u00b7 L / h", "brandSub": "Storm Surge", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-water-climate",
   "theme": "Water, earth & climate",
-  "title": "Water, Earth & Climate Studies (103)",
-  "count": 103,
+  "title": "Water, Earth & Climate Studies (113)",
+  "count": 113,
   "studies": [
     {
       "num": 113,
@@ -2636,6 +2636,284 @@
         "NL"
       ],
       "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1251,
+      "slug": "twomey-cloud-albedo-aerosol-droplet-brightening",
+      "chunk": 116,
+      "section": "DB",
+      "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+      "title": "Twomey Cloud Brightening: Why Splitting Cloud Water into Smaller Droplets Cools Earth",
+      "question": "If ship exhaust or sea-salt spray splits the exact same cloud water into 8× more droplets, how much brighter does a marine stratocumulus deck become?",
+      "hook": "Holding liquid water path constant at 80 g/m², raising droplet concentration from 50/cm³",
+      "key_stat": "Holding liquid water path constant at 80 g/m², raising droplet concentration from 50/cm³ (pristine ocean) to 400/cm³ (ship track) halves droplet radius (11.7 → 5.9 µm), doubles optical depth (10.3 → 20.5), and lifts cloud albedo from 57% to 73% — reflecting +53 W/m² of extra sunlight!",
+      "blurb": "First aerosol indirect effect (Twomey 1977) calculator linking cloud liquid water path, droplet number concentration, effective radius, optical depth, and two-stream albedo.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "CN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1252,
+      "slug": "storm-surge-barometer-wind-setup-coastal-piling",
+      "chunk": 116,
+      "section": "DB",
+      "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+      "title": "Cyclone Storm Surge Physics: Why Shallow Continental Shelves Turn Wind into 8-Meter Walls",
+      "question": "Why does an identical Category 4 cyclone push barely 1 meter of surge onto a steep volcanic island yet pile an 8-meter deadly wall onto Bangladesh or Louisiana?",
+      "hook": "Central pressure drop lifts the ocean only ~1 cm per hPa (~0.9 m in a 920 hPa cyclone). The",
+      "key_stat": "Central pressure drop lifts the ocean only ~1 cm per hPa (~0.9 m in a 920 hPa cyclone). The lethal surge comes from wind stress piling water across a wide, shallow shelf (Δη ∝ U²·L/h): a 65 m/s cyclone across a 120 km, 20 m-deep Bay of Bengal shelf builds 8.9 m total surge — 90% from wind setup!",
+      "blurb": "1D coastal storm-surge calculator combining inverted-barometer rise with shallow-water wind-stress piling across bathymetric shelf depth and fetch.",
+      "parent": "GlobalFloodBench",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "BD",
+        "US",
+        "PH"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1253,
+      "slug": "rain-on-snow-latent-heat-melt-flood-surge",
+      "chunk": 116,
+      "section": "DB",
+      "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+      "title": "Rain-on-Snow Flood Surges: Why Humid Wind Melts 6× More Snow Than Warm Raindrops",
+      "question": "When a warm atmospheric river rains 100 mm onto mountain snowpack, does the warm rain melt the snow — or does invisible water-vapor condensation trigger the flood?",
+      "hook": "100 mm of 10 °C rain carries barely enough sensible heat to melt 12.5 mm of snow! The real",
+      "key_stat": "100 mm of 10 °C rain carries barely enough sensible heat to melt 12.5 mm of snow! The real flood engine is humid wind condensing vapor onto 0 °C snow (L_v = 2.5 MJ/kg = 7.5× ice fusion heat): in a 12 m/s, 12 °C Pineapple Express storm, turbulent condensation + sensible air heat melt ~73 mm extra snow, turning 100 mm rain into 188 mm runaway runoff!",
+      "blurb": "USACE snowpack energy-balance calculator separating rain sensible heat, turbulent air sensible heat, and vapor-condensation latent heat during rain-on-snow floods.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "CA",
+        "US",
+        "NO",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1254,
+      "slug": "hydraulic-jump-froude-energy-dissipation-stilling",
+      "chunk": 116,
+      "section": "DB",
+      "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+      "title": "Dam Spillway Hydraulic Jumps: How Turbulent Rollers Burn 50+ Megawatts to Save Riverbeds",
+      "question": "When floodwater shoots down a dam spillway at 18 m/s, how does a concrete stilling basin force a hydraulic jump that destroys over half its destructive kinetic energy?",
+      "hook": "At Froude number Fr₁ = 5.75 (1.0 m deep, 18 m/s across a 30 m spillway), a hydraulic jump",
+      "key_stat": "At Froude number Fr₁ = 5.75 (1.0 m deep, 18 m/s across a 30 m spillway), a hydraulic jump abruptly leaps to 7.64 m depth, converting 55% of total head — 50.8 megawatts of continuous power! — into harmless turbulent heat and bubbles inside the concrete basin.",
+      "blurb": "Open-channel Belanger hydraulic-jump calculator computing Froude number, conjugate depth ratio, fractional head loss, and megawatts dissipated in stilling basins.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "CN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1255,
+      "slug": "orographic-rain-shadow-mountain-barrier-depletion",
+      "chunk": 116,
+      "section": "DB",
+      "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+      "title": "Mountain Rain Shadows: Why a 1.5 km Ridge Turns Lush Monsoons into Arid Plateaus",
+      "question": "How much atmospheric water does a mountain barrier wring out as moist ocean air climbs the crest — and why does the leeward side turn hot and bone-dry?",
+      "hook": "When 28 °C, 85% RH monsoon air climbs the 1.5 km Western Ghats, moist-adiabatic cooling",
+      "key_stat": "When 28 °C, 85% RH monsoon air climbs the 1.5 km Western Ghats, moist-adiabatic cooling wrings out ~23% of its vapor and Foehn descent warms the leeward Deccan by +4.9 °C, slashing RH to 48% and cutting rainfall ~45%. Over a 4.5 km Andean or Himalayan wall, >65% of vapor vanishes and leeward basins drop to <10% of windward rain!",
+      "blurb": "Moist-adiabatic lifting and dry-adiabatic Foehn descent calculator predicting crest condensation depletion, leeward warming, and rain-shadow precipitation collapse.",
+      "parent": "DroughtInterpLab",
+      "places": [
+        "IN",
+        "US",
+        "CL",
+        "NP",
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1256,
+      "slug": "hillslope-landslide-pore-pressure-safety-factor",
+      "chunk": 116,
+      "section": "DB",
+      "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+      "title": "Monsoon Landslide Physics: How Rising Pore-Water Pressure Buoyantly Unlocks Mountainsides",
+      "question": "Why can a 32° forested hillside stand rock-solid for decades in dry weather, then liquefy and slide in minutes once monsoon groundwater saturates the soil?",
+      "hook": "Groundwater doesn't 'lubricate' rock — its buoyant pore pressure cuts effective normal",
+      "key_stat": "Groundwater doesn't 'lubricate' rock — its buoyant pore pressure cuts effective normal friction nearly in half (1 − ρ_w/ρ_s ≈ 0.48)! On a 32° soil slope (c' = 5 kPa, φ' = 34°), Factor of Safety drops from 1.37 (dry) to 0.90 at 85% saturation — crossing the 1.0 failure cliff instantly when roots are cleared!",
+      "blurb": "Mohr-Coulomb infinite-slope geotechnical stability calculator quantifying how water-table saturation and root cohesion control landslide Factor of Safety.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "IN",
+        "NP",
+        "JP",
+        "US",
+        "GLOBAL"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1257,
+      "slug": "hailstone-updraft-terminal-velocity-impact-joules",
+      "chunk": 116,
+      "section": "DB",
+      "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+      "title": "Hailstone Impact Physics: Why Doubling Hail Diameter Multiplies Smashing Energy by 16×",
+      "question": "How fierce must a supercell thunderstorm updraft be to keep a 10 cm softball-sized hailstone airborne — and why does it hit the ground with handgun-bullet energy?",
+      "hook": "Because hailstone mass scales as d³ and terminal speed squared scales as d, impact kinetic",
+      "key_stat": "Because hailstone mass scales as d³ and terminal speed squared scales as d, impact kinetic energy explodes as diameter to the FOURTH power (E ∝ d⁴)! A 10 cm hailstone weighs 471 g, demands a 63 m/s (227 km/h) high-altitude updraft, and slams roofs at 41.8 m/s with 412 Joules — 625× harder than a 2 cm marble!",
+      "blurb": "Aerodynamic hailstone terminal-velocity and fourth-power impact-energy calculator linking stone diameter, ice density, supercell updraft altitude, and kinetic joules.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "AU",
+        "EU"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1258,
+      "slug": "irrigation-salt-balance-leaching-fraction-soil-salinity",
+      "chunk": 116,
+      "section": "DB",
+      "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+      "title": "Irrigation Soil Salinization: Why Crops Leave 10 Tonnes of Salt Per Hectare Every Year",
+      "question": "If canal or borewell irrigation water tastes fresh (1.5 dS/m), how does it slowly poison arid farmland — and how much extra drainage water is physically required to flush the salt?",
+      "hook": "Plant roots drink pure H₂O and reject dissolved salts. Irrigating 1,000 mm/yr of moderately",
+      "key_stat": "Plant roots drink pure H₂O and reject dissolved salts. Irrigating 1,000 mm/yr of moderately saline 1.5 dS/m water dumps 11.3 tonnes of salt onto every hectare annually! If poor drainage holds leaching to 5%, root-zone salinity skyrockets to 6.3 dS/m — killing rice and vegetables within seasons!",
+      "blurb": "FAO-29 Rhoades irrigation salt-balance calculator computing required leaching fraction, equilibrium root-zone salinity, applied water depth, and annual salt tonnage per hectare.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "IN",
+        "PK",
+        "AU",
+        "US",
+        "EG"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1259,
+      "slug": "lake-harbor-seiche-merian-standing-wave-period",
+      "chunk": 116,
+      "section": "DB",
+      "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+      "title": "Lake & Harbor Seiches: How Wind Turns Entire 400-km Lakes into Sloshing Bathtubs",
+      "question": "Why does Lake Erie swing up to 4 meters end-to-end every 15 hours after a storm, while a 4-km harbor resonates violently every 11 minutes?",
+      "hook": "Merian's standing-wave law (T = 2L / (n·√(gh))) gives every enclosed basin a natural slosh",
+      "key_stat": "Merian's standing-wave law (T = 2L / (n·√(gh))) gives every enclosed basin a natural slosh period: Lake Geneva rocks every ~63 minutes (154 m deep), whereas shallow 19 m-deep Lake Erie takes ~15.8 hours per full oscillation — allowing a 25 m/s gale to pile nearly 3 meters of water onto Buffalo while draining Toledo dry!",
+      "blurb": "Shallow-water standing-wave calculator (Merian formula) for lake, bay, and harbor seiche periods, wave celerity, and wind-driven end-to-end water tilt.",
+      "parent": "GlobalFloodBench",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CA",
+        "EU",
+        "JP"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1260,
+      "slug": "gutenberg-richter-earthquake-magnitude-return-clock",
+      "chunk": 116,
+      "section": "DB",
+      "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+      "title": "Gutenberg-Richter Earthquake Odds: Why Rare M8 Quakes Release 90% of All Tectonic Energy",
+      "question": "If small M4 tremors happen every week in a seismic zone, do they safely 'bleed off' tectonic stress — or how often does the rare M7.5+ killer still arrive?",
+      "hook": "With Gutenberg-Richter slope b = 1.0, each +1.0 jump in magnitude makes quakes 10× rarer",
+      "key_stat": "With Gutenberg-Richter slope b = 1.0, each +1.0 jump in magnitude makes quakes 10× rarer while unleashing 31.6× more energy! So M4 tremors release barely 3% of the energy of one M5 — and a region with a = 5.5 (California/Himalaya arc) still faces a 79% chance of an M7.0+ quake inside a 50-year building life!",
+      "blurb": "Gutenberg-Richter seismic-hazard frequency calculator linking regional a-value, b-value, Poisson return period, 50-year exceedance probability, and energy-bleedoff myth math.",
+      "parent": "SubsurfaceQuarry",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "IN",
+        "US",
+        "CL"
+      ],
+      "tone": "terra",
       "status": "published",
       "built_at": "2026-12-29",
       "tab_labels": [

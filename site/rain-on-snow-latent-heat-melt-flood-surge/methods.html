@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Rain-on-Snow Flood Surges: Why Humid Wind Melts 6× More Snow Than Warm Raindrops</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1253</div>
+  <h1>How Rain-on-Snow Flood Surges: Why Humid Wind Melts 6× More Snow Than Warm Raindrops is computed</h1>
+  <p class="thesis">Applies USACE snowpack surface energy balance for ripe 0 °C snow combining rainwater sensible heat and bulk-aerodynamic turbulent sensible + latent condensation fluxes.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">M_rain = (c_w·T_a·P)/L_f  |  M_sens = 0.25·U·T_a  |  M_lat = 0.40·U·max(0, e_a − 6.11 hPa)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>U.S. Army Corps of Engineers (1956):</strong> Snow Hydrology: Summary Report of the Snow Investigations.</li><li><strong>Marks, D. et al. (1998), Hydrol. Processes 12:</strong> The sensitivity of snowmelt processes to climate conditions during the 1996 Pacific Northwest flood.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes an isothermal &#x27;ripe&#x27; 0 °C snowpack; cold dry snow absorbs initial rain and refreezes it before releasing flood runoff.</li><li>Omits net longwave radiation under warm cloud cover, which adds ~5–15 mm/day melt.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "L_v / L_f = 7.5\u00d7", "brandSub": "Rain-on-Snow", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

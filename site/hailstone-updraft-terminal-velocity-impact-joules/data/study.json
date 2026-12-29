@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1257,
+    "slug": "hailstone-updraft-terminal-velocity-impact-joules",
+    "title": "Hailstone Impact Physics: Why Doubling Hail Diameter Multiplies Smashing Energy by 16×",
+    "question": "How fierce must a supercell thunderstorm updraft be to keep a 10 cm softball-sized hailstone airborne — and why does it hit the ground with handgun-bullet energy?",
+    "parent": "ScienceLedger",
+    "section": "DB",
+    "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "AU",
+      "EU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Pea hail (1.0 cm)",
+      "diamCm": 1.0,
+      "iceDens": 850,
+      "altKm": 7.0
+    },
+    {
+      "name": "Marble hail (2.0 cm)",
+      "diamCm": 2.0,
+      "iceDens": 900,
+      "altKm": 7.0
+    },
+    {
+      "name": "Golf-ball hail (4.3 cm)",
+      "diamCm": 4.3,
+      "iceDens": 900,
+      "altKm": 7.0
+    },
+    {
+      "name": "Tennis-ball hail (6.5 cm)",
+      "diamCm": 6.5,
+      "iceDens": 900,
+      "altKm": 7.0
+    },
+    {
+      "name": "Softball hail (10.0 cm)",
+      "diamCm": 10.0,
+      "iceDens": 900,
+      "altKm": 7.0
+    },
+    {
+      "name": "Vivian SD record (15 cm)",
+      "diamCm": 15.0,
+      "iceDens": 880,
+      "altKm": 7.0
+    }
+  ]
+}

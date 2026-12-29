@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Hailstone Impact Physics: Why Doubling Hail Diameter Multiplies Smashing Energy by 16×</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1257</div>
+  <h1>How Hailstone Impact Physics: Why Doubling Hail Diameter Multiplies Smashing Energy by 16× is computed</h1>
+  <p class="thesis">Balances gravitational weight against turbulent quadratic drag (C_d = 0.55) at sea-level and exponential-atmosphere storm altitude.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">v_t = √(4·ρ_i·g·d / (3·ρ_a·C_d))  |  E = ½·m·v_t² = (π·ρ_i²·g / (9·ρ_a·C_d)) · d⁴</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Heymsfield, A. &amp; Wright, R. (2014), J. Atmos. Sci. 71:</strong> Graupel and Hail Terminal Velocities.</li><li><strong>Knight, C. A. &amp; Knight, N. C. (2001):</strong> Hailstorms, AMS Meteorological Monographs.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Lumpy, lobed giant hailstones have higher drag (C_d ≈ 0.65–0.8) than smooth spheres, trimming terminal speed by ~10–15%.</li><li>Horizontal storm gusts add vector speed to vertical fall velocity on angled windows and solar panels.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "E_impact \u221d d\u2074", "brandSub": "Supercell Hail", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1258,
+    "slug": "irrigation-salt-balance-leaching-fraction-soil-salinity",
+    "title": "Irrigation Soil Salinization: Why Crops Leave 10 Tonnes of Salt Per Hectare Every Year",
+    "question": "If canal or borewell irrigation water tastes fresh (1.5 dS/m), how does it slowly poison arid farmland — and how much extra drainage water is physically required to flush the salt?",
+    "parent": "IndiaWaterSim",
+    "section": "DB",
+    "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+    "places": [
+      "IN",
+      "PK",
+      "AU",
+      "US",
+      "EG"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Pure canal (0.3 dS/m, 15% LF)",
+      "waterEc": 0.3,
+      "cropMaxEc": 3.0,
+      "etMmYr": 1000,
+      "leachPct": 15
+    },
+    {
+      "name": "Nile/Indus (0.8 dS/m, 15% LF)",
+      "waterEc": 0.8,
+      "cropMaxEc": 3.0,
+      "etMmYr": 1100,
+      "leachPct": 15
+    },
+    {
+      "name": "Brackish borewell (1.5, 15% LF)",
+      "waterEc": 1.5,
+      "cropMaxEc": 3.0,
+      "etMmYr": 1000,
+      "leachPct": 15
+    },
+    {
+      "name": "Clogged drain (1.5, 5% LF)",
+      "waterEc": 1.5,
+      "cropMaxEc": 3.0,
+      "etMmYr": 1000,
+      "leachPct": 5
+    },
+    {
+      "name": "Saline well + wheat (2.5, 10%)",
+      "waterEc": 2.5,
+      "cropMaxEc": 6.0,
+      "etMmYr": 900,
+      "leachPct": 10
+    },
+    {
+      "name": "High-flush barley (3.0, 25% LF)",
+      "waterEc": 3.0,
+      "cropMaxEc": 8.0,
+      "etMmYr": 800,
+      "leachPct": 25
+    }
+  ]
+}

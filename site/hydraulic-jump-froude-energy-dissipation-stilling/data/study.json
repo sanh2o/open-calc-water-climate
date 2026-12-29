@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1254,
+    "slug": "hydraulic-jump-froude-energy-dissipation-stilling",
+    "title": "Dam Spillway Hydraulic Jumps: How Turbulent Rollers Burn 50+ Megawatts to Save Riverbeds",
+    "question": "When floodwater shoots down a dam spillway at 18 m/s, how does a concrete stilling basin force a hydraulic jump that destroys over half its destructive kinetic energy?",
+    "parent": "HydroAuditSeries",
+    "section": "DB",
+    "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "CN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Kitchen sink tap jump",
+      "depth1M": 0.004,
+      "vel1Ms": 0.8,
+      "widthM": 0.15
+    },
+    {
+      "name": "Weak canal undular jump",
+      "depth1M": 0.8,
+      "vel1Ms": 5.0,
+      "widthM": 10
+    },
+    {
+      "name": "Oscillating weir jump",
+      "depth1M": 0.8,
+      "vel1Ms": 9.5,
+      "widthM": 15
+    },
+    {
+      "name": "Steady dam stilling basin",
+      "depth1M": 1.0,
+      "vel1Ms": 18.0,
+      "widthM": 30
+    },
+    {
+      "name": "Strong high-head spillway",
+      "depth1M": 1.2,
+      "vel1Ms": 28.0,
+      "widthM": 40
+    },
+    {
+      "name": "Mega-dam floodgate (Fr>10)",
+      "depth1M": 1.5,
+      "vel1Ms": 40.0,
+      "widthM": 50
+    }
+  ]
+}

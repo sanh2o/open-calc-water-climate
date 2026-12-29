@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1255,
+    "slug": "orographic-rain-shadow-mountain-barrier-depletion",
+    "title": "Mountain Rain Shadows: Why a 1.5 km Ridge Turns Lush Monsoons into Arid Plateaus",
+    "question": "How much atmospheric water does a mountain barrier wring out as moist ocean air climbs the crest — and why does the leeward side turn hot and bone-dry?",
+    "parent": "DroughtInterpLab",
+    "section": "DB",
+    "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+    "places": [
+      "IN",
+      "US",
+      "CL",
+      "NP",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Low coastal hills (0.6 km)",
+      "seaTempC": 25,
+      "rhPct": 80,
+      "ridgeKm": 0.6,
+      "windwardMm": 2000
+    },
+    {
+      "name": "Western Ghats (1.5 km)",
+      "seaTempC": 28,
+      "rhPct": 85,
+      "ridgeKm": 1.5,
+      "windwardMm": 3500
+    },
+    {
+      "name": "Pacific Cascades (2.4 km)",
+      "seaTempC": 14,
+      "rhPct": 85,
+      "ridgeKm": 2.4,
+      "windwardMm": 2500
+    },
+    {
+      "name": "Sierra Nevada (3.4 km)",
+      "seaTempC": 16,
+      "rhPct": 80,
+      "ridgeKm": 3.4,
+      "windwardMm": 1800
+    },
+    {
+      "name": "Patagonian Andes (4.2 km)",
+      "seaTempC": 12,
+      "rhPct": 85,
+      "ridgeKm": 4.2,
+      "windwardMm": 4000
+    },
+    {
+      "name": "Himalaya -> Ladakh (5.2 km)",
+      "seaTempC": 28,
+      "rhPct": 85,
+      "ridgeKm": 5.2,
+      "windwardMm": 3000
+    }
+  ]
+}

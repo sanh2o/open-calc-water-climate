@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1260,
+    "slug": "gutenberg-richter-earthquake-magnitude-return-clock",
+    "title": "Gutenberg-Richter Earthquake Odds: Why Rare M8 Quakes Release 90% of All Tectonic Energy",
+    "question": "If small M4 tremors happen every week in a seismic zone, do they safely 'bleed off' tectonic stress — or how often does the rare M7.5+ killer still arrive?",
+    "parent": "SubsurfaceQuarry",
+    "section": "DB",
+    "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "IN",
+      "US",
+      "CL"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Global Earth M7.0+",
+      "aVal": 7.8,
+      "bVal": 1.0,
+      "mag": 7.0,
+      "windowYr": 50
+    },
+    {
+      "name": "Global Earth M8.5+",
+      "aVal": 7.8,
+      "bVal": 1.0,
+      "mag": 8.5,
+      "windowYr": 50
+    },
+    {
+      "name": "Japan arc M7.5+",
+      "aVal": 6.4,
+      "bVal": 1.0,
+      "mag": 7.5,
+      "windowYr": 50
+    },
+    {
+      "name": "Himalaya/Calif. M7.0+",
+      "aVal": 5.5,
+      "bVal": 1.0,
+      "mag": 7.0,
+      "windowYr": 50
+    },
+    {
+      "name": "Himalaya/Calif. M8.0+",
+      "aVal": 5.5,
+      "bVal": 1.0,
+      "mag": 8.0,
+      "windowYr": 50
+    },
+    {
+      "name": "Stable shield M6.0+",
+      "aVal": 3.8,
+      "bVal": 1.0,
+      "mag": 6.0,
+      "windowYr": 50
+    }
+  ]
+}

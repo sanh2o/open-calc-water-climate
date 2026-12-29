@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1253,
+    "slug": "rain-on-snow-latent-heat-melt-flood-surge",
+    "title": "Rain-on-Snow Flood Surges: Why Humid Wind Melts 6× More Snow Than Warm Raindrops",
+    "question": "When a warm atmospheric river rains 100 mm onto mountain snowpack, does the warm rain melt the snow — or does invisible water-vapor condensation trigger the flood?",
+    "parent": "HydroAuditSeries",
+    "section": "DB",
+    "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+    "places": [
+      "GLOBAL",
+      "CA",
+      "US",
+      "NO",
+      "IN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Calm cold drizzle (3°C)",
+      "rainMmDay": 30,
+      "tempC": 3,
+      "windMs": 2,
+      "rhPct": 85
+    },
+    {
+      "name": "Calm warm rain (10°C)",
+      "rainMmDay": 100,
+      "tempC": 10,
+      "windMs": 1,
+      "rhPct": 90
+    },
+    {
+      "name": "Breezy foothill storm",
+      "rainMmDay": 80,
+      "tempC": 8,
+      "windMs": 6,
+      "rhPct": 92
+    },
+    {
+      "name": "Cascade atmospheric river",
+      "rainMmDay": 100,
+      "tempC": 10,
+      "windMs": 10,
+      "rhPct": 95
+    },
+    {
+      "name": "Extreme Pineapple Express",
+      "rainMmDay": 100,
+      "tempC": 12,
+      "windMs": 12,
+      "rhPct": 98
+    },
+    {
+      "name": "Dry Chinook wind (low RH)",
+      "rainMmDay": 10,
+      "tempC": 12,
+      "windMs": 12,
+      "rhPct": 40
+    }
+  ]
+}

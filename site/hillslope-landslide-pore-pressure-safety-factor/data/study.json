@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "num": 1256,
+    "slug": "hillslope-landslide-pore-pressure-safety-factor",
+    "title": "Monsoon Landslide Physics: How Rising Pore-Water Pressure Buoyantly Unlocks Mountainsides",
+    "question": "Why can a 32° forested hillside stand rock-solid for decades in dry weather, then liquefy and slide in minutes once monsoon groundwater saturates the soil?",
+    "parent": "IndiaEarthAtlas",
+    "section": "DB",
+    "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+    "places": [
+      "IN",
+      "NP",
+      "JP",
+      "US",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Dry 32° forest slope",
+      "slopeDeg": 32,
+      "soilDepthM": 2.0,
+      "satRatio": 0.0,
+      "cohesionKpa": 12,
+      "frictionDeg": 34
+    },
+    {
+      "name": "Wet 32° forest (m=0.85)",
+      "slopeDeg": 32,
+      "soilDepthM": 2.0,
+      "satRatio": 0.85,
+      "cohesionKpa": 12,
+      "frictionDeg": 34
+    },
+    {
+      "name": "Dry cleared 32° slope",
+      "slopeDeg": 32,
+      "soilDepthM": 2.0,
+      "satRatio": 0.0,
+      "cohesionKpa": 5,
+      "frictionDeg": 34
+    },
+    {
+      "name": "Monsoon cleared (m=0.85)",
+      "slopeDeg": 32,
+      "soilDepthM": 2.0,
+      "satRatio": 0.85,
+      "cohesionKpa": 5,
+      "frictionDeg": 34
+    },
+    {
+      "name": "Steep 40° road cut (wet)",
+      "slopeDeg": 40,
+      "soilDepthM": 2.5,
+      "satRatio": 0.7,
+      "cohesionKpa": 4,
+      "frictionDeg": 34
+    },
+    {
+      "name": "Gentle 18° saturated hill",
+      "slopeDeg": 18,
+      "soilDepthM": 2.0,
+      "satRatio": 1.0,
+      "cohesionKpa": 5,
+      "frictionDeg": 34
+    }
+  ]
+}

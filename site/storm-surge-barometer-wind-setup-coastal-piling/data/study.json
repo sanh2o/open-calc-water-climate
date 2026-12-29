@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1252,
+    "slug": "storm-surge-barometer-wind-setup-coastal-piling",
+    "title": "Cyclone Storm Surge Physics: Why Shallow Continental Shelves Turn Wind into 8-Meter Walls",
+    "question": "Why does an identical Category 4 cyclone push barely 1 meter of surge onto a steep volcanic island yet pile an 8-meter deadly wall onto Bangladesh or Louisiana?",
+    "parent": "GlobalFloodBench",
+    "section": "DB",
+    "section_name": "Water, Hydrology, Atmosphere & Earth Physics IV",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "BD",
+      "US",
+      "PH"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Volcanic island (Cat 4)",
+      "pressDropHpa": 80,
+      "windMs": 60,
+      "shelfKm": 5,
+      "depthM": 100
+    },
+    {
+      "name": "Tropical storm (shallow)",
+      "pressDropHpa": 25,
+      "windMs": 28,
+      "shelfKm": 80,
+      "depthM": 20
+    },
+    {
+      "name": "Cat 2 Miami narrow shelf",
+      "pressDropHpa": 45,
+      "windMs": 45,
+      "shelfKm": 20,
+      "depthM": 25
+    },
+    {
+      "name": "Cat 3 Gulf Coast wide",
+      "pressDropHpa": 65,
+      "windMs": 55,
+      "shelfKm": 100,
+      "depthM": 25
+    },
+    {
+      "name": "Cat 4 Louisiana delta",
+      "pressDropHpa": 85,
+      "windMs": 62,
+      "shelfKm": 110,
+      "depthM": 22
+    },
+    {
+      "name": "Supercyclone Bay of Bengal",
+      "pressDropHpa": 90,
+      "windMs": 65,
+      "shelfKm": 120,
+      "depthM": 20
+    }
+  ]
+}
