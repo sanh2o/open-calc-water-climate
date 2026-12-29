@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "num": 1161,
+    "slug": "blackbody-planetary-equilibrium-greenhouse",
+    "title": "Planetary Radiative Equilibrium: Why Bare-Rock Earth Would Freeze at −18°C",
+    "question": "If you strip away Earth's atmosphere while keeping its exact orbit and 30% cloud-ice albedo, what temperature does the Stefan–Boltzmann energy balance dictate?",
+    "parent": "IndiaEarthAtlas",
+    "section": "CS",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Earth today (α=0.30)",
+      "solarWm2": 1361,
+      "albedo": 0.3,
+      "ghLiftC": 33
+    },
+    {
+      "name": "Snowball Earth (α=0.65)",
+      "solarWm2": 1361,
+      "albedo": 0.65,
+      "ghLiftC": 15
+    },
+    {
+      "name": "Ice-free Earth (α=0.18)",
+      "solarWm2": 1361,
+      "albedo": 0.18,
+      "ghLiftC": 35
+    },
+    {
+      "name": "Mars (586 W/m², α=0.25)",
+      "solarWm2": 586,
+      "albedo": 0.25,
+      "ghLiftC": 5
+    },
+    {
+      "name": "Venus (2601 W/m², α=0.76)",
+      "solarWm2": 2601,
+      "albedo": 0.76,
+      "ghLiftC": 505
+    },
+    {
+      "name": "Mercury (9083 W/m², α=0.09)",
+      "solarWm2": 9083,
+      "albedo": 0.09,
+      "ghLiftC": 0
+    }
+  ]
+}

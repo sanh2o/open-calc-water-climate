@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1168,
+    "slug": "milankovitch-axial-tilt-arctic-insolation",
+    "title": "Milankovitch Axial Obliquity: How a 2.4° Earth Wobble Triggers Ice Ages",
+    "question": "Why does a seemingly tiny 2.4° swing in Earth's axial tilt every 41,000 years pack enough punch to melt or build two-kilometer-thick Arctic ice sheets?",
+    "parent": "IndiaEarthAtlas",
+    "section": "CS",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+    "places": [
+      "GLOBAL",
+      "CA",
+      "NO"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Min obliquity (22.1° @ 65°N)",
+      "latDeg": 65,
+      "tiltDeg": 22.1
+    },
+    {
+      "name": "Today (23.44° @ 65°N)",
+      "latDeg": 65,
+      "tiltDeg": 23.44
+    },
+    {
+      "name": "Max obliquity (24.5° @ 65°N)",
+      "latDeg": 65,
+      "tiltDeg": 24.5
+    },
+    {
+      "name": "North Pole today (90°N)",
+      "latDeg": 90,
+      "tiltDeg": 23.44
+    },
+    {
+      "name": "Mars-like high tilt (25.2°)",
+      "latDeg": 65,
+      "tiltDeg": 25.2
+    },
+    {
+      "name": "Zero-tilt planet (0° @ 65°N)",
+      "latDeg": 65,
+      "tiltDeg": 0.1
+    }
+  ]
+}

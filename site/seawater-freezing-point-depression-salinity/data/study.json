@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1165,
+    "slug": "seawater-freezing-point-depression-salinity",
+    "title": "Why Seawater Freezes at −1.9°C — And Why Brine Rejection Drives Deep Currents",
+    "question": "Why does freshwater flip its density maximum at +4°C while salty ocean water keeps getting denser all the way down to freezing?",
+    "parent": "IndiaEarthAtlas",
+    "section": "CS",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+    "places": [
+      "GLOBAL",
+      "NO",
+      "CA"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Freshwater lake (0 PSU)",
+      "salPsu": 0,
+      "depthM": 0
+    },
+    {
+      "name": "Baltic Sea (8 PSU)",
+      "salPsu": 8,
+      "depthM": 0
+    },
+    {
+      "name": "Black Sea (18 PSU)",
+      "salPsu": 18,
+      "depthM": 0
+    },
+    {
+      "name": "Crossover cliff (24.7 PSU)",
+      "salPsu": 24.7,
+      "depthM": 0
+    },
+    {
+      "name": "Open Ocean (35 PSU)",
+      "salPsu": 35,
+      "depthM": 0
+    },
+    {
+      "name": "Ice-shelf base (35, 500m)",
+      "salPsu": 35,
+      "depthM": 500
+    }
+  ]
+}

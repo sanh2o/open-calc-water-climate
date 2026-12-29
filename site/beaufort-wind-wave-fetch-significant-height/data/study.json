@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1164,
+    "slug": "beaufort-wind-wave-fetch-significant-height",
+    "title": "Ocean Wave Fetch Physics: Why a 50 kt Gale Makes 1.5 m Chop on a Lake vs. 9 m Seas",
+    "question": "Why does the exact same 25 m/s gale whip up modest 1.6 m chop on a 10 km bay yet build monstrous 10-meter swells across the North Atlantic?",
+    "parent": "IndiaEarthAtlas",
+    "section": "CS",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+    "places": [
+      "GLOBAL",
+      "NO",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "City lake (10 kt, 5 km)",
+      "windMs": 5.1,
+      "fetchKm": 5
+    },
+    {
+      "name": "Harbor gale (25 m/s, 10 km)",
+      "windMs": 25.0,
+      "fetchKm": 10
+    },
+    {
+      "name": "English Channel (20 m/s, 80 km)",
+      "windMs": 20.0,
+      "fetchKm": 80
+    },
+    {
+      "name": "Arabian Sea monsoon (18 m/s, 600)",
+      "windMs": 18.0,
+      "fetchKm": 600
+    },
+    {
+      "name": "North Atlantic storm (25 m/s, 500)",
+      "windMs": 25.0,
+      "fetchKm": 500
+    },
+    {
+      "name": "Southern Ocean hurricane (32 m/s)",
+      "windMs": 32.0,
+      "fetchKm": 1500
+    }
+  ]
+}

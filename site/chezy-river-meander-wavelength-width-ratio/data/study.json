@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1169,
+    "slug": "chezy-river-meander-wavelength-width-ratio",
+    "title": "Universal River Meander Scaling: Why Creeks & the Amazon Share the Exact Same Shape",
+    "question": "If you look at a satellite photo of a winding river with no scale bar, why is it almost impossible to tell if it is 10 meters wide or 2 kilometers wide?",
+    "parent": "HydroAuditSeries",
+    "section": "CS",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "BR"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Meadow brook (5 m)",
+      "widthM": 5,
+      "sinuosity": 1.4
+    },
+    {
+      "name": "Valley stream (25 m)",
+      "widthM": 25,
+      "sinuosity": 1.6
+    },
+    {
+      "name": "Regional river (120 m)",
+      "widthM": 120,
+      "sinuosity": 1.8
+    },
+    {
+      "name": "Lower Mississippi (900 m)",
+      "widthM": 900,
+      "sinuosity": 2.0
+    },
+    {
+      "name": "Brahmaputra/Ganga (1,500 m)",
+      "widthM": 1500,
+      "sinuosity": 1.5
+    },
+    {
+      "name": "Amazon trunk (3,000 m)",
+      "widthM": 3000,
+      "sinuosity": 1.7
+    }
+  ]
+}

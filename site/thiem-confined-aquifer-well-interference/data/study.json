@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "num": 1167,
+    "slug": "thiem-confined-aquifer-well-interference",
+    "title": "Borewell Interference (Thiem Equation): When Neighbor Pumps Drain Your Well",
+    "question": "If two neighboring farmers sink borewells just 50 meters apart in the same aquifer, how much extra pumping lift does each neighbor impose on the other?",
+    "parent": "IndiaWaterSim",
+    "section": "CS",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+    "places": [
+      "IN",
+      "US",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "10 m crowded urban bore",
+      "pumpM3d": 400,
+      "transM2d": 150,
+      "radInfM": 500,
+      "distM": 10
+    },
+    {
+      "name": "50 m tight farm spacing",
+      "pumpM3d": 400,
+      "transM2d": 150,
+      "radInfM": 500,
+      "distM": 50
+    },
+    {
+      "name": "150 m recommended gap",
+      "pumpM3d": 400,
+      "transM2d": 150,
+      "radInfM": 500,
+      "distM": 150
+    },
+    {
+      "name": "350 m wide spacing",
+      "pumpM3d": 400,
+      "transM2d": 150,
+      "radInfM": 500,
+      "distM": 350
+    },
+    {
+      "name": "Hard-rock low T=30 (50m)",
+      "pumpM3d": 200,
+      "transM2d": 30,
+      "radInfM": 400,
+      "distM": 50
+    },
+    {
+      "name": "Alluvial rich T=500 (50m)",
+      "pumpM3d": 600,
+      "transM2d": 500,
+      "radInfM": 600,
+      "distM": 50
+    }
+  ]
+}

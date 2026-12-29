@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1166,
+    "slug": "urban-tree-canopy-transpiration-cooling-kw",
+    "title": "Urban Tree Evaporative Cooling: How Many Room ACs Equal One Mature Shade Tree?",
+    "question": "Before even counting shade, how many kilowatts of pure evaporative air-conditioning power does one mature urban tree generate by transpiring 200 liters of water a day?",
+    "parent": "IndiaEarthAtlas",
+    "section": "CS",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Young sapling (15 L/day)",
+      "litersDay": 15,
+      "sunHrs": 10,
+      "canopyM2": 8
+    },
+    {
+      "name": "Concrete-pit tree (40 L/day)",
+      "litersDay": 40,
+      "sunHrs": 10,
+      "canopyM2": 25
+    },
+    {
+      "name": "Healthy neem/oak (150 L/d)",
+      "litersDay": 150,
+      "sunHrs": 10,
+      "canopyM2": 50
+    },
+    {
+      "name": "Mature banyan/plane (300 L)",
+      "litersDay": 300,
+      "sunHrs": 10,
+      "canopyM2": 90
+    },
+    {
+      "name": "Giant park fig (500 L/d)",
+      "litersDay": 500,
+      "sunHrs": 10,
+      "canopyM2": 140
+    },
+    {
+      "name": "100-tree avenue (20,000 L)",
+      "litersDay": 20000,
+      "sunHrs": 10,
+      "canopyM2": 5000
+    }
+  ]
+}

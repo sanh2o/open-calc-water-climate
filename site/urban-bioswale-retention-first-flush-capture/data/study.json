@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "num": 1170,
+    "slug": "urban-bioswale-retention-first-flush-capture",
+    "title": "Urban Bioswale Sizing: How Much Street Area Must Be Sponge to Stop Flash Runoff?",
+    "question": "If you dedicate 6% of a paved parking lot to a 25 cm deep rain garden with sandy loam soil, how much of a 40 mm cloudburst does it capture before overflowing?",
+    "parent": "IndiaWaterSim",
+    "section": "CS",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "NL"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tiny 2% clay strip",
+      "catchM2": 1000,
+      "swalePct": 2,
+      "depthCm": 20,
+      "infilMmHr": 5,
+      "rainMm": 35
+    },
+    {
+      "name": "Standard 6% loam (35mm)",
+      "catchM2": 1000,
+      "swalePct": 6,
+      "depthCm": 25,
+      "infilMmHr": 30,
+      "rainMm": 35
+    },
+    {
+      "name": "10% sponge park (35mm)",
+      "catchM2": 1000,
+      "swalePct": 10,
+      "depthCm": 30,
+      "infilMmHr": 40,
+      "rainMm": 35
+    },
+    {
+      "name": "Cloudburst 80mm (6% loam)",
+      "catchM2": 1000,
+      "swalePct": 6,
+      "depthCm": 25,
+      "infilMmHr": 30,
+      "rainMm": 80
+    },
+    {
+      "name": "Everyday 15mm first-flush",
+      "catchM2": 1000,
+      "swalePct": 6,
+      "depthCm": 25,
+      "infilMmHr": 30,
+      "rainMm": 15
+    },
+    {
+      "name": "Sandy engineered bio-cell",
+      "catchM2": 1000,
+      "swalePct": 8,
+      "depthCm": 30,
+      "infilMmHr": 80,
+      "rainMm": 45
+    }
+  ]
+}

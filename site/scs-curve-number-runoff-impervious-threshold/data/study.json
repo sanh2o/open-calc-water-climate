@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1162,
+    "slug": "scs-curve-number-runoff-impervious-threshold",
+    "title": "SCS Curve Number Runoff: Why Paving a Forest Multiplies Storm Floods 10×",
+    "question": "When a 75 mm rainstorm hits, why does a healthy forest (CN = 55) shed just 5 mm of runoff while a paved downtown (CN = 95) dumps 61 mm into storm drains?",
+    "parent": "GlobalFloodBench",
+    "section": "CS",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "CA"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Healthy forest (CN=55)",
+      "rainMm": 75,
+      "cn": 55
+    },
+    {
+      "name": "Pasture / grassland (CN=68)",
+      "rainMm": 75,
+      "cn": 68
+    },
+    {
+      "name": "Row-crop farm (CN=78)",
+      "rainMm": 75,
+      "cn": 78
+    },
+    {
+      "name": "Suburban homes (CN=85)",
+      "rainMm": 75,
+      "cn": 85
+    },
+    {
+      "name": "Commercial plaza (CN=92)",
+      "rainMm": 75,
+      "cn": 92
+    },
+    {
+      "name": "Paved asphalt (CN=98)",
+      "rainMm": 75,
+      "cn": 98
+    }
+  ]
+}

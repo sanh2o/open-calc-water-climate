@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · The Ocean Revelle Factor: Why Rising CO₂ Weakens the Sea&#x27;s Carbon Sponge</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1163</div>
+  <h1>How The Ocean Revelle Factor: Why Rising CO₂ Weakens the Sea&#x27;s Carbon Sponge is computed</h1>
+  <p class="thesis">Empirical equilibrium fit to global mean surface-ocean carbonate chemistry (Alk ≈ 2300 μmol/kg, T ≈ 18°C) following Revelle &amp; Suess (1957) and Egleston et al. (2010).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">R = (ΔpCO₂ / pCO₂) / (ΔDIC / DIC)  |  pH ≈ 8.18 − 0.81·log₁₀(pCO₂ / 280)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Revelle, R. &amp; Suess, H. (1957), Tellus; Egleston, E. S. et al. (2010), GBC:</strong> Revelle revisited: Buffer factors that quantify the response of ocean chemistry to CO₂.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Represents global mean surface equilibrium; deep-ocean mixing takes centuries to equilibrate.</li><li>Regional temperature and alkalinity variations shift local R by ±2.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Revelle R \u2248 10\u219215", "brandSub": "Ocean CO\u2082 Sink", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

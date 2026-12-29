@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 1163,
+    "slug": "ocean-revelle-factor-co2-acidification-sink",
+    "title": "The Ocean Revelle Factor: Why Rising CO₂ Weakens the Sea's Carbon Sponge",
+    "question": "If the ocean holds 50× more carbon than the atmosphere, why can't it effortlessly absorb 98% of our fossil emissions — and why does its buffering weaken as pH drops?",
+    "parent": "IndiaEarthAtlas",
+    "section": "CS",
+    "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Pre-industrial (280 ppm)",
+      "co2Ppm": 280
+    },
+    {
+      "name": "1960 Keeling (317 ppm)",
+      "co2Ppm": 317
+    },
+    {
+      "name": "Present day (425 ppm)",
+      "co2Ppm": 425
+    },
+    {
+      "name": "2× pre-ind. (560 ppm)",
+      "co2Ppm": 560
+    },
+    {
+      "name": "High pathway (800 ppm)",
+      "co2Ppm": 800
+    },
+    {
+      "name": "Extreme 4× (1120 ppm)",
+      "co2Ppm": 1120
+    }
+  ]
+}

@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-water-climate",
   "theme": "Water, earth & climate",
-  "title": "Water, Earth & Climate Studies (93)",
-  "count": 93,
+  "title": "Water, Earth & Climate Studies (103)",
+  "count": 103,
   "studies": [
     {
       "num": 113,
@@ -2377,6 +2377,267 @@
       "tone": "teal",
       "status": "published",
       "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1161,
+      "slug": "blackbody-planetary-equilibrium-greenhouse",
+      "chunk": 107,
+      "section": "CS",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+      "title": "Planetary Radiative Equilibrium: Why Bare-Rock Earth Would Freeze at −18°C",
+      "question": "If you strip away Earth's atmosphere while keeping its exact orbit and 30% cloud-ice albedo, what temperature does the Stefan–Boltzmann energy balance dictate?",
+      "hook": "Balancing intercepted sunlight S·(1−α)/4 against outgoing blackbody glow σ·T⁴ sets",
+      "key_stat": "Balancing intercepted sunlight S·(1−α)/4 against outgoing blackbody glow σ·T⁴ sets bare-rock Earth to exact 255 K (−18°C)! Natural water vapor & CO₂ add a +33°C greenhouse blanket (to +15°C), while Venus's thick CO₂ turns a −41°C reflective world into a +464°C oven!",
+      "blurb": "Zero-dimensional planetary radiative equilibrium calculator comparing Mercury, Venus, Earth, Mars, and Snowball-Earth albedo states.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1162,
+      "slug": "scs-curve-number-runoff-impervious-threshold",
+      "chunk": 107,
+      "section": "CS",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+      "title": "SCS Curve Number Runoff: Why Paving a Forest Multiplies Storm Floods 10×",
+      "question": "When a 75 mm rainstorm hits, why does a healthy forest (CN = 55) shed just 5 mm of runoff while a paved downtown (CN = 95) dumps 61 mm into storm drains?",
+      "hook": "Under the USDA-NRCS Curve Number model Q = (P − 0.2S)² / (P + 0.8S) with S = 25400/CN −",
+      "key_stat": "Under the USDA-NRCS Curve Number model Q = (P − 0.2S)² / (P + 0.8S) with S = 25400/CN − 254, a forest sponges up the first 41.6 mm before a single drop runs off — whereas a CN = 95 parking lot starts flooding after just 2.7 mm, multiplying storm runoff 12×!",
+      "blurb": "Exact USDA SCS/NRCS Curve Number storm-runoff calculator comparing forests, croplands, suburbs, and paved urban districts.",
+      "parent": "GlobalFloodBench",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "CA"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1163,
+      "slug": "ocean-revelle-factor-co2-acidification-sink",
+      "chunk": 107,
+      "section": "CS",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+      "title": "The Ocean Revelle Factor: Why Rising CO₂ Weakens the Sea's Carbon Sponge",
+      "question": "If the ocean holds 50× more carbon than the atmosphere, why can't it effortlessly absorb 98% of our fossil emissions — and why does its buffering weaken as pH drops?",
+      "hook": "Seawater carbonate buffering creates the Revelle Factor R = (ΔpCO₂/pCO₂) / (ΔDIC/DIC) ≈ 10",
+      "key_stat": "Seawater carbonate buffering creates the Revelle Factor R = (ΔpCO₂/pCO₂) / (ΔDIC/DIC) ≈ 10 today: a 10% jump in air CO₂ raises dissolved ocean carbon by only 1%! As acidification consumes carbonate ions toward 800 ppm, R climbs from ~9 (pre-industrial) toward ~15 — shrinking the ocean's carbon sponge by 40%!",
+      "blurb": "Carbonate-chemistry Revelle buffer calculator showing how rising atmospheric CO₂ depletes ocean uptake efficiency and lowers surface pH.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1164,
+      "slug": "beaufort-wind-wave-fetch-significant-height",
+      "chunk": 107,
+      "section": "CS",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+      "title": "Ocean Wave Fetch Physics: Why a 50 kt Gale Makes 1.5 m Chop on a Lake vs. 9 m Seas",
+      "question": "Why does the exact same 25 m/s gale whip up modest 1.6 m chop on a 10 km bay yet build monstrous 10-meter swells across the North Atlantic?",
+      "hook": "Under JONSWAP fetch-limited wave scaling H_s = 0.0016 · U · √(F/g), open-water distance",
+      "key_stat": "Under JONSWAP fetch-limited wave scaling H_s = 0.0016 · U · √(F/g), open-water distance ('fetch') gates wave growth until Pierson–Moskowitz full saturation H_max = 0.22·U²/g! A 25 m/s gale saturates at 14.0 m — but needs >500 km of open ocean to get there!",
+      "blurb": "JONSWAP & Pierson–Moskowitz significant wave height and peak wave period calculator modeling wind speed and open-water fetch.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "NO",
+        "GB",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1165,
+      "slug": "seawater-freezing-point-depression-salinity",
+      "chunk": 107,
+      "section": "CS",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+      "title": "Why Seawater Freezes at −1.9°C — And Why Brine Rejection Drives Deep Currents",
+      "question": "Why does freshwater flip its density maximum at +4°C while salty ocean water keeps getting denser all the way down to freezing?",
+      "hook": "Above exact 24.7 PSU salinity, the temperature of maximum density drops BELOW the freezing",
+      "key_stat": "Above exact 24.7 PSU salinity, the temperature of maximum density drops BELOW the freezing point! So 35 PSU polar seawater cools until −1.92°C, freezes into fresh sea ice, and rejects ultra-salty dense brine that plunges 4,000 meters to power the Atlantic overturning conveyor!",
+      "blurb": "UNESCO EOS-80 seawater freezing-point and maximum-density crossover calculator pinpointing the 24.7 PSU thermohaline regime flip.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "NO",
+        "CA"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1166,
+      "slug": "urban-tree-canopy-transpiration-cooling-kw",
+      "chunk": 107,
+      "section": "CS",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+      "title": "Urban Tree Evaporative Cooling: How Many Room ACs Equal One Mature Shade Tree?",
+      "question": "Before even counting shade, how many kilowatts of pure evaporative air-conditioning power does one mature urban tree generate by transpiring 200 liters of water a day?",
+      "hook": "Evaporating 1 liter of sap absorbs 2.43 MJ of latent heat! A mature street tree transpiring",
+      "key_stat": "Evaporating 1 liter of sap absorbs 2.43 MJ of latent heat! A mature street tree transpiring 200 L over 10 sunny hours delivers 13.5 kW of continuous latent cooling (~3.8 tons of refrigeration — equal to 3–4 residential split ACs!) PLUS blocking 80% of asphalt solar gain!",
+      "blurb": "Latent heat of vaporization calculator converting daily urban tree transpiration (liters/day) into continuous cooling kilowatts and AC equivalents.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1167,
+      "slug": "thiem-confined-aquifer-well-interference",
+      "chunk": 107,
+      "section": "CS",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+      "title": "Borewell Interference (Thiem Equation): When Neighbor Pumps Drain Your Well",
+      "question": "If two neighboring farmers sink borewells just 50 meters apart in the same aquifer, how much extra pumping lift does each neighbor impose on the other?",
+      "hook": "Thiem's radial drawdown s(r) = [Q / (2π·T)] · ln(R/r) falls only LOGARITHMICALLY with",
+      "key_stat": "Thiem's radial drawdown s(r) = [Q / (2π·T)] · ln(R/r) falls only LOGARITHMICALLY with distance! With radius of influence R = 500 m, a neighbor 50 m away still suffers 33% of the pump's own borewell drawdown — forcing deeper pipes and steeper electric bills across the whole village!",
+      "blurb": "Exact Thiem steady-state radial groundwater drawdown calculator quantifying pumping interference between neighboring borewells.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "IN",
+        "US",
+        "GLOBAL"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1168,
+      "slug": "milankovitch-axial-tilt-arctic-insolation",
+      "chunk": 107,
+      "section": "CS",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+      "title": "Milankovitch Axial Obliquity: How a 2.4° Earth Wobble Triggers Ice Ages",
+      "question": "Why does a seemingly tiny 2.4° swing in Earth's axial tilt every 41,000 years pack enough punch to melt or build two-kilometer-thick Arctic ice sheets?",
+      "hook": "At 65°N (the critical summer ice-sheet latitude), solstice daylight insolation swings by",
+      "key_stat": "At 65°N (the critical summer ice-sheet latitude), solstice daylight insolation swings by +40 W/m² between minimum tilt (22.1° → 472 W/m²) and maximum tilt (24.5° → 512 W/m²) — a massive ~8.5% summer melt jump that decides whether winter snow survives July!",
+      "blurb": "Exact daily-averaged solar insolation calculator at any latitude and axial obliquity illustrating the 41,000-year Milankovitch ice-age pacemaker.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "CA",
+        "NO"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1169,
+      "slug": "chezy-river-meander-wavelength-width-ratio",
+      "chunk": 107,
+      "section": "CS",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+      "title": "Universal River Meander Scaling: Why Creeks & the Amazon Share the Exact Same Shape",
+      "question": "If you look at a satellite photo of a winding river with no scale bar, why is it almost impossible to tell if it is 10 meters wide or 2 kilometers wide?",
+      "hook": "Leopold & Wolman (1960) measured rivers across 5 orders of magnitude and uncovered a",
+      "key_stat": "Leopold & Wolman (1960) measured rivers across 5 orders of magnitude and uncovered a universal self-similar law: meander wavelength λ ≈ 10.9 · W^1.01 and bend radius R_c ≈ 2.4 · W! A 50 m stream loops every 550 m, while the 1,500 m Mississippi loops every 17 km!",
+      "blurb": "Leopold–Wolman fluvial geomorphology calculator predicting meander wavelength, bend radius of curvature, and floodplain belt width from channel width.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "BR"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1170,
+      "slug": "urban-bioswale-retention-first-flush-capture",
+      "chunk": 107,
+      "section": "CS",
+      "section_name": "Hydrology, Ocean Physics, Glaciers & Carbon Budget III",
+      "title": "Urban Bioswale Sizing: How Much Street Area Must Be Sponge to Stop Flash Runoff?",
+      "question": "If you dedicate 6% of a paved parking lot to a 25 cm deep rain garden with sandy loam soil, how much of a 40 mm cloudburst does it capture before overflowing?",
+      "hook": "A bioswale sized at just 6% of a 1,000 m² asphalt lot (60 m², 25 cm ponding + 30 mm/h soil",
+      "key_stat": "A bioswale sized at just 6% of a 1,000 m² asphalt lot (60 m², 25 cm ponding + 30 mm/h soil drainage) holds 16.8 m³ during a 1-hour 40 mm storm — capturing 46.7% of peak runoff and trapping 100% of every everyday <18 mm 'first-flush' pollution shower!",
+      "blurb": "Green-infrastructure bioswale sizing calculator balancing impervious catchment area, swale footprint %, ponding depth, and soil infiltration.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "NL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
       "tab_labels": [
         "Overview",
         "Calculator",
