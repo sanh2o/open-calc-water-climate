@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Ice-Sheet Sea-Level Fingerprints: Why Melting Greenland Drops Sea Level in Iceland &amp; Floods Mumbai</title>
+<meta name="description" content="If Greenland melts enough ice to raise global average sea level by 1 meter, why does sea level actually FALL in Iceland while rising 1.1+ meters in Mumbai and Sydney?">
+<meta property="og:title" content="Ice-Sheet Sea-Level Fingerprints: Why Melting Greenland Drops Sea Level in Iceland &amp; Floods Mumbai">
+<meta property="og:description" content="If Greenland melts enough ice to raise global average sea level by 1 meter, why does sea level actually FALL in Iceland while rising 1.1+ meters in Mumbai and Sydney?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1355 · Water, Climate, Oceans &amp; Earth Systems V · GlobalFloodBench · GLOBAL · IN · US · GB · AU</div>
+  <h1>If Greenland melts enough ice to raise global average sea level by 1 meter, why does sea level actually FALL in Iceland while rising 1.1+ meters in Mumbai and Sydney?</h1>
+  <p class="thesis" id="thesis">An ice sheet weighs trillions of tonnes — enough to pull nearby ocean water toward itself by gravity and press the crust downward. When Greenland melts by 100 cm global mean, Woodward-Mitrovica self-gravitation drops sea level −141 cm in Iceland (8° away), leaves Scotland (~19°) nearly flat (+5 cm), and piles +111 cm onto Mumbai (80°) and +124 cm onto Sydney (150°)!</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Local sea-level change (cm) per 100 cm global-mean Greenland melt across cities</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Oceans do not fill like a bathtub: losing Greenland&#x27;s gravitational tug empties water away from the North Atlantic and heaps it into the tropics and Southern Hemisphere.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Distance, fingerprint multiplier, local sea-level change &amp; excess over mean across 6 regions</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>The exact same physics works in reverse for Antarctica: if West Antarctica collapses, Cape Horn and southern Chile actually experience sea-level fall — while New York, London, and Tokyo get hit with +25% excess flooding!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style="margin:0;padding-left:18px"><li><strong>Not a bathtub:</strong> ice sheets attract seawater gravitationally; melting them releases that bulge toward the opposite hemisphere.</li><li><strong>Double jeopardy in the tropics:</strong> equatorial coasts sit >60° from both Greenland and Antarctica, amplifying melt from both poles.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { compute } from './js/model.js';
+renderChrome({"brandMain": "\u22121.4\u00d7 \u2192 +1.24\u00d7", "brandSub": "Gravity Sea Level", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.scenarios.map((sc) => ({ ...sc, ...compute(sc) }));
+function fmtVal(v, kind) {
+  if (typeof v === 'string') return v;
+  if (v == null || !isFinite(v)) return '—';
+  if (kind === 'pct0') return (v * 100).toFixed(0) + '%';
+  if (kind === 'pct1') return (v * 100).toFixed(1) + '%';
+  if (kind === 'pct2') return (v * 100).toFixed(2) + '%';
+  if (kind === 'pct3') return (v * 100).toFixed(3) + '%';
+  if (kind === 'n0') return fmt.n(v, 0);
+  if (kind === 'n1') return fmt.n(v, 1);
+  if (kind === 'n2') return fmt.n(v, 2);
+  if (kind === 'n3') return fmt.n(v, 3);
+  if (kind === 'n4') return fmt.n(v, 4);
+  if (kind === 'usd') return fmt.usd(v, 0);
+  return String(v);
+}
+const kpiCfg = [{"idx": 0, "key": "localSlCm", "label": "Iceland (8\u00b0 away)", "fmt": "n0", "suffix": " cm", "cls": "good"}, {"idx": 1, "key": "localSlCm", "label": "Scotland (19\u00b0 away)", "fmt": "n0", "suffix": " cm", "cls": ""}, {"idx": 3, "key": "localSlCm", "label": "Mumbai (80\u00b0 away)", "fmt": "n0", "suffix": " cm", "cls": "bad"}, {"idx": 5, "key": "localSlCm", "label": "Sydney (150\u00b0 away)", "fmt": "n0", "suffix": " cm", "cls": "bad"}];
+document.getElementById('kpis').innerHTML = kpiCfg.map((k) => {
+  const r = rows[k.idx];
+  const val = fmtVal(r[k.key], k.fmt) + (k.suffix || '');
+  return `<div class="kpi ${k.cls || ''}"><b>${val}</b><span>${k.label}</span></div>`;
+}).join('');
+const chartKey = "localSlCm";
+const chartFmt = "n0";
+const chartSuffix = " cm";
+const vals = rows.map((r) => Number(r[chartKey]) || 0);
+const loV = Math.min(0, ...vals);
+const hiV = Math.max(1e-6, ...vals) * 1.15;
+const W = 680, H = 230, sy = scale(loV, hiV, 184, 26), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 42, y1: y0, x2: W - 18, y2: y0, stroke: COL.line2 }, g);
+const stepX = (W - 76) / rows.length;
+const barW = Math.min(54, stepX * 0.56);
+rows.forEach((r, i) => {
+  const v = Number(r[chartKey]) || 0;
+  const x = 48 + i * stepX + (stepX - barW) / 2;
+  const top = v >= 0 ? sy(v) : y0;
+  const h = Math.max(3, Math.abs(sy(v) - y0));
+  const fill = v < 0 ? COL.terra : (i === rows.length - 1 ? COL.ochre : COL.teal);
+  svg('rect', { x, y: top, width: barW, height: h, rx: 3, fill }, g);
+  const shortLbl = r.name.length > 14 ? r.name.slice(0, 13) + '…' : r.name;
+  text(g, x + barW / 2, 206, shortLbl, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + barW / 2, v >= 0 ? top - 5 : top + h + 12, fmtVal(v, chartFmt) + chartSuffix, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+const cols = [["Coastal Region", "name", "str", false, ""], ["Angle \u03b8", "distDeg", "n0", true, "\u00b0"], ["Distance", "distKm", "n0", true, " km"], ["Factor", "fingerprint", "n2", true, "\u00d7"], ["Local \u0394SL", "localSlCm", "n0", true, " cm"], ["vs Mean", "excessPct", "pct0", true, ""]];
+document.getElementById('tbl').innerHTML = '<thead><tr>' + cols.map(([h, , , isN]) => `<th${isN ? ' class="n"' : ''}>${h}</th>`).join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + cols.map(([, key, kind, isN, suf]) => `<td${isN ? ' class="n"' : ''}>${fmtVal(r[key], kind)}${suf || ''}</td>`).join('') + '</tr>').join('') + '</tbody>';
+</script>
+</body></html>

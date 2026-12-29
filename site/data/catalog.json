@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-water-climate",
   "theme": "Water, earth & climate",
-  "title": "Water, Earth & Climate Studies (113)",
-  "count": 113,
+  "title": "Water, Earth & Climate Studies (123)",
+  "count": 123,
   "studies": [
     {
       "num": 113,
@@ -2912,6 +2912,286 @@
         "IN",
         "US",
         "CL"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1351,
+      "slug": "peatland-water-table-drainage-co2-flux",
+      "chunk": 126,
+      "section": "DL",
+      "section_name": "Water, Climate, Oceans & Earth Systems V",
+      "title": "Drained Peatland Carbon Flux: Why Lowering Water 80 cm Turns Swamp Soil into a Coal Seam",
+      "question": "When drainage canals drop a tropical peat swamp's water table by 80 cm for agriculture, how much buried carbon oxidizes into the sky every year?",
+      "hook": "Intact waterlogged peat locks carbon away for millennia, but oxygen rushes in the moment",
+      "key_stat": "Intact waterlogged peat locks carbon away for millennia, but oxygen rushes in the moment canals drain it. At 9.1 t CO₂/ha/yr per 10 cm of drawdown (Hooijer / Evans et al.), draining tropical peat to 80 cm emits 72.8 t CO₂/ha/yr — equal to 15.8 passenger cars per single hectare — while sinking the ground 7.2 cm/yr!",
+      "blurb": "Peatland water-table drainage calculator quantifying annual CO₂ oxidation flux, passenger-car equivalents per hectare, and irreversible peat subsidence.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "ID",
+        "GB",
+        "NL",
+        "CA"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1352,
+      "slug": "budyko-aridity-index-runoff-collapse-curve",
+      "chunk": 126,
+      "section": "DL",
+      "section_name": "Water, Climate, Oceans & Earth Systems V",
+      "title": "Budyko Aridity Cliff: Why a 30% Drop in Rainfall Can Dry Up 70% of a River",
+      "question": "If a semi-arid river basin loses 30% of its rainfall while warming lifts evaporative demand, why does river streamflow collapse far faster than the rain?",
+      "hook": "Under the Budyko-Fu water-energy balance (ω = 2.6), a humid watershed (P = 1,600 mm, PET =",
+      "key_stat": "Under the Budyko-Fu water-energy balance (ω = 2.6), a humid watershed (P = 1,600 mm, PET = 800 mm, φ = 0.50) turns 56% of rain into river flow (897 mm). Shift to a warming semi-arid basin (P = 600 mm, PET = 1,200 mm, φ = 2.0) and evaporation grabs 88% of rain — collapsing runoff by 92% down to just 73 mm!",
+      "blurb": "Budyko-Fu hydroclimatic water-balance calculator linking annual rainfall, potential evapotranspiration, catchment parameter ω, actual evaporation, and river runoff ratio.",
+      "parent": "DroughtInterpLab",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "AU",
+        "US",
+        "ZA"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1353,
+      "slug": "ocean-carbonate-compensation-depth-dissolution",
+      "chunk": 126,
+      "section": "DL",
+      "section_name": "Water, Climate, Oceans & Earth Systems V",
+      "title": "Ocean Carbonate Compensation Depth: Why Abyssal Plains Turn from White Chalk to Red Clay",
+      "question": "Why are shallow mid-ocean ridges blanketed in white plankton chalk while seafloor deeper than 4–5 km is bare rusty clay — and how high does acidification lift that snowline?",
+      "hook": "Crushing deep-sea pressure and respired CO₂ make cold abyssal water corrosive to calcium",
+      "key_stat": "Crushing deep-sea pressure and respired CO₂ make cold abyssal water corrosive to calcium carbonate shells. In the North Atlantic (Ω₀ = 4.2, H = 2.2 km), calcite turns undersaturated (Ω < 1) at 3.16 km and dissolves completely by the 4.82 km CCD; in CO₂-rich North Pacific water (Ω₀ = 3.8, H = 1.9 km), the snowline shoals to 3.98 km — and ocean acidification (Ω₀ = 2.4) lifts it to 3.10 km!",
+      "blurb": "Abyssal carbonate chemistry calculator modeling depth decay of calcite saturation state Ω, saturation horizon, dissolution kinetics, and Carbonate Compensation Depth (CCD).",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP",
+        "AU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1354,
+      "slug": "brunt-vaisala-buoyancy-oscillation-lee-waves",
+      "chunk": 126,
+      "section": "DL",
+      "section_name": "Water, Climate, Oceans & Earth Systems V",
+      "title": "Brunt-Väisälä Buoyancy Waves: Why Air Bounces Over Mountains in 10-Minute Ripples",
+      "question": "When wind blows over a mountain ridge, why do UFO-like lenticular clouds line up every 10–15 km downwind — and how fast does displaced air bob up and down?",
+      "hook": "A stably stratified atmosphere acts like an invisible spring. In the standard troposphere",
+      "key_stat": "A stably stratified atmosphere acts like an invisible spring. In the standard troposphere (6.5 °C/km lapse, 270 K), the Brunt-Väisälä buoyancy frequency is 0.011 rad/s — a 9.6-minute vertical bounce period! Blow 20 m/s wind across the Sierra or Himalayas and Scorer's wavelength locks stationary mountain lee waves every 11.5 km downwind!",
+      "blurb": "Atmospheric stability calculator computing Brunt-Väisälä buoyancy frequency N, oscillation period, and stationary mountain lee-wave spacing from lapse rate and wind speed.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "NZ",
+        "NP",
+        "CL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1355,
+      "slug": "ice-sheet-gravity-sea-level-fingerprint",
+      "chunk": 126,
+      "section": "DL",
+      "section_name": "Water, Climate, Oceans & Earth Systems V",
+      "title": "Ice-Sheet Sea-Level Fingerprints: Why Melting Greenland Drops Sea Level in Iceland & Floods Mumbai",
+      "question": "If Greenland melts enough ice to raise global average sea level by 1 meter, why does sea level actually FALL in Iceland while rising 1.1+ meters in Mumbai and Sydney?",
+      "hook": "An ice sheet weighs trillions of tonnes — enough to pull nearby ocean water toward itself",
+      "key_stat": "An ice sheet weighs trillions of tonnes — enough to pull nearby ocean water toward itself by gravity and press the crust downward. When Greenland melts by 100 cm global mean, Woodward-Mitrovica self-gravitation drops sea level −141 cm in Iceland (8° away), leaves Scotland (~19°) nearly flat (+5 cm), and piles +111 cm onto Mumbai (80°) and +124 cm onto Sydney (150°)!",
+      "blurb": "Spherical-Earth gravitational & elastic sea-level fingerprint calculator showing why melting polar ice sheets produce opposite sea-level changes near vs. far from the ice.",
+      "parent": "GlobalFloodBench",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "GB",
+        "AU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1356,
+      "slug": "river-delta-avulsion-superelevation-clock",
+      "chunk": 126,
+      "section": "DL",
+      "section_name": "Water, Climate, Oceans & Earth Systems V",
+      "title": "River Avulsion Clocks: Why Silt-Choked Rivers Violently Jump Course Every Few Generations",
+      "question": "Why did China's Yellow River suddenly leap 500 km in 1855 and Bihar's Kosi jump 120 km in 2008 — while the Rhine waits millennia between course switches?",
+      "hook": "When a river drops silt on its own bed faster than the surrounding floodplain rises, it",
+      "key_stat": "When a river drops silt on its own bed faster than the surrounding floodplain rises, it builds a precarious perched ridge. By Mohrig's superelevation law (T_A = β·H / v_A), once the bed rises ~0.9× its own channel depth H above the valley, a flood levee breach triggers total avulsion: ~72 years for the Yellow River (H = 4 m, 50 mm/yr silt) and ~74 years for the Kosi vs. 1,167 years for the deeper Mississippi!",
+      "blurb": "Geomorphic river-avulsion clock linking channel depth, vertical bed aggradation rate, critical superelevation ratio, recurrence interval, and 100-year jump risk.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "CN",
+        "IN",
+        "US",
+        "NL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1357,
+      "slug": "sverdrup-ocean-gyre-wind-curl-transport",
+      "chunk": 126,
+      "section": "DL",
+      "section_name": "Water, Climate, Oceans & Earth Systems V",
+      "title": "Sverdrup Ocean Gyres: How Trade Winds Build a Gulf Stream 120× Bigger Than the Amazon",
+      "question": "How does a gentle ocean breeze exerting barely 0.18 N/m² of drag power a Gulf Stream or Kuroshio Current carrying 25–50 million cubic meters of water every second?",
+      "hook": "Harald Sverdrup (1947) proved that Earth's latitude-varying Coriolis parameter β funnels",
+      "key_stat": "Harald Sverdrup (1947) proved that Earth's latitude-varying Coriolis parameter β funnels wind-stress curl across an entire ocean basin into a ferocious western boundary current: across the 5,500 km North Atlantic at 30°N, Δτ = 0.18 N/m² drives 24.4 Sverdrups (116× the Amazon River!), while the twice-as-wide North Pacific Kuroshio reaches 47.0 Sv (224× the Amazon)!",
+      "blurb": "Physical oceanography Sverdrup-balance calculator computing planetary β, wind-stress curl, basin-integrated gyre volume transport (Sverdrups), and Amazon-River equivalents.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP",
+        "GB",
+        "AU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1358,
+      "slug": "earthquake-soil-liquefaction-csr-threshold",
+      "chunk": 126,
+      "section": "DL",
+      "section_name": "Water, Climate, Oceans & Earth Systems V",
+      "title": "Seismic Soil Liquefaction: When Shaking Turns Reclaimed Sand into Quicksand",
+      "question": "Why did apartment blocks tip over intact during the 1964 Niigata, 2001 Bhuj, and 2011 Christchurch earthquakes while identical buildings on dense sand stood upright?",
+      "hook": "When earthquake shaking hits loose, waterlogged sand faster than pore water can drain",
+      "key_stat": "When earthquake shaking hits loose, waterlogged sand faster than pore water can drain, water pressure surges until sand grains lose contact and behave like heavy liquid! By the Seed-Idriss NCEER criterion, a 0.25g quake hits loose coastal fill (SPT N₁,₆₀ = 8, 1 m water table) with CSR = 0.264 vs. resistance CRR = 0.096 (FS = 0.36 — instant liquefaction!), whereas vibro-compacting to N₁,₆₀ = 28 raises FS to 1.40!",
+      "blurb": "Geotechnical Seed-Idriss / NCEER liquefaction calculator computing overburden stress, seismic Cyclic Stress Ratio (CSR), sand Cyclic Resistance Ratio (CRR), and Factor of Safety.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "JP",
+        "US",
+        "NZ"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1359,
+      "slug": "lake-thermal-stratification-turnover-stability",
+      "chunk": 126,
+      "section": "DL",
+      "section_name": "Water, Climate, Oceans & Earth Systems V",
+      "title": "Lake Thermal Stratification: Why Warm Tropical Lakes Lock Tighter Than Cold Ones",
+      "question": "Why does a mere 8 °C temperature gap in a tropical reservoir resist wind mixing almost as fiercely as an 18 °C gap in a northern lake — and how little cooling triggers autumn turnover?",
+      "hook": "Because freshwater density curves quadratically away from its 4 °C maximum (Δρ ∝ (T−4)²)",
+      "key_stat": "Because freshwater density curves quadratically away from its 4 °C maximum (Δρ ∝ (T−4)²), warm water expands far faster per degree than cool water! In a 30 m reservoir, an 8 °C tropical gradient (30 °C over 22 °C) builds 2,350 J/m² of Schmidt stability — nearly matching an 18 °C temperate summer gradient (2,647 J/m²). Cool the surface to 8 °C and stability collapses 97% to 80 J/m², letting one storm overturn the lake!",
+      "blurb": "Limnology two-layer Schmidt stability calculator linking surface and bottom water temperatures, lake depth, density contrast, and wind-mixing work.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "CA",
+        "KE"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1360,
+      "slug": "rock-avalanche-sturzstrom-friction-runout",
+      "chunk": 126,
+      "section": "DL",
+      "section_name": "Water, Climate, Oceans & Earth Systems V",
+      "title": "Sturzstrom Rock Avalanches: Why Giant Landslides Glide 5× Farther Than Friction Allows",
+      "question": "Dry broken rock should stop at a 32° friction slope (μ ≈ 0.62) — so why do catastrophic mountain collapses >10 million m³ roar kilometers across flat valley floors?",
+      "hook": "Small rockfalls obey ordinary Coulomb friction (H/L ≈ 0.62), stopping barely 1 km below a",
+      "key_stat": "Small rockfalls obey ordinary Coulomb friction (H/L ≈ 0.62), stopping barely 1 km below a 600 m cliff. Above 10⁵ m³, Heim's Sturzstrom power law (μ_eff ∝ V^(−0.156)) takes over: the 1881 Elm slide (10M m³, H = 600 m) dropped apparent friction to 0.30 and raced 2.0 km; Canada's 1903 Frank Slide (30M m³) hit μ = 0.25 and 3.1 km; a 2 km³ mega-slide glides 11+ km — nearly 5× past dry friction!",
+      "blurb": "Geomechanical Sturzstrom excess-runout calculator comparing Scheidegger-Heim volume-dependent apparent friction against ordinary dry Coulomb rock friction.",
+      "parent": "SubsurfaceQuarry",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "NP",
+        "CA",
+        "EU"
       ],
       "tone": "terra",
       "status": "published",

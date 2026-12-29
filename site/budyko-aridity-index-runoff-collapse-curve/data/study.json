@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1352,
+    "slug": "budyko-aridity-index-runoff-collapse-curve",
+    "title": "Budyko Aridity Cliff: Why a 30% Drop in Rainfall Can Dry Up 70% of a River",
+    "question": "If a semi-arid river basin loses 30% of its rainfall while warming lifts evaporative demand, why does river streamflow collapse far faster than the rain?",
+    "parent": "DroughtInterpLab",
+    "section": "DL",
+    "section_name": "Water, Climate, Oceans & Earth Systems V",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "AU",
+      "US",
+      "ZA"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Western Ghats humid",
+      "precipMm": 2400,
+      "petMm": 1200,
+      "omega": 2.6
+    },
+    {
+      "name": "Temperate humid basin",
+      "precipMm": 1600,
+      "petMm": 800,
+      "omega": 2.6
+    },
+    {
+      "name": "Balanced watershed (φ=1)",
+      "precipMm": 1000,
+      "petMm": 1000,
+      "omega": 2.6
+    },
+    {
+      "name": "Deccan plateau semi-arid",
+      "precipMm": 750,
+      "petMm": 1350,
+      "omega": 2.6
+    },
+    {
+      "name": "Warming Murray-Darling",
+      "precipMm": 600,
+      "petMm": 1200,
+      "omega": 2.6
+    },
+    {
+      "name": "Arid Colorado headwaters",
+      "precipMm": 400,
+      "petMm": 1400,
+      "omega": 2.6
+    }
+  ]
+}

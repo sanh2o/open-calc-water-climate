@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>River Avulsion Clocks: Why Silt-Choked Rivers Violently Jump Course Every Few Generations</title>
+<meta name="description" content="Why did China&#x27;s Yellow River suddenly leap 500 km in 1855 and Bihar&#x27;s Kosi jump 120 km in 2008 — while the Rhine waits millennia between course switches?">
+<meta property="og:title" content="River Avulsion Clocks: Why Silt-Choked Rivers Violently Jump Course Every Few Generations">
+<meta property="og:description" content="Why did China&#x27;s Yellow River suddenly leap 500 km in 1855 and Bihar&#x27;s Kosi jump 120 km in 2008 — while the Rhine waits millennia between course switches?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1356 · Water, Climate, Oceans &amp; Earth Systems V · HydroAuditSeries · GLOBAL · CN · IN · US · NL</div>
+  <h1>Why did China&#x27;s Yellow River suddenly leap 500 km in 1855 and Bihar&#x27;s Kosi jump 120 km in 2008 — while the Rhine waits millennia between course switches?</h1>
+  <p class="thesis" id="thesis">When a river drops silt on its own bed faster than the surrounding floodplain rises, it builds a precarious perched ridge. By Mohrig&#x27;s superelevation law (T_A = β·H / v_A), once the bed rises ~0.9× its own channel depth H above the valley, a flood levee breach triggers total avulsion: ~72 years for the Yellow River (H = 4 m, 50 mm/yr silt) and ~74 years for the Kosi vs. 1,167 years for the deeper Mississippi!</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Mean river avulsion recurrence timescale (years) across 6 major alluvial rivers</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Heavy Himalayan and Loess Plateau silt loads perch the Yellow and Kosi rivers above their plains in less than a human lifetime.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Channel depth, aggradation rate, critical perch height &amp; avulsion clock across 6 rivers</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Today the Old River Control Structure in Louisiana fights nature&#x27;s avulsion clock 24/7: the Mississippi is already perched above the steeper Atchafalaya Basin, trying to execute its once-per-millennium delta jump that would leave New Orleans and Baton Rouge stranded on a saltwater creek.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style="margin:0;padding-left:18px"><li><strong>The 1-depth rule:</strong> alluvial rivers become unstable once bed siltation lifts water level roughly 0.8–1.0 channel depths above the adjacent plain.</li><li><strong>Levee paradox:</strong> confining silt between embankments accelerates bed aggradation and makes the eventual breach far deadlier.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { compute } from './js/model.js';
+renderChrome({"brandMain": "T_A = \u03b2\u00b7H / v_A", "brandSub": "River Avulsion", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.scenarios.map((sc) => ({ ...sc, ...compute(sc) }));
+function fmtVal(v, kind) {
+  if (typeof v === 'string') return v;
+  if (v == null || !isFinite(v)) return '—';
+  if (kind === 'pct0') return (v * 100).toFixed(0) + '%';
+  if (kind === 'pct1') return (v * 100).toFixed(1) + '%';
+  if (kind === 'pct2') return (v * 100).toFixed(2) + '%';
+  if (kind === 'pct3') return (v * 100).toFixed(3) + '%';
+  if (kind === 'n0') return fmt.n(v, 0);
+  if (kind === 'n1') return fmt.n(v, 1);
+  if (kind === 'n2') return fmt.n(v, 2);
+  if (kind === 'n3') return fmt.n(v, 3);
+  if (kind === 'n4') return fmt.n(v, 4);
+  if (kind === 'usd') return fmt.usd(v, 0);
+  return String(v);
+}
+const kpiCfg = [{"idx": 0, "key": "avulsionYr", "label": "Yellow River clock", "fmt": "n0", "suffix": " yr", "cls": "bad"}, {"idx": 1, "key": "avulsionYr", "label": "Kosi fan clock", "fmt": "n0", "suffix": " yr", "cls": "bad"}, {"idx": 4, "key": "avulsionYr", "label": "Mississippi lobe clock", "fmt": "n0", "suffix": " yr", "cls": "warn"}, {"idx": 5, "key": "avulsionYr", "label": "Rhine-Meuse clock", "fmt": "n0", "suffix": " yr", "cls": "good"}];
+document.getElementById('kpis').innerHTML = kpiCfg.map((k) => {
+  const r = rows[k.idx];
+  const val = fmtVal(r[k.key], k.fmt) + (k.suffix || '');
+  return `<div class="kpi ${k.cls || ''}"><b>${val}</b><span>${k.label}</span></div>`;
+}).join('');
+const chartKey = "avulsionYr";
+const chartFmt = "n0";
+const chartSuffix = " yr";
+const vals = rows.map((r) => Number(r[chartKey]) || 0);
+const loV = Math.min(0, ...vals);
+const hiV = Math.max(1e-6, ...vals) * 1.15;
+const W = 680, H = 230, sy = scale(loV, hiV, 184, 26), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 42, y1: y0, x2: W - 18, y2: y0, stroke: COL.line2 }, g);
+const stepX = (W - 76) / rows.length;
+const barW = Math.min(54, stepX * 0.56);
+rows.forEach((r, i) => {
+  const v = Number(r[chartKey]) || 0;
+  const x = 48 + i * stepX + (stepX - barW) / 2;
+  const top = v >= 0 ? sy(v) : y0;
+  const h = Math.max(3, Math.abs(sy(v) - y0));
+  const fill = v < 0 ? COL.terra : (i === rows.length - 1 ? COL.ochre : COL.teal);
+  svg('rect', { x, y: top, width: barW, height: h, rx: 3, fill }, g);
+  const shortLbl = r.name.length > 14 ? r.name.slice(0, 13) + '…' : r.name;
+  text(g, x + barW / 2, 206, shortLbl, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + barW / 2, v >= 0 ? top - 5 : top + h + 12, fmtVal(v, chartFmt) + chartSuffix, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+const cols = [["River System", "name", "str", false, ""], ["Depth H", "depthM", "n1", true, " m"], ["Silt v_A", "aggradMmYr", "n0", true, " mm/yr"], ["Crit. Rise", "critRiseM", "n1", true, " m"], ["Avulsion T", "avulsionYr", "n0", true, " yr"], ["100-yr Risk", "probCentury", "pct0", true, ""]];
+document.getElementById('tbl').innerHTML = '<thead><tr>' + cols.map(([h, , , isN]) => `<th${isN ? ' class="n"' : ''}>${h}</th>`).join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + cols.map(([, key, kind, isN, suf]) => `<td${isN ? ' class="n"' : ''}>${fmtVal(r[key], kind)}${suf || ''}</td>`).join('') + '</tr>').join('') + '</tbody>';
+</script>
+</body></html>

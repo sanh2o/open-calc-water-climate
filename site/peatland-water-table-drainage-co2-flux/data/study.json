@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1351,
+    "slug": "peatland-water-table-drainage-co2-flux",
+    "title": "Drained Peatland Carbon Flux: Why Lowering Water 80 cm Turns Swamp Soil into a Coal Seam",
+    "question": "When drainage canals drop a tropical peat swamp's water table by 80 cm for agriculture, how much buried carbon oxidizes into the sky every year?",
+    "parent": "IndiaEarthAtlas",
+    "section": "DL",
+    "section_name": "Water, Climate, Oceans & Earth Systems V",
+    "places": [
+      "GLOBAL",
+      "ID",
+      "GB",
+      "NL",
+      "CA"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Intact swamp (0 cm)",
+      "wtDepthCm": 0,
+      "slopeTPer10Cm": 9.1,
+      "areaHa": 100
+    },
+    {
+      "name": "Boreal forestry (40 cm)",
+      "wtDepthCm": 40,
+      "slopeTPer10Cm": 3.4,
+      "areaHa": 100
+    },
+    {
+      "name": "Temperate fen pasture",
+      "wtDepthCm": 50,
+      "slopeTPer10Cm": 5.2,
+      "areaHa": 100
+    },
+    {
+      "name": "Rewetted tropical (20 cm)",
+      "wtDepthCm": 20,
+      "slopeTPer10Cm": 9.1,
+      "areaHa": 100
+    },
+    {
+      "name": "Tropical acacia (60 cm)",
+      "wtDepthCm": 60,
+      "slopeTPer10Cm": 9.1,
+      "areaHa": 100
+    },
+    {
+      "name": "Tropical oil palm (80 cm)",
+      "wtDepthCm": 80,
+      "slopeTPer10Cm": 9.1,
+      "areaHa": 100
+    }
+  ]
+}

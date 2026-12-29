@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Drained Peatland Carbon Flux: Why Lowering Water 80 cm Turns Swamp Soil into a Coal Seam</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1351</div>
+  <h1>How Drained Peatland Carbon Flux: Why Lowering Water 80 cm Turns Swamp Soil into a Coal Seam is computed</h1>
+  <p class="thesis">Applies the empirical linear water-table carbon-flux relationship from Hooijer et al. (2010) and Evans et al. (2021) across boreal, temperate, and tropical peatlands, alongside bulk oxidation subsidence.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">F_CO2 = k · (z_wt / 10 cm)  |  S_sub ≈ 0.09 · z_wt · (k / 9.1)  |  Cars/ha = F_CO2 / 4.6</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Evans, C. D. et al. (2021), Nature 593:</strong> Overriding water table control on managed peatland greenhouse gas emissions.</li><li><strong>Hooijer, A. et al. (2012), Biogeosciences 9:</strong> Subsidence and carbon loss in drained tropical peatlands.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Excludes acute peatland wildfire emissions, which can release decades of drainage flux in a single dry El Niño month.</li><li>Fully flooded peat (0 cm) emits methane (CH₄), partially offsetting CO₂ savings on a 100-year GWP basis.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "9.1 t/ha/10cm", "brandSub": "Peat Drainage", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

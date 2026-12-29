@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1358,
+    "slug": "earthquake-soil-liquefaction-csr-threshold",
+    "title": "Seismic Soil Liquefaction: When Shaking Turns Reclaimed Sand into Quicksand",
+    "question": "Why did apartment blocks tip over intact during the 1964 Niigata, 2001 Bhuj, and 2011 Christchurch earthquakes while identical buildings on dense sand stood upright?",
+    "parent": "IndiaEarthAtlas",
+    "section": "DL",
+    "section_name": "Water, Climate, Oceans & Earth Systems V",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "JP",
+      "US",
+      "NZ"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Reclaimed bay fill (0.25g)",
+      "pgaG": 0.25,
+      "depthM": 6,
+      "waterTableM": 1.0,
+      "n160": 8
+    },
+    {
+      "name": "Bhuj / Ganga silt (0.20g)",
+      "pgaG": 0.2,
+      "depthM": 5,
+      "waterTableM": 1.5,
+      "n160": 10
+    },
+    {
+      "name": "Christchurch suburb (0.30g)",
+      "pgaG": 0.3,
+      "depthM": 6,
+      "waterTableM": 1.5,
+      "n160": 14
+    },
+    {
+      "name": "Moderate quake med-sand",
+      "pgaG": 0.15,
+      "depthM": 6,
+      "waterTableM": 2.0,
+      "n160": 16
+    },
+    {
+      "name": "Deep water table (5 m)",
+      "pgaG": 0.25,
+      "depthM": 6,
+      "waterTableM": 5.0,
+      "n160": 12
+    },
+    {
+      "name": "Compacted dense sand",
+      "pgaG": 0.25,
+      "depthM": 6,
+      "waterTableM": 1.0,
+      "n160": 28
+    }
+  ]
+}

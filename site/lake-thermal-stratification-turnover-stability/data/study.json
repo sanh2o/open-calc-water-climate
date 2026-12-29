@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1359,
+    "slug": "lake-thermal-stratification-turnover-stability",
+    "title": "Lake Thermal Stratification: Why Warm Tropical Lakes Lock Tighter Than Cold Ones",
+    "question": "Why does a mere 8 °C temperature gap in a tropical reservoir resist wind mixing almost as fiercely as an 18 °C gap in a northern lake — and how little cooling triggers autumn turnover?",
+    "parent": "IndiaWaterSim",
+    "section": "DL",
+    "section_name": "Water, Climate, Oceans & Earth Systems V",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "CA",
+      "KE"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Autumn pre-turnover (8°/6°)",
+      "surfTempC": 8,
+      "botTempC": 6,
+      "depthM": 30,
+      "epiFrac": 0.33
+    },
+    {
+      "name": "Shallow summer pond (8m)",
+      "surfTempC": 26,
+      "botTempC": 16,
+      "depthM": 8,
+      "epiFrac": 0.4
+    },
+    {
+      "name": "Spring warming (14°/4°)",
+      "surfTempC": 14,
+      "botTempC": 4,
+      "depthM": 30,
+      "epiFrac": 0.33
+    },
+    {
+      "name": "Tropical reservoir (30°/22°)",
+      "surfTempC": 30,
+      "botTempC": 22,
+      "depthM": 30,
+      "epiFrac": 0.33
+    },
+    {
+      "name": "Temperate summer (24°/6°)",
+      "surfTempC": 24,
+      "botTempC": 6,
+      "depthM": 30,
+      "epiFrac": 0.33
+    },
+    {
+      "name": "Deep tropical lake (28°/24°)",
+      "surfTempC": 28,
+      "botTempC": 24,
+      "depthM": 80,
+      "epiFrac": 0.3
+    }
+  ]
+}

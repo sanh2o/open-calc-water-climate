@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Sverdrup Ocean Gyres: How Trade Winds Build a Gulf Stream 120× Bigger Than the Amazon</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1357</div>
+  <h1>How Sverdrup Ocean Gyres: How Trade Winds Build a Gulf Stream 120× Bigger Than the Amazon is computed</h1>
+  <p class="thesis">Evaluates Sverdrup&#x27;s (1947) linear vorticity balance β·V = (1/ρ)·curl(τ) integrated zonally across an ocean basin of width L_x using planetary β = 2Ω·cos(φ)/R_E.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">β = (2Ω·cos φ) / R_E  |  T_Sv = (Δτ / L_y) · L_x / (ρ_w · β · 10⁶)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Sverdrup, H. U. (1947), PNAS 33:</strong> Wind-Driven Currents in a Baroclinic Ocean; with Application to the Equatorial Currents of the Eastern Pacific.</li><li><strong>Vallis, G. K. (2017):</strong> Atmospheric and Oceanic Fluid Dynamics, 2nd ed., Cambridge Univ. Press.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Pure wind-driven Sverdrup interior ignores thermohaline overturning (AMOC adds ~15 Sv to the Gulf Stream) and deep inertial recirculation gyres.</li><li>Real wind stress curl varies sinusoidally with latitude rather than uniformly across L_y.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "V = curl(\u03c4) / \u03c1\u03b2", "brandSub": "Sverdrup Gyre", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

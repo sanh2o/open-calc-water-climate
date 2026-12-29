@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Drained Peatland Carbon Flux: Why Lowering Water 80 cm Turns Swamp Soil into a Coal Seam</title>
+<meta name="description" content="When drainage canals drop a tropical peat swamp&#x27;s water table by 80 cm for agriculture, how much buried carbon oxidizes into the sky every year?">
+<meta property="og:title" content="Drained Peatland Carbon Flux: Why Lowering Water 80 cm Turns Swamp Soil into a Coal Seam">
+<meta property="og:description" content="When drainage canals drop a tropical peat swamp&#x27;s water table by 80 cm for agriculture, how much buried carbon oxidizes into the sky every year?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1351 · Water, Climate, Oceans &amp; Earth Systems V · IndiaEarthAtlas · GLOBAL · ID · GB · NL · CA</div>
+  <h1>When drainage canals drop a tropical peat swamp&#x27;s water table by 80 cm for agriculture, how much buried carbon oxidizes into the sky every year?</h1>
+  <p class="thesis" id="thesis">Intact waterlogged peat locks carbon away for millennia, but oxygen rushes in the moment canals drain it. At 9.1 t CO₂/ha/yr per 10 cm of drawdown (Hooijer / Evans et al.), draining tropical peat to 80 cm emits 72.8 t CO₂/ha/yr — equal to 15.8 passenger cars per single hectare — while sinking the ground 7.2 cm/yr!</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Annual peat oxidation CO₂ flux (t CO₂/ha/yr) across drainage regimes</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Because microbial oxidation is oxygen-limited, every 10 cm drop in the water table exposes a fresh aerobic slice of ancient peat.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Water-table depth, CO₂ flux, subsidence, and car equivalents across 6 peatlands</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Drained Dutch polders and Indonesian peat plantations face a self-reinforcing trap: lowering canals oxidizes the peat, sinking the land below river level — which forces even deeper pumping, until the entire peat dome vanishes down to flood-prone clay.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style="margin:0;padding-left:18px"><li><strong>Linear water-table lever:</strong> every 10 cm of canal drawdown adds ~9 t CO₂/ha/yr in tropical peat and ~3.4–5.2 t CO₂/ha/yr in northern peat.</li><li><strong>Keep it wet:</strong> raising water tables back within 20 cm of the surface stops most oxidation while keeping methane rise modest.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { compute } from './js/model.js';
+renderChrome({"brandMain": "9.1 t/ha/10cm", "brandSub": "Peat Drainage", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.scenarios.map((sc) => ({ ...sc, ...compute(sc) }));
+function fmtVal(v, kind) {
+  if (typeof v === 'string') return v;
+  if (v == null || !isFinite(v)) return '—';
+  if (kind === 'pct0') return (v * 100).toFixed(0) + '%';
+  if (kind === 'pct1') return (v * 100).toFixed(1) + '%';
+  if (kind === 'pct2') return (v * 100).toFixed(2) + '%';
+  if (kind === 'pct3') return (v * 100).toFixed(3) + '%';
+  if (kind === 'n0') return fmt.n(v, 0);
+  if (kind === 'n1') return fmt.n(v, 1);
+  if (kind === 'n2') return fmt.n(v, 2);
+  if (kind === 'n3') return fmt.n(v, 3);
+  if (kind === 'n4') return fmt.n(v, 4);
+  if (kind === 'usd') return fmt.usd(v, 0);
+  return String(v);
+}
+const kpiCfg = [{"idx": 5, "key": "co2PerHaYr", "label": "Tropical 80 cm flux", "fmt": "n1", "suffix": " t/ha", "cls": "bad"}, {"idx": 5, "key": "subsidenceCmYr", "label": "Annual land sinking", "fmt": "n1", "suffix": " cm/yr", "cls": "bad"}, {"idx": 3, "key": "co2PerHaYr", "label": "Rewetted 20 cm flux", "fmt": "n1", "suffix": " t/ha", "cls": "good"}, {"idx": 5, "key": "carsEquivPerHa", "label": "Cars equiv. per ha", "fmt": "n1", "suffix": "", "cls": "warn"}];
+document.getElementById('kpis').innerHTML = kpiCfg.map((k) => {
+  const r = rows[k.idx];
+  const val = fmtVal(r[k.key], k.fmt) + (k.suffix || '');
+  return `<div class="kpi ${k.cls || ''}"><b>${val}</b><span>${k.label}</span></div>`;
+}).join('');
+const chartKey = "co2PerHaYr";
+const chartFmt = "n1";
+const chartSuffix = " t/ha";
+const vals = rows.map((r) => Number(r[chartKey]) || 0);
+const loV = Math.min(0, ...vals);
+const hiV = Math.max(1e-6, ...vals) * 1.15;
+const W = 680, H = 230, sy = scale(loV, hiV, 184, 26), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 42, y1: y0, x2: W - 18, y2: y0, stroke: COL.line2 }, g);
+const stepX = (W - 76) / rows.length;
+const barW = Math.min(54, stepX * 0.56);
+rows.forEach((r, i) => {
+  const v = Number(r[chartKey]) || 0;
+  const x = 48 + i * stepX + (stepX - barW) / 2;
+  const top = v >= 0 ? sy(v) : y0;
+  const h = Math.max(3, Math.abs(sy(v) - y0));
+  const fill = v < 0 ? COL.terra : (i === rows.length - 1 ? COL.ochre : COL.teal);
+  svg('rect', { x, y: top, width: barW, height: h, rx: 3, fill }, g);
+  const shortLbl = r.name.length > 14 ? r.name.slice(0, 13) + '…' : r.name;
+  text(g, x + barW / 2, 206, shortLbl, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + barW / 2, v >= 0 ? top - 5 : top + h + 12, fmtVal(v, chartFmt) + chartSuffix, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+const cols = [["Peatland Regime", "name", "str", false, ""], ["WT Depth", "wtDepthCm", "n0", true, " cm"], ["Slope", "slopeTPer10Cm", "n1", true, " t/10cm"], ["CO\u2082/ha/yr", "co2PerHaYr", "n1", true, " t"], ["Subsidence", "subsidenceCmYr", "n1", true, " cm/yr"], ["Cars/ha", "carsEquivPerHa", "n1", true, ""]];
+document.getElementById('tbl').innerHTML = '<thead><tr>' + cols.map(([h, , , isN]) => `<th${isN ? ' class="n"' : ''}>${h}</th>`).join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + cols.map(([, key, kind, isN, suf]) => `<td${isN ? ' class="n"' : ''}>${fmtVal(r[key], kind)}${suf || ''}</td>`).join('') + '</tr>').join('') + '</tbody>';
+</script>
+</body></html>

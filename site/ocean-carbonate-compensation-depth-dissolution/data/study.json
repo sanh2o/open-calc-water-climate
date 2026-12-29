@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1353,
+    "slug": "ocean-carbonate-compensation-depth-dissolution",
+    "title": "Ocean Carbonate Compensation Depth: Why Abyssal Plains Turn from White Chalk to Red Clay",
+    "question": "Why are shallow mid-ocean ridges blanketed in white plankton chalk while seafloor deeper than 4–5 km is bare rusty clay — and how high does acidification lift that snowline?",
+    "parent": "ScienceLedger",
+    "section": "DL",
+    "section_name": "Water, Climate, Oceans & Earth Systems V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "AU",
+      "IN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Mid-Atlantic Ridge (2.5km)",
+      "depthKm": 2.5,
+      "surfaceOmega": 4.2,
+      "scaleDepthKm": 2.2
+    },
+    {
+      "name": "Atlantic abyssal (4.5km)",
+      "depthKm": 4.5,
+      "surfaceOmega": 4.2,
+      "scaleDepthKm": 2.2
+    },
+    {
+      "name": "Pacific ridge (2.2km)",
+      "depthKm": 2.2,
+      "surfaceOmega": 3.8,
+      "scaleDepthKm": 1.9
+    },
+    {
+      "name": "Pacific abyssal (4.5km)",
+      "depthKm": 4.5,
+      "surfaceOmega": 3.8,
+      "scaleDepthKm": 1.9
+    },
+    {
+      "name": "Pre-industrial Pacific",
+      "depthKm": 4.0,
+      "surfaceOmega": 4.6,
+      "scaleDepthKm": 1.9
+    },
+    {
+      "name": "Acidified 2100 Pacific",
+      "depthKm": 4.0,
+      "surfaceOmega": 2.4,
+      "scaleDepthKm": 1.9
+    }
+  ]
+}

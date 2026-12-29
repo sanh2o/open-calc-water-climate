@@ -1,0 +1,7 @@
+name,depthM,aggradMmYr,critBeta,critRiseM,avulsionYr,probCentury,risePerCenturyM
+"Yellow River (historic)",4,50,0.9,3.6,72,0.7506477912227038,5
+"Kosi River fan (Bihar)",3.5,40,0.85,2.975,74.375,0.7393398467961243,4
+"Po River embanked",6,15,0.9,5.4,360,0.24253487160303355,1.5
+"Indus alluvial plain",8,12,0.95,7.6,633.3333333333334,0.14606033437646482,1.2
+"Lower Mississippi delta",14,12,1,14,1166.6666666666667,0.08214356154310742,1.2
+"Rhine-Meuse delta",6,3,1,6,2000,0.048770575499285984,0.3

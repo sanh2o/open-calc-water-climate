@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Budyko Aridity Cliff: Why a 30% Drop in Rainfall Can Dry Up 70% of a River</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1352</div>
+  <h1>How Budyko Aridity Cliff: Why a 30% Drop in Rainfall Can Dry Up 70% of a River is computed</h1>
+  <p class="thesis">Applies Budyko&#x27;s (1974) coupled water-energy balance in Fu&#x27;s (1981) analytical form ET/P = 1 + φ − (1 + φ^ω)^(1/ω) where φ = PET/P and ω ≈ 2.6 represents global-average watershed properties.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">φ = PET / P  |  ET / P = 1 + φ − (1 + φ^ω)^(1/ω)  |  Q = P · (1 − ET / P)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Budyko, M. I. (1974):</strong> Climate and Life, Academic Press.</li><li><strong>Fu, B. P. (1981), Scientia Atmospherica Sinica:</strong> On the calculation of evaporation from land surface.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Steady-state multi-year balance; ignores seasonal snowpack storage, groundwater mining, and inter-annual soil moisture carryover.</li><li>Extreme monsoon bursts can generate flash runoff even in high-aridity basins.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "ET/P = f(PET/P)", "brandSub": "Budyko Curve", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

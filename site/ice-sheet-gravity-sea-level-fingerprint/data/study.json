@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1355,
+    "slug": "ice-sheet-gravity-sea-level-fingerprint",
+    "title": "Ice-Sheet Sea-Level Fingerprints: Why Melting Greenland Drops Sea Level in Iceland & Floods Mumbai",
+    "question": "If Greenland melts enough ice to raise global average sea level by 1 meter, why does sea level actually FALL in Iceland while rising 1.1+ meters in Mumbai and Sydney?",
+    "parent": "GlobalFloodBench",
+    "section": "DL",
+    "section_name": "Water, Climate, Oceans & Earth Systems V",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "GB",
+      "AU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Iceland (8° from Greenland)",
+      "gmslCm": 100,
+      "distDeg": 8,
+      "elasticBoost": 0.5
+    },
+    {
+      "name": "Scotland / Norway (19°)",
+      "gmslCm": 100,
+      "distDeg": 19,
+      "elasticBoost": 0.5
+    },
+    {
+      "name": "New York / Boston (35°)",
+      "gmslCm": 100,
+      "distDeg": 35,
+      "elasticBoost": 0.5
+    },
+    {
+      "name": "Mumbai / Arabian Sea (80°)",
+      "gmslCm": 100,
+      "distDeg": 80,
+      "elasticBoost": 0.5
+    },
+    {
+      "name": "Singapore / Equator (105°)",
+      "gmslCm": 100,
+      "distDeg": 105,
+      "elasticBoost": 0.5
+    },
+    {
+      "name": "Sydney / Pacific (150°)",
+      "gmslCm": 100,
+      "distDeg": 150,
+      "elasticBoost": 0.5
+    }
+  ]
+}

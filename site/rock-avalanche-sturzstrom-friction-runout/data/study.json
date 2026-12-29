@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "num": 1360,
+    "slug": "rock-avalanche-sturzstrom-friction-runout",
+    "title": "Sturzstrom Rock Avalanches: Why Giant Landslides Glide 5× Farther Than Friction Allows",
+    "question": "Dry broken rock should stop at a 32° friction slope (μ ≈ 0.62) — so why do catastrophic mountain collapses >10 million m³ roar kilometers across flat valley floors?",
+    "parent": "SubsurfaceQuarry",
+    "section": "DL",
+    "section_name": "Water, Climate, Oceans & Earth Systems V",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "NP",
+      "CA",
+      "EU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Small cliff rockfall (50k m³)",
+      "volMm3": 0.05,
+      "fallHeightM": 400
+    },
+    {
+      "name": "Road-cut slide (1M m³)",
+      "volMm3": 1.0,
+      "fallHeightM": 500
+    },
+    {
+      "name": "Elm 1881, Alps (10M m³)",
+      "volMm3": 10.0,
+      "fallHeightM": 600
+    },
+    {
+      "name": "Frank Slide 1903 (30M m³)",
+      "volMm3": 30.0,
+      "fallHeightM": 800
+    },
+    {
+      "name": "Mt. St. Helens debris (2.5B)",
+      "volMm3": 2500.0,
+      "fallHeightM": 1600
+    },
+    {
+      "name": "Usoi 1911 Tajikistan (2B)",
+      "volMm3": 2000.0,
+      "fallHeightM": 1500
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1354,
+    "slug": "brunt-vaisala-buoyancy-oscillation-lee-waves",
+    "title": "Brunt-Väisälä Buoyancy Waves: Why Air Bounces Over Mountains in 10-Minute Ripples",
+    "question": "When wind blows over a mountain ridge, why do UFO-like lenticular clouds line up every 10–15 km downwind — and how fast does displaced air bob up and down?",
+    "parent": "ScienceLedger",
+    "section": "DL",
+    "section_name": "Water, Climate, Oceans & Earth Systems V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "NZ",
+      "NP",
+      "CL"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Near-neutral hot afternoon",
+      "lapseCPerKm": 9.0,
+      "tempK": 295,
+      "windMs": 12
+    },
+    {
+      "name": "Standard troposphere",
+      "lapseCPerKm": 6.5,
+      "tempK": 270,
+      "windMs": 20
+    },
+    {
+      "name": "Himalayan winter ridge",
+      "lapseCPerKm": 5.0,
+      "tempK": 255,
+      "windMs": 30
+    },
+    {
+      "name": "Isothermal tropopause",
+      "lapseCPerKm": 0.0,
+      "tempK": 220,
+      "windMs": 25
+    },
+    {
+      "name": "Strong valley inversion",
+      "lapseCPerKm": -4.0,
+      "tempK": 275,
+      "windMs": 10
+    },
+    {
+      "name": "Stratospheric lid",
+      "lapseCPerKm": -2.0,
+      "tempK": 220,
+      "windMs": 25
+    }
+  ]
+}

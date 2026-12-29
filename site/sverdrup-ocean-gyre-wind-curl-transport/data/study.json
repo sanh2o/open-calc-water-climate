@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1357,
+    "slug": "sverdrup-ocean-gyre-wind-curl-transport",
+    "title": "Sverdrup Ocean Gyres: How Trade Winds Build a Gulf Stream 120× Bigger Than the Amazon",
+    "question": "How does a gentle ocean breeze exerting barely 0.18 N/m² of drag power a Gulf Stream or Kuroshio Current carrying 25–50 million cubic meters of water every second?",
+    "parent": "ScienceLedger",
+    "section": "DL",
+    "section_name": "Water, Climate, Oceans & Earth Systems V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "GB",
+      "AU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Weak subtropical doldrums",
+      "windStressDiffNm2": 0.08,
+      "gyreHeightKm": 2000,
+      "basinWidthKm": 4000,
+      "latDeg": 25
+    },
+    {
+      "name": "South Atlantic gyre",
+      "windStressDiffNm2": 0.14,
+      "gyreHeightKm": 2000,
+      "basinWidthKm": 5000,
+      "latDeg": 30
+    },
+    {
+      "name": "North Atlantic Gulf Stream",
+      "windStressDiffNm2": 0.18,
+      "gyreHeightKm": 2000,
+      "basinWidthKm": 5500,
+      "latDeg": 30
+    },
+    {
+      "name": "Indian Ocean Agulhas gyre",
+      "windStressDiffNm2": 0.2,
+      "gyreHeightKm": 2000,
+      "basinWidthKm": 6500,
+      "latDeg": 30
+    },
+    {
+      "name": "North Pacific Kuroshio",
+      "windStressDiffNm2": 0.2,
+      "gyreHeightKm": 2200,
+      "basinWidthKm": 10500,
+      "latDeg": 30
+    },
+    {
+      "name": "Subpolar North Atlantic",
+      "windStressDiffNm2": 0.22,
+      "gyreHeightKm": 1800,
+      "basinWidthKm": 3500,
+      "latDeg": 55
+    }
+  ]
+}

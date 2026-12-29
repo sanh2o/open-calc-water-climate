@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Sturzstrom Rock Avalanches: Why Giant Landslides Glide 5× Farther Than Friction Allows</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1360</div>
+  <h1>How Sturzstrom Rock Avalanches: Why Giant Landslides Glide 5× Farther Than Friction Allows is computed</h1>
+  <p class="thesis">Applies Scheidegger&#x27;s (1973) empirical Heim Fahrböschung scaling H/L = 0.62·(V / 10⁵)^(−0.156) for rock avalanches larger than 10⁵ m³, benchmarked against dry Coulomb friction μ = 0.62.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">μ_eff = min(0.62, 0.62 · (V / 10⁵)^(−0.156))  |  L = H / μ_eff  |  α = arctan(μ_eff)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Scheidegger, A. E. (1973), Rock Mechanics 5:</strong> On the Prediction of the Reach and Velocity of Catastrophic Landslides.</li><li><strong>Legros, F. (2002), Engineering Geology 63:</strong> The mobility of long-runout landslides.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Empirical power law has ±40% scatter depending on valley confinement, glacier-ice entrainment, and substrate water content.</li><li>Does not model opposing-slope run-up or dam-breach outburst floods formed when debris blocks a river.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "H/L \u221d V^(\u22120.16)", "brandSub": "Sturzstrom Runout", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Lake Thermal Stratification: Why Warm Tropical Lakes Lock Tighter Than Cold Ones</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1359</div>
+  <h1>How Lake Thermal Stratification: Why Warm Tropical Lakes Lock Tighter Than Cold Ones is computed</h1>
+  <p class="thesis">Computes exact two-layer potential-energy mixing work S = ½·g·Δρ·h₁·h₂ using the parabolic freshwater density anomaly near 3.98 °C.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">ρ(T) ≈ 1000·[1 − 6.8×10⁻⁶·(T − 3.98)²]  |  S = ½ · g · Δρ · f(1 − f) · H²</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Idso, S. B. (1973), Limnol. Oceanogr. 18:</strong> On the concept of lake stability.</li><li><strong>Lewis, W. M. (1987), Annu. Rev. Ecol. Syst. 18:</strong> Tropical Limnology.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes constant-area box bathymetry and step thermocline; conical lake basins reduce deep hypolimnion volume and lower total Schmidt stability.</li><li>Ignores salinity or dissolved-gas stratification (meromixis) in volcanic or saline lakes.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "S = \u00bdg\u00b7\u0394\u03c1\u00b7h\u2081h\u2082", "brandSub": "Lake Turnover", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

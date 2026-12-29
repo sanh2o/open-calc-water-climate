@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1356,
+    "slug": "river-delta-avulsion-superelevation-clock",
+    "title": "River Avulsion Clocks: Why Silt-Choked Rivers Violently Jump Course Every Few Generations",
+    "question": "Why did China's Yellow River suddenly leap 500 km in 1855 and Bihar's Kosi jump 120 km in 2008 — while the Rhine waits millennia between course switches?",
+    "parent": "HydroAuditSeries",
+    "section": "DL",
+    "section_name": "Water, Climate, Oceans & Earth Systems V",
+    "places": [
+      "GLOBAL",
+      "CN",
+      "IN",
+      "US",
+      "NL"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Yellow River (historic)",
+      "depthM": 4.0,
+      "aggradMmYr": 50,
+      "critBeta": 0.9
+    },
+    {
+      "name": "Kosi River fan (Bihar)",
+      "depthM": 3.5,
+      "aggradMmYr": 40,
+      "critBeta": 0.85
+    },
+    {
+      "name": "Po River embanked",
+      "depthM": 6.0,
+      "aggradMmYr": 15,
+      "critBeta": 0.9
+    },
+    {
+      "name": "Indus alluvial plain",
+      "depthM": 8.0,
+      "aggradMmYr": 12,
+      "critBeta": 0.95
+    },
+    {
+      "name": "Lower Mississippi delta",
+      "depthM": 14.0,
+      "aggradMmYr": 12,
+      "critBeta": 1.0
+    },
+    {
+      "name": "Rhine-Meuse delta",
+      "depthM": 6.0,
+      "aggradMmYr": 3,
+      "critBeta": 1.0
+    }
+  ]
+}

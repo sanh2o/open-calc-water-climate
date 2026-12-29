@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Ocean Carbonate Compensation Depth: Why Abyssal Plains Turn from White Chalk to Red Clay</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1353</div>
+  <h1>How Ocean Carbonate Compensation Depth: Why Abyssal Plains Turn from White Chalk to Red Clay is computed</h1>
+  <p class="thesis">Combines an exponential depth profile for calcite saturation Ω(z) = Ω₀·exp(−z/H) with Keir (1980) nonlinear dissolution kinetics R = k·(1−Ω)³ to locate the lysocline and Carbonate Compensation Depth.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Ω(z) = Ω₀·e^(−z/H)  |  z_sat = H·ln(Ω₀)  |  R(Ω&lt;1) = 100·(1 − Ω)³ %/day</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Broecker, W. S. (2008), Global Biogeochem. Cycles:</strong> A need to improve reconstructions of the fluctuations in the calcite compensation depth.</li><li><strong>Keir, R. S. (1980), Geochim. Cosmochim. Acta 44:</strong> The dissolution kinetics of biogenic calcium carbonates in seawater.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Aragonite (corals, pteropods) is ~50% more soluble than calcite, so its compensation depth sits 1–2 km shallower.</li><li>Real ocean Ω(z) profiles are non-monotonic near oxygen-minimum zones and deep western boundary currents.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "\u03a9 < 1 \u2192 CCD", "brandSub": "Abyssal Snowline", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>
