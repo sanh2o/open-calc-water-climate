@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1554,
+    "slug": "scs-curve-number-urban-impervious-runoff-mm",
+    "title": "SCS Curve Number Runoff: Why Paving a Meadow Turns a 100 mm Storm Into an 86 mm Flood",
+    "question": "If the exact same 100 mm cloudburst falls on forest, farmland, and asphalt, how many millimeters actually run off into the street drain?",
+    "parent": "GlobalFloodBench",
+    "section": "EF",
+    "section_name": "Water, Climate, Oceans & Earth Physics VII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Woods (CN=55)",
+      "rainMm": 100,
+      "cn": 55
+    },
+    {
+      "name": "Forest (CN=60)",
+      "rainMm": 100,
+      "cn": 60
+    },
+    {
+      "name": "Meadow (CN=70)",
+      "rainMm": 100,
+      "cn": 70
+    },
+    {
+      "name": "Cropland (CN=80)",
+      "rainMm": 100,
+      "cn": 80
+    },
+    {
+      "name": "Suburban (CN=88)",
+      "rainMm": 100,
+      "cn": 88
+    },
+    {
+      "name": "Asphalt (CN=95)",
+      "rainMm": 100,
+      "cn": 95
+    }
+  ]
+}

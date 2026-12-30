@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1560,
+    "slug": "darcy-seepage-earth-dam-phreatic-line-flow",
+    "title": "Earth-Dam Seepage: Why a Cracked Clay Core Sends Leaks Jumping 100×",
+    "question": "If an earthen dam's clay core develops higher permeability, how much water quietly tunnels underneath it every single day?",
+    "parent": "HydroAuditSeries",
+    "section": "EF",
+    "section_name": "Water, Climate, Oceans & Earth Physics VII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "CN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tight Clay (10⁻⁸)",
+      "logK": -8,
+      "headM": 20,
+      "baseM": 60
+    },
+    {
+      "name": "Silty Clay (10⁻⁷)",
+      "logK": -7,
+      "headM": 20,
+      "baseM": 60
+    },
+    {
+      "name": "Fine Silt (10⁻⁶)",
+      "logK": -6,
+      "headM": 20,
+      "baseM": 60
+    },
+    {
+      "name": "Silty Sand (10⁻⁵)",
+      "logK": -5,
+      "headM": 20,
+      "baseM": 60
+    },
+    {
+      "name": "High Dam (H=35 m)",
+      "logK": -6,
+      "headM": 35,
+      "baseM": 60
+    },
+    {
+      "name": "Wide Base (120 m)",
+      "logK": -6,
+      "headM": 20,
+      "baseM": 120
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1553,
+    "slug": "snell-seismic-pwave-core-shadow-103-142deg",
+    "title": "Seismic Core Shadow Zone: How Snell's Law Revealed Earth's Liquid Outer Core",
+    "question": "When a massive earthquake shakes Japan, why do direct P-waves suddenly vanish between 103° and 142° away — creating a global silent ring?",
+    "parent": "IndiaEarthAtlas",
+    "section": "EF",
+    "section_name": "Water, Climate, Oceans & Earth Physics VII",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Steep Entry (10°)",
+      "incDeg": 10,
+      "vMantle": 13.7,
+      "vCore": 8.1
+    },
+    {
+      "name": "Mid Core (25°)",
+      "incDeg": 25,
+      "vMantle": 13.7,
+      "vCore": 8.1
+    },
+    {
+      "name": "Shadow Edge (35°)",
+      "incDeg": 35,
+      "vMantle": 13.7,
+      "vCore": 8.1
+    },
+    {
+      "name": "Grazing CMB (60°)",
+      "incDeg": 60,
+      "vMantle": 13.7,
+      "vCore": 8.1
+    },
+    {
+      "name": "Near 90° (80°)",
+      "incDeg": 80,
+      "vMantle": 13.7,
+      "vCore": 8.1
+    },
+    {
+      "name": "Mild Contrast (10.5)",
+      "incDeg": 35,
+      "vMantle": 13.7,
+      "vCore": 10.5
+    }
+  ]
+}

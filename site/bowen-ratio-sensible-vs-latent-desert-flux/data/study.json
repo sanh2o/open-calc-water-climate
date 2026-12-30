@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1555,
+    "slug": "bowen-ratio-sensible-vs-latent-desert-flux",
+    "title": "Bowen Ratio: Why Wet Jungles Stay Cool While Dry Deserts Turn Sunlight Into Baking Heat",
+    "question": "If the exact same 400 W/m² of noon sunshine hits a wet rice paddy vs. a bone-dry desert, why does desert air overheat brutally?",
+    "parent": "DroughtInterpLab",
+    "section": "EF",
+    "section_name": "Water, Climate, Oceans & Earth Physics VII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "AU",
+      "US"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Open Ocean (β=0.1)",
+      "bowen": 0.1,
+      "netRadWm2": 400
+    },
+    {
+      "name": "Rainforest (β=0.2)",
+      "bowen": 0.2,
+      "netRadWm2": 400
+    },
+    {
+      "name": "Wet Crop (β=0.4)",
+      "bowen": 0.4,
+      "netRadWm2": 400
+    },
+    {
+      "name": "Balanced (β=1.0)",
+      "bowen": 1.0,
+      "netRadWm2": 400
+    },
+    {
+      "name": "Urban Concrete (β=3)",
+      "bowen": 3.0,
+      "netRadWm2": 400
+    },
+    {
+      "name": "Dry Desert (β=5.0)",
+      "bowen": 5.0,
+      "netRadWm2": 400
+    }
+  ]
+}

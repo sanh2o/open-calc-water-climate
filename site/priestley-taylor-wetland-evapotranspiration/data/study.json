@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1556,
+    "slug": "priestley-taylor-wetland-evapotranspiration",
+    "title": "Priestley–Taylor Evaporation: How One Constant α = 1.26 Predicts Wetland Water Loss",
+    "question": "Without measuring wind speed at all, how closely can temperature and sunshine predict how many millimeters evaporate off a lake or paddy today?",
+    "parent": "IndiaWaterSim",
+    "section": "EF",
+    "section_name": "Water, Climate, Oceans & Earth Physics VII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "BR"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Cool Spring (5 °C)",
+      "tempC": 5,
+      "netRadWm2": 150
+    },
+    {
+      "name": "Mild (15 °C)",
+      "tempC": 15,
+      "netRadWm2": 150
+    },
+    {
+      "name": "Warm (25 °C)",
+      "tempC": 25,
+      "netRadWm2": 150
+    },
+    {
+      "name": "Hot Tropics (35 °C)",
+      "tempC": 35,
+      "netRadWm2": 150
+    },
+    {
+      "name": "Monsoon Cloud (80 W)",
+      "tempC": 28,
+      "netRadWm2": 80
+    },
+    {
+      "name": "Desert Sun (220 W)",
+      "tempC": 35,
+      "netRadWm2": 220
+    }
+  ]
+}

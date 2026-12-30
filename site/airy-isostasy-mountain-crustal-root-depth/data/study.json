@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1551,
+    "slug": "airy-isostasy-mountain-crustal-root-depth",
+    "title": "Airy Isostasy: Why Everest Has a 30-km Deep Crustal Root Floating in Mantle Rock",
+    "question": "If continents float on denser mantle rock like icebergs in the sea, how deep must a mountain's hidden granite root plunge to hold up 5 km peaks?",
+    "parent": "IndiaEarthAtlas",
+    "section": "EF",
+    "section_name": "Water, Climate, Oceans & Earth Physics VII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "NP",
+      "PE"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Coastal Plain (0.5 km)",
+      "elevKm": 0.5,
+      "rhoCrust": 2700,
+      "rhoMantle": 3300
+    },
+    {
+      "name": "Appalachians (1.5 km)",
+      "elevKm": 1.5,
+      "rhoCrust": 2700,
+      "rhoMantle": 3300
+    },
+    {
+      "name": "Alps (3.0 km)",
+      "elevKm": 3.0,
+      "rhoCrust": 2700,
+      "rhoMantle": 3300
+    },
+    {
+      "name": "Tibet Plateau (5.0 km)",
+      "elevKm": 5.0,
+      "rhoCrust": 2700,
+      "rhoMantle": 3300
+    },
+    {
+      "name": "Everest (8.8 km)",
+      "elevKm": 8.8,
+      "rhoCrust": 2700,
+      "rhoMantle": 3300
+    },
+    {
+      "name": "Dense Basalt (2900)",
+      "elevKm": 3.0,
+      "rhoCrust": 2900,
+      "rhoMantle": 3300
+    }
+  ]
+}

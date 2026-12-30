@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-water-climate",
   "theme": "Water, earth & climate",
-  "title": "Water, Earth & Climate Studies (133)",
-  "count": 133,
+  "title": "Water, Earth & Climate Studies (143)",
+  "count": 143,
   "studies": [
     {
       "num": 113,
@@ -3464,6 +3464,276 @@
         "EU"
       ],
       "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1551,
+      "slug": "airy-isostasy-mountain-crustal-root-depth",
+      "chunk": 146,
+      "section": "EF",
+      "section_name": "Water, Climate, Oceans & Earth Physics VII",
+      "title": "Airy Isostasy: Why Everest Has a 30-km Deep Crustal Root Floating in Mantle Rock",
+      "question": "If continents float on denser mantle rock like icebergs in the sea, how deep must a mountain's hidden granite root plunge to hold up 5 km peaks?",
+      "hook": "Archimedes' exact buoyancy rule r = h · ρ_c / (ρ_m − ρ_c) —",
+      "key_stat": "With crustal granite ρ_c = 2,700 kg/m³ floating in mantle peridotite ρ_m = 3,300 kg/m³, every 1 km of mountain elevation demands 4.5 km of hidden root! A 5 km Himalayan plateau floats on a 22.5 km deep crustal keel!",
+      "blurb": "Exact Airy (1855) isostatic mountain-root buoyancy calculator computing hidden crustal keel depth and total Moho depth.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "NP",
+        "PE"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1552,
+      "slug": "kirpich-watershed-time-of-concentration-min",
+      "chunk": 146,
+      "section": "EF",
+      "section_name": "Water, Climate, Oceans & Earth Physics VII",
+      "title": "Kirpich Time of Concentration: How Fast a Rainstorm Turns Into a Valley Flash Flood",
+      "question": "When a cloudburst hits a steep mountain valley vs. a flat coastal basin, how many minutes until peak runoff slams the town culvert?",
+      "hook": "Exact Kirpich (1940) equation T_c = 0.0195 · L^0.77 · S^(−0.385) —",
+      "key_stat": "A 2 km steep canyon (S = 8%) dumps storm runoff to its outlet in just 18 minutes — while a flat 2 km suburban basin (S = 0.5%) stretches the concentration time 2.9× longer to 52 minutes!",
+      "blurb": "Exact Kirpich (1940) hydrological time-of-concentration calculator sizing flash-flood warning windows from channel length and slope.",
+      "parent": "GlobalFloodBench",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "NP"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1553,
+      "slug": "snell-seismic-pwave-core-shadow-103-142deg",
+      "chunk": 146,
+      "section": "EF",
+      "section_name": "Water, Climate, Oceans & Earth Physics VII",
+      "title": "Seismic Core Shadow Zone: How Snell's Law Revealed Earth's Liquid Outer Core",
+      "question": "When a massive earthquake shakes Japan, why do direct P-waves suddenly vanish between 103° and 142° away — creating a global silent ring?",
+      "hook": "P-wave speed drops abruptly from 13.7 → 8.1 km/s at the core-mantle boundary —",
+      "key_stat": "Under exact spherical Snell's law, a P-wave hitting the liquid outer core at 35° bends steeply INWARD to 19.8° — deflecting energy away from 103°–142° and exposing Earth's molten iron heart!",
+      "blurb": "Exact Snell's law refraction calculator at Earth's core–mantle boundary (CMB) illustrating the 103°–142° seismic P-wave shadow zone.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "IN",
+        "US"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1554,
+      "slug": "scs-curve-number-urban-impervious-runoff-mm",
+      "chunk": 146,
+      "section": "EF",
+      "section_name": "Water, Climate, Oceans & Earth Physics VII",
+      "title": "SCS Curve Number Runoff: Why Paving a Meadow Turns a 100 mm Storm Into an 86 mm Flood",
+      "question": "If the exact same 100 mm cloudburst falls on forest, farmland, and asphalt, how many millimeters actually run off into the street drain?",
+      "hook": "CN maps soil & pavement into storage S = 25,400/CN − 254 —",
+      "key_stat": "Under the exact USDA SCS Curve Number formula, a 100 mm rainstorm generates just 18.6 mm of runoff on dense forest (CN=60), 50.5 mm on cropland (CN=80), and a torrential 85.6 mm on concrete/asphalt (CN=95) — 4.6× MORE floodwater!",
+      "blurb": "Exact USDA NRCS SCS Curve Number (CN) storm-runoff calculator comparing forest, lawn, cropland, and urban asphalt.",
+      "parent": "GlobalFloodBench",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1555,
+      "slug": "bowen-ratio-sensible-vs-latent-desert-flux",
+      "chunk": 146,
+      "section": "EF",
+      "section_name": "Water, Climate, Oceans & Earth Physics VII",
+      "title": "Bowen Ratio: Why Wet Jungles Stay Cool While Dry Deserts Turn Sunlight Into Baking Heat",
+      "question": "If the exact same 400 W/m² of noon sunshine hits a wet rice paddy vs. a bone-dry desert, why does desert air overheat brutally?",
+      "hook": "Bowen ratio β = H / LE splits solar net radiation into heat vs. evaporation —",
+      "key_stat": "Out of 400 W/m² net radiation, a rainforest (β = 0.20) spends 333 W/m² evaporating water and only 67 W/m² warming air — whereas a dry desert (β = 5.0) slams 333 W/m² straight into blistering sensible heat!",
+      "blurb": "Surface energy-balance Bowen-ratio calculator partitioning net solar radiation into evaporative cooling (LE) vs. air-heating sensible flux (H).",
+      "parent": "DroughtInterpLab",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "AU",
+        "US"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1556,
+      "slug": "priestley-taylor-wetland-evapotranspiration",
+      "chunk": 146,
+      "section": "EF",
+      "section_name": "Water, Climate, Oceans & Earth Physics VII",
+      "title": "Priestley–Taylor Evaporation: How One Constant α = 1.26 Predicts Wetland Water Loss",
+      "question": "Without measuring wind speed at all, how closely can temperature and sunshine predict how many millimeters evaporate off a lake or paddy today?",
+      "hook": "At 30 °C, Δ/(Δ + γ) hits 0.78 — turning radiation straight into vapor —",
+      "key_stat": "Under Priestley–Taylor (α = 1.26) with 150 W/m² daily net radiation, raising air temperature from 5 °C to 35 °C nearly DOUBLES daily wetland evaporation from 3.2 mm/day to 5.5 mm/day via Clausius–Clapeyron slope Δ!",
+      "blurb": "Exact Priestley–Taylor (1972) potential evapotranspiration calculator computing daily mm/day water loss across temperature and net radiation.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "BR"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1557,
+      "slug": "fickian-estuary-salt-wedge-intrusion-length",
+      "chunk": 146,
+      "section": "EF",
+      "section_name": "Water, Climate, Oceans & Earth Physics VII",
+      "title": "Estuary Salt Intrusion: Why Cutting River Flow in Half Pushes Sea Salt WAY Farther Inland",
+      "question": "During a dry summer drought, why do coastal city drinking-water intakes suddenly taste salty dozens of kilometers upstream?",
+      "hook": "Advection fights dispersion — intrusion scales as K / Q —",
+      "key_stat": "Under steady 1D advection–dispersion (L = K·A / Q), cutting river discharge in half doubles salt intrusion distance — and slashing wet-season 1,200 m³/s to a 200 m³/s drought pushes ocean salt 6.0× farther inland!",
+      "blurb": "1D advection–dispersion estuary salinity intrusion calculator showing inverse river-discharge sensitivity during droughts.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "NL",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1558,
+      "slug": "omori-utsu-earthquake-aftershock-decay-days",
+      "chunk": 146,
+      "section": "EF",
+      "section_name": "Water, Climate, Oceans & Earth Physics VII",
+      "title": "Omori–Utsu Aftershock Law: Why Quakes Echo Quietly for Months Instead of Stopping",
+      "question": "If a major earthquake triggers 100 aftershocks on Day 1, why are residents still feeling jolts 30 and 100 days later?",
+      "hook": "Power-law decay 1 / (t + c)^p has a brutally fat tail compared to exponential —",
+      "key_stat": "Under Omori–Utsu (K = 100, c = 0.5 day, p = 1.1), aftershocks plunge from 100 on Day 0.5 to 15.3/day on Day 5 and 2.3/day on Day 30 — yet still trigger ~518 total jolts across the first year!",
+      "blurb": "Exact Omori–Utsu power-law aftershock rate and cumulative event count calculator across decay exponent p.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "IN",
+        "US"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1559,
+      "slug": "byerlee-rock-friction-fault-slip-pore-stress",
+      "chunk": 146,
+      "section": "EF",
+      "section_name": "Water, Climate, Oceans & Earth Physics VII",
+      "title": "Byerlee Fault Friction & Induced Quakes: How Pore Water Pressure Unlocks Stuck Rock",
+      "question": "Why can injecting wastewater deep underground trigger earthquakes without pushing the rock sideways at all?",
+      "hook": "Effective normal stress drops as σ_eff = σ_n − P_p —",
+      "key_stat": "At 100 MPa normal stress with rock friction μ = 0.60, dry fault strength holds 60 MPa of shear stress — yet pumping pore pressure to 60 MPa drops effective friction strength 60% straight down to 24 MPa!",
+      "blurb": "Exact Byerlee–Terzaghi effective-stress fault-friction calculator explaining fluid-injection induced seismicity.",
+      "parent": "SubsurfaceQuarry",
+      "places": [
+        "GLOBAL",
+        "US",
+        "NL",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1560,
+      "slug": "darcy-seepage-earth-dam-phreatic-line-flow",
+      "chunk": 146,
+      "section": "EF",
+      "section_name": "Water, Climate, Oceans & Earth Physics VII",
+      "title": "Earth-Dam Seepage: Why a Cracked Clay Core Sends Leaks Jumping 100×",
+      "question": "If an earthen dam's clay core develops higher permeability, how much water quietly tunnels underneath it every single day?",
+      "hook": "Dupuit–Darcy seepage per meter: q = K · (H₁² − H₂²) / (2·L) —",
+      "key_stat": "Holding a 20 m reservoir behind a 60 m wide embankment, tight compacted clay (K = 10⁻⁸ m/s) leaks just 0.0029 m³/day per meter — while coarse silty sand (K = 10⁻⁵ m/s) explodes 1,000× to 2.88 m³/day/m!",
+      "blurb": "Exact Dupuit–Darcy earth-dam seepage calculator quantifying daily leakage per meter and across a 500 m dam crest.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "CN"
+      ],
+      "tone": "terra",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

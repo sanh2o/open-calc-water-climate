@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1558,
+    "slug": "omori-utsu-earthquake-aftershock-decay-days",
+    "title": "Omori–Utsu Aftershock Law: Why Quakes Echo Quietly for Months Instead of Stopping",
+    "question": "If a major earthquake triggers 100 aftershocks on Day 1, why are residents still feeling jolts 30 and 100 days later?",
+    "parent": "IndiaEarthAtlas",
+    "section": "EF",
+    "section_name": "Water, Climate, Oceans & Earth Physics VII",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Day 1",
+      "daysAfter": 1,
+      "pExp": 1.1,
+      "kScale": 100
+    },
+    {
+      "name": "Day 5",
+      "daysAfter": 5,
+      "pExp": 1.1,
+      "kScale": 100
+    },
+    {
+      "name": "Day 15",
+      "daysAfter": 15,
+      "pExp": 1.1,
+      "kScale": 100
+    },
+    {
+      "name": "Day 30",
+      "daysAfter": 30,
+      "pExp": 1.1,
+      "kScale": 100
+    },
+    {
+      "name": "Day 100",
+      "daysAfter": 100,
+      "pExp": 1.1,
+      "kScale": 100
+    },
+    {
+      "name": "Day 365 (1 yr)",
+      "daysAfter": 365,
+      "pExp": 1.1,
+      "kScale": 100
+    }
+  ]
+}

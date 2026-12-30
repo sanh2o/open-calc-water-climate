@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1557,
+    "slug": "fickian-estuary-salt-wedge-intrusion-length",
+    "title": "Estuary Salt Intrusion: Why Cutting River Flow in Half Pushes Sea Salt WAY Farther Inland",
+    "question": "During a dry summer drought, why do coastal city drinking-water intakes suddenly taste salty dozens of kilometers upstream?",
+    "parent": "HydroAuditSeries",
+    "section": "EF",
+    "section_name": "Water, Climate, Oceans & Earth Physics VII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "NL",
+      "US"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Monsoon Flood (1200)",
+      "flowM3s": 1200,
+      "dispCoeff": 400
+    },
+    {
+      "name": "Wet Season (600)",
+      "flowM3s": 600,
+      "dispCoeff": 400
+    },
+    {
+      "name": "Normal (400)",
+      "flowM3s": 400,
+      "dispCoeff": 400
+    },
+    {
+      "name": "Dry Summer (200)",
+      "flowM3s": 200,
+      "dispCoeff": 400
+    },
+    {
+      "name": "Severe Drought (100)",
+      "flowM3s": 100,
+      "dispCoeff": 400
+    },
+    {
+      "name": "Wide Tide (K=800)",
+      "flowM3s": 400,
+      "dispCoeff": 800
+    }
+  ]
+}

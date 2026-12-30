@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1559,
+    "slug": "byerlee-rock-friction-fault-slip-pore-stress",
+    "title": "Byerlee Fault Friction & Induced Quakes: How Pore Water Pressure Unlocks Stuck Rock",
+    "question": "Why can injecting wastewater deep underground trigger earthquakes without pushing the rock sideways at all?",
+    "parent": "SubsurfaceQuarry",
+    "section": "EF",
+    "section_name": "Water, Climate, Oceans & Earth Physics VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "NL",
+      "IN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Dry Fault (P=0)",
+      "normalMpa": 100,
+      "poreMpa": 0,
+      "mu": 0.6
+    },
+    {
+      "name": "Hydrostatic (P=37)",
+      "normalMpa": 100,
+      "poreMpa": 37,
+      "mu": 0.6
+    },
+    {
+      "name": "Injected (P=55)",
+      "normalMpa": 100,
+      "poreMpa": 55,
+      "mu": 0.6
+    },
+    {
+      "name": "Critical (P=65)",
+      "normalMpa": 100,
+      "poreMpa": 65,
+      "mu": 0.6
+    },
+    {
+      "name": "Overpressured (80)",
+      "normalMpa": 100,
+      "poreMpa": 80,
+      "mu": 0.6
+    },
+    {
+      "name": "Clay Fault (μ=0.3)",
+      "normalMpa": 100,
+      "poreMpa": 37,
+      "mu": 0.3
+    }
+  ]
+}
