@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1651,
+    "slug": "coriolis-geostrophic-wind-isobar-spacing-ms",
+    "title": "Geostrophic Wind Balance: Reading Exact Jet-Stream Speed Straight Off Isobars",
+    "question": "If atmospheric pressure drops 4 hPa across 200 km at 45°N, why does wind roar sideways along the isobars instead of blowing straight downhill?",
+    "parent": "ScienceLedger",
+    "section": "EP",
+    "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Gentle (2 hPa/200km)",
+      "dpHpa": 2,
+      "distKm": 200,
+      "latDeg": 45
+    },
+    {
+      "name": "Breezy (4 hPa/200km)",
+      "dpHpa": 4,
+      "distKm": 200,
+      "latDeg": 45
+    },
+    {
+      "name": "Storm (10 hPa/200km)",
+      "dpHpa": 10,
+      "distKm": 200,
+      "latDeg": 45
+    },
+    {
+      "name": "Subtropics (20°N)",
+      "dpHpa": 4,
+      "distKm": 200,
+      "latDeg": 20
+    },
+    {
+      "name": "Arctic (75°N)",
+      "dpHpa": 4,
+      "distKm": 200,
+      "latDeg": 75
+    },
+    {
+      "name": "Tight Front (10/100)",
+      "dpHpa": 10,
+      "distKm": 100,
+      "latDeg": 45
+    }
+  ]
+}

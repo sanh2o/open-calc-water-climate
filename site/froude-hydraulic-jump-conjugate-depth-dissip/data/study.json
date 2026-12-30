@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1653,
+    "slug": "froude-hydraulic-jump-conjugate-depth-dissip",
+    "title": "Hydraulic Jump Energy Dissipation: How Spillway Rollers Tame Supercritical Floods",
+    "question": "Water shoots down a dam spillway at 20 m/s with destructive force — how much thicker does it jump, and what share of energy disappears inside the foaming eddy?",
+    "parent": "HydroAuditSeries",
+    "section": "EP",
+    "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "CN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Undular (Fr=1.5)",
+      "y1M": 1.0,
+      "fr1": 1.5
+    },
+    {
+      "name": "Weak (Fr=2.5)",
+      "y1M": 1.0,
+      "fr1": 2.5
+    },
+    {
+      "name": "Oscillating (Fr=4.0)",
+      "y1M": 1.0,
+      "fr1": 4.0
+    },
+    {
+      "name": "Steady Dam (Fr=6.0)",
+      "y1M": 1.0,
+      "fr1": 6.0
+    },
+    {
+      "name": "Strong (Fr=9.0)",
+      "y1M": 1.0,
+      "fr1": 9.0
+    },
+    {
+      "name": "Deep Chute (y=2, Fr=6)",
+      "y1M": 2.0,
+      "fr1": 6.0
+    }
+  ]
+}

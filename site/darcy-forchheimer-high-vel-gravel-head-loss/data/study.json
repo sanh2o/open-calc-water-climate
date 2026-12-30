@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1659,
+    "slug": "darcy-forchheimer-high-vel-gravel-head-loss",
+    "title": "Forchheimer Flow Penalty: Where Fast Groundwater Breaks Linear Darcy's Law",
+    "question": "Linear Darcy's law works cleanly in fine sand — when does fast pumping through coarse gravel add a huge quadratic drag tax?",
+    "parent": "IndiaWaterSim",
+    "section": "EP",
+    "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "AU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow Sand (0.002 m/s)",
+      "velMs": 0.002,
+      "viscA": 10,
+      "inertB": 500
+    },
+    {
+      "name": "Mild (0.01 m/s)",
+      "velMs": 0.01,
+      "viscA": 10,
+      "inertB": 500
+    },
+    {
+      "name": "Crossover (0.02 m/s)",
+      "velMs": 0.02,
+      "viscA": 10,
+      "inertB": 500
+    },
+    {
+      "name": "Fast Gravel (0.05)",
+      "velMs": 0.05,
+      "viscA": 10,
+      "inertB": 500
+    },
+    {
+      "name": "High Pump (0.10 m/s)",
+      "velMs": 0.1,
+      "viscA": 10,
+      "inertB": 500
+    },
+    {
+      "name": "Coarse Riprap (b=1500)",
+      "velMs": 0.05,
+      "viscA": 10,
+      "inertB": 1500
+    }
+  ]
+}

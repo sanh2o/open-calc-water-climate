@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1658,
+    "slug": "monin-obukhov-boundary-layer-stability-len",
+    "title": "Monin–Obukhov Stability Length: Height Where Buoyancy Overpowers Wind Shear",
+    "question": "On a sunny windy afternoon, how many meters above hot pavement do rising thermal bubbles start overpowering mechanical wind turbulence?",
+    "parent": "ScienceLedger",
+    "section": "EP",
+    "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Hot Calm (0.25, 200W)",
+      "uStar": 0.25,
+      "heatWm2": 200
+    },
+    {
+      "name": "Sunny Breeze (0.40)",
+      "uStar": 0.4,
+      "heatWm2": 200
+    },
+    {
+      "name": "Gale Day (0.80, 200W)",
+      "uStar": 0.8,
+      "heatWm2": 200
+    },
+    {
+      "name": "Mild Morning (50 W)",
+      "uStar": 0.4,
+      "heatWm2": 50
+    },
+    {
+      "name": "Night Cool (−40 W)",
+      "uStar": 0.25,
+      "heatWm2": -40
+    },
+    {
+      "name": "Clear Night (−80 W)",
+      "uStar": 0.2,
+      "heatWm2": -80
+    }
+  ]
+}

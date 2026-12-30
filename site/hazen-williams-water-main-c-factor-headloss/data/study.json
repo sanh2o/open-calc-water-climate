@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1656,
+    "slug": "hazen-williams-water-main-c-factor-headloss",
+    "title": "Hazen–Williams Pipe Aging: Why Corroded Cast-Iron Mains Double Pump Electricity",
+    "question": "A brand-new 300 mm water main has C = 140 — how brutally does rusting down to C = 80 spike friction pressure loss?",
+    "parent": "IndiaWaterSim",
+    "section": "EP",
+    "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "New PVC (C=150)",
+      "flowLps": 150,
+      "diamMm": 300,
+      "cFactor": 150,
+      "lenKm": 1
+    },
+    {
+      "name": "Clean Steel (140)",
+      "flowLps": 150,
+      "diamMm": 300,
+      "cFactor": 140,
+      "lenKm": 1
+    },
+    {
+      "name": "Aged Iron (100)",
+      "flowLps": 150,
+      "diamMm": 300,
+      "cFactor": 100,
+      "lenKm": 1
+    },
+    {
+      "name": "Rusty Main (80)",
+      "flowLps": 150,
+      "diamMm": 300,
+      "cFactor": 80,
+      "lenKm": 1
+    },
+    {
+      "name": "Wider 400 mm (100)",
+      "flowLps": 150,
+      "diamMm": 400,
+      "cFactor": 100,
+      "lenKm": 1
+    },
+    {
+      "name": "Tight 200 mm (100)",
+      "flowLps": 150,
+      "diamMm": 200,
+      "cFactor": 100,
+      "lenKm": 1
+    }
+  ]
+}

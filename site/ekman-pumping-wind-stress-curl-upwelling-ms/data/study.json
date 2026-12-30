@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1657,
+    "slug": "ekman-pumping-wind-stress-curl-upwelling-ms",
+    "title": "Ekman Pumping: How Tiny Wind Swirls Lift Freezing Nutrient-Rich Deep Ocean Water",
+    "question": "Ocean winds blow sideways over the surface — how fast do they quietly pump deep cold fertilizer upward toward fisheries?",
+    "parent": "ScienceLedger",
+    "section": "EP",
+    "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "PE",
+      "IN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Subtrop Gyre (1e-7)",
+      "curlExp": 1.0,
+      "latDeg": 30
+    },
+    {
+      "name": "Moderate (2e-7, 35°)",
+      "curlExp": 2.0,
+      "latDeg": 35
+    },
+    {
+      "name": "Strong Storm (5e-7)",
+      "curlExp": 5.0,
+      "latDeg": 45
+    },
+    {
+      "name": "Low Lat (15°N)",
+      "curlExp": 2.0,
+      "latDeg": 15
+    },
+    {
+      "name": "Southern Ocean (55°)",
+      "curlExp": 3.5,
+      "latDeg": 55
+    },
+    {
+      "name": "Polar (75°N)",
+      "curlExp": 2.0,
+      "latDeg": 75
+    }
+  ]
+}

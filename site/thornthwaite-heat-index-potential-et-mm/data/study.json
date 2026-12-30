@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1660,
+    "slug": "thornthwaite-heat-index-potential-et-mm",
+    "title": "Thornthwaite Evapotranspiration: Why +5 °C Summer Heat Spikes Water Loss Nonlinearly",
+    "question": "If you only know average monthly temperature, how steeply does warming push potential evaporation across farm soil?",
+    "parent": "IndiaWaterSim",
+    "section": "EP",
+    "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "AU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Cool (10 °C, I=80)",
+      "tempC": 10,
+      "heatIdx": 80,
+      "daylightHr": 12
+    },
+    {
+      "name": "Mild (15 °C, I=80)",
+      "tempC": 15,
+      "heatIdx": 80,
+      "daylightHr": 12
+    },
+    {
+      "name": "Warm (20 °C, I=80)",
+      "tempC": 20,
+      "heatIdx": 80,
+      "daylightHr": 12
+    },
+    {
+      "name": "Hot (25 °C, I=80)",
+      "tempC": 25,
+      "heatIdx": 80,
+      "daylightHr": 12
+    },
+    {
+      "name": "Long Summer (14 h)",
+      "tempC": 25,
+      "heatIdx": 80,
+      "daylightHr": 14
+    },
+    {
+      "name": "Arid Tropics (I=120)",
+      "tempC": 30,
+      "heatIdx": 120,
+      "daylightHr": 13
+    }
+  ]
+}

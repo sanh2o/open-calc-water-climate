@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1652,
+    "slug": "hypsometric-barometric-column-thickness-temp",
+    "title": "Hypsometric Thickness Equation: Why Cold Winter Air Literally Shrinks the Sky",
+    "question": "If sea-level pressure stays 1,000 hPa, how many meters lower does the 500 hPa cruising level drop during an Arctic −30 °C blast vs. a +30 °C summer?",
+    "parent": "ScienceLedger",
+    "section": "EP",
+    "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+    "places": [
+      "GLOBAL",
+      "CA",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Arctic (−30 °C)",
+      "tMeanC": -30,
+      "pBot": 1000,
+      "pTop": 500
+    },
+    {
+      "name": "Freezing (0 °C)",
+      "tMeanC": 0,
+      "pBot": 1000,
+      "pTop": 500
+    },
+    {
+      "name": "Std Atmos (−17 °C)",
+      "tMeanC": -17,
+      "pBot": 1000,
+      "pTop": 500
+    },
+    {
+      "name": "Warm Tropics (+20 °C)",
+      "tMeanC": 20,
+      "pBot": 1000,
+      "pTop": 500
+    },
+    {
+      "name": "Hot Dome (+30 °C)",
+      "tMeanC": 30,
+      "pBot": 1000,
+      "pTop": 500
+    },
+    {
+      "name": "To 250 hPa (0 °C)",
+      "tMeanC": 0,
+      "pBot": 1000,
+      "pTop": 250
+    }
+  ]
+}

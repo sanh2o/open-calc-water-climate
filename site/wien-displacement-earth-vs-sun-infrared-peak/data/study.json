@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1654,
+    "slug": "wien-displacement-earth-vs-sun-infrared-peak",
+    "title": "Wien's Displacement Law: Why Earth Glows at 10 μm While the Sun Peaks Green",
+    "question": "Both Earth and the Sun radiate pure blackbody heat — what exact wavelength peaks for ice, skin, steel furnaces, and stars?",
+    "parent": "ScienceLedger",
+    "section": "EP",
+    "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Cosmic CMB (2.7 K)",
+      "tempK": 2.725
+    },
+    {
+      "name": "Earth Surface (288 K)",
+      "tempK": 288
+    },
+    {
+      "name": "Human Skin (307 K)",
+      "tempK": 307
+    },
+    {
+      "name": "Molten Lava (1,400 K)",
+      "tempK": 1400
+    },
+    {
+      "name": "Sun Surface (5,778 K)",
+      "tempK": 5778
+    },
+    {
+      "name": "Blue O-Star (30,000 K)",
+      "tempK": 30000
+    }
+  ]
+}

@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-water-climate",
   "theme": "Water, earth & climate",
-  "title": "Water, Earth & Climate Studies (143)",
-  "count": 143,
+  "title": "Water, Earth & Climate Studies (153)",
+  "count": 153,
   "studies": [
     {
       "num": 113,
@@ -3734,6 +3734,276 @@
         "CN"
       ],
       "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1651,
+      "slug": "coriolis-geostrophic-wind-isobar-spacing-ms",
+      "chunk": 156,
+      "section": "EP",
+      "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+      "title": "Geostrophic Wind Balance: Reading Exact Jet-Stream Speed Straight Off Isobars",
+      "question": "If atmospheric pressure drops 4 hPa across 200 km at 45°N, why does wind roar sideways along the isobars instead of blowing straight downhill?",
+      "hook": "v_g = ΔP / (ρ · f · Δx) balances pressure vs. Earth spin —",
+      "key_stat": "Across a 4 hPa / 200 km pressure drop at 45°N (f = 1.03×10⁻⁴ s⁻¹, ρ = 1.225 kg/m³), exact geostrophic balance whips up a 15.9 m/s (57 km/h) wind parallel to the isobars — doubling to 31.7 m/s at 20°N!",
+      "blurb": "Exact Coriolis geostrophic-wind calculator turning weather-map pressure gradients and latitude into wind speed.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1652,
+      "slug": "hypsometric-barometric-column-thickness-temp",
+      "chunk": 156,
+      "section": "EP",
+      "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+      "title": "Hypsometric Thickness Equation: Why Cold Winter Air Literally Shrinks the Sky",
+      "question": "If sea-level pressure stays 1,000 hPa, how many meters lower does the 500 hPa cruising level drop during an Arctic −30 °C blast vs. a +30 °C summer?",
+      "hook": "ΔZ = (R_d · T_avg / g) · ln(P₁ / P₂) —",
+      "key_stat": "Between 1,000 hPa and 500 hPa, warm +30 °C air inflates the layer to 6,151 m thick — while bitter −30 °C Arctic air shrinks that exact same slab down by 1,217 m to 4,933 m!",
+      "blurb": "Exact hypsometric equation calculator computing atmospheric layer thickness (m) between pressure surfaces as temperature shifts.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "CA",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1653,
+      "slug": "froude-hydraulic-jump-conjugate-depth-dissip",
+      "chunk": 156,
+      "section": "EP",
+      "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+      "title": "Hydraulic Jump Energy Dissipation: How Spillway Rollers Tame Supercritical Floods",
+      "question": "Water shoots down a dam spillway at 20 m/s with destructive force — how much thicker does it jump, and what share of energy disappears inside the foaming eddy?",
+      "hook": "Bélanger's conjugate depth ratio grows linearly with Fr₁ —",
+      "key_stat": "When supercritical flow enters a stilling basin at y₁ = 1.0 m and Froude Fr₁ = 6.0, a roaring hydraulic jump rockets depth straight to y₂ = 8.0 m — shredding 56.4% of total kinetic energy into harmless whitewater heat!",
+      "blurb": "Exact Bélanger (1828) hydraulic-jump calculator computing conjugate depth y₂ and fractional energy dissipation.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "CN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1654,
+      "slug": "wien-displacement-earth-vs-sun-infrared-peak",
+      "chunk": 156,
+      "section": "EP",
+      "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+      "title": "Wien's Displacement Law: Why Earth Glows at 10 μm While the Sun Peaks Green",
+      "question": "Both Earth and the Sun radiate pure blackbody heat — what exact wavelength peaks for ice, skin, steel furnaces, and stars?",
+      "hook": "λ_peak = 2,897.8 μm·K / T flips every hot glow —",
+      "key_stat": "Earth's 288 K surface radiates peak infrared light at 10.06 μm — 20× longer than the Sun's 5,778 K visible peak at 0.502 μm (502 nm blue-green!), explaining why glass greenhouses trap Earth heat effortlessly!",
+      "blurb": "Exact Wien's displacement law calculator converting blackbody Kelvin temperature into peak emission wavelength and photon band.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1655,
+      "slug": "rational-method-urban-storm-culvert-peak-q",
+      "chunk": 156,
+      "section": "EP",
+      "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+      "title": "Rational Storm-Drain Formula (Q = C·I·A): Sizing City Culverts Against Flash Floods",
+      "question": "If a 100 mm/hr cloudburst strikes a 20-hectare neighborhood, how many cubic meters per second roar straight into the street drain?",
+      "hook": "Exact SI unit magic: Q = C·I·A / 360 —",
+      "key_stat": "During a 100 mm/hr cloudburst across 20 hectares, parkland (C = 0.25) dumps just 1.39 m³/s — yet paving it into concrete plazas (C = 0.90) explodes storm-drain peak flow 3.6× straight to 5.00 m³/s!",
+      "blurb": "Exact civil-engineering Rational Method (Q = C·I·A / 360) peak storm-runoff calculator for urban culverts and drains.",
+      "parent": "GlobalFloodBench",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "GB"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1656,
+      "slug": "hazen-williams-water-main-c-factor-headloss",
+      "chunk": 156,
+      "section": "EP",
+      "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+      "title": "Hazen–Williams Pipe Aging: Why Corroded Cast-Iron Mains Double Pump Electricity",
+      "question": "A brand-new 300 mm water main has C = 140 — how brutally does rusting down to C = 80 spike friction pressure loss?",
+      "hook": "Head loss scales as C^(−1.852) and D^(−4.87) —",
+      "key_stat": "Pushing 150 L/s through a 1 km, 300 mm pipe loses 11.9 m head when smooth (C = 140) — yet aging cast-iron rust (C = 80) slams loss 2.82× straight up to 33.4 m!",
+      "blurb": "Exact Hazen–Williams water-main friction head-loss calculator showing the huge power penalty of pipe scaling and narrow diameters.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1657,
+      "slug": "ekman-pumping-wind-stress-curl-upwelling-ms",
+      "chunk": 156,
+      "section": "EP",
+      "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+      "title": "Ekman Pumping: How Tiny Wind Swirls Lift Freezing Nutrient-Rich Deep Ocean Water",
+      "question": "Ocean winds blow sideways over the surface — how fast do they quietly pump deep cold fertilizer upward toward fisheries?",
+      "hook": "w_E = curl(τ) / (ρ · f) is only meters per month —",
+      "key_stat": "Even a modest wind-stress curl of 2×10⁻⁷ N/m³ at 35°N (f = 8.37×10⁻⁵ s⁻¹) drives steady Ekman suction of just 2.3 μm/s — lifting 73 meters of nutrient-rich deep ocean every single year!",
+      "blurb": "Exact Ekman pumping/suction vertical ocean-velocity calculator converting wind-stress curl and latitude into m/year upwelling.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "PE",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1658,
+      "slug": "monin-obukhov-boundary-layer-stability-len",
+      "chunk": 156,
+      "section": "EP",
+      "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+      "title": "Monin–Obukhov Stability Length: Height Where Buoyancy Overpowers Wind Shear",
+      "question": "On a sunny windy afternoon, how many meters above hot pavement do rising thermal bubbles start overpowering mechanical wind turbulence?",
+      "hook": "L = −u*³ · T / (κ · g · Q_H) sets the exact switch height —",
+      "key_stat": "In light wind (u* = 0.25 m/s) above hot summer tarmac (H = 200 W/m²), Monin–Obukhov length L drops to just −7.0 m — above 7 meters, fiery convective plumes dominate over horizontal wind!",
+      "blurb": "Exact Monin–Obukhov (1954) atmospheric boundary-layer stability length calculator separating shear-driven vs. buoyancy-driven turbulence.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1659,
+      "slug": "darcy-forchheimer-high-vel-gravel-head-loss",
+      "chunk": 156,
+      "section": "EP",
+      "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+      "title": "Forchheimer Flow Penalty: Where Fast Groundwater Breaks Linear Darcy's Law",
+      "question": "Linear Darcy's law works cleanly in fine sand — when does fast pumping through coarse gravel add a huge quadratic drag tax?",
+      "hook": "∇p = a·v + b·v² turns nonlinear in coarse pores —",
+      "key_stat": "When inertial drag coefficient b = 500 matches linear viscous drag a = 10 s/m at v = 0.02 m/s, doubling pumping velocity to 0.04 m/s multiplies total head gradient 3.0× (not 2×!) — and 5× speed surges 15×!",
+      "blurb": "Interactive Darcy–Forchheimer nonlinear porous-media flow calculator separating linear viscous resistance from quadratic inertial drag.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "AU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1660,
+      "slug": "thornthwaite-heat-index-potential-et-mm",
+      "chunk": 156,
+      "section": "EP",
+      "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+      "title": "Thornthwaite Evapotranspiration: Why +5 °C Summer Heat Spikes Water Loss Nonlinearly",
+      "question": "If you only know average monthly temperature, how steeply does warming push potential evaporation across farm soil?",
+      "hook": "PET scales as (10 · T / I)^a —",
+      "key_stat": "Using Thornthwaite's (1948) empirical equation (heat index I = 80, exponent a = 1.78), raising mean monthly temperature from 15 °C → 25 °C jumps water demand 2.48× — from 48.9 mm straight to 121.3 mm/month!",
+      "blurb": "Interactive Thornthwaite (1948) temperature-only potential evapotranspiration calculator for drought and irrigation screening.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "AU"
+      ],
+      "tone": "plum",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

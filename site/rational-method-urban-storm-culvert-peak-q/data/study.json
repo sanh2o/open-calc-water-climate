@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1655,
+    "slug": "rational-method-urban-storm-culvert-peak-q",
+    "title": "Rational Storm-Drain Formula (Q = C·I·A): Sizing City Culverts Against Flash Floods",
+    "question": "If a 100 mm/hr cloudburst strikes a 20-hectare neighborhood, how many cubic meters per second roar straight into the street drain?",
+    "parent": "GlobalFloodBench",
+    "section": "EP",
+    "section_name": "Water, Climate, Ocean & Earth Physics VIII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "GB"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "City Park (C=0.25)",
+      "cRunoff": 0.25,
+      "rainMmHr": 100,
+      "areaHa": 20
+    },
+    {
+      "name": "Suburban (C=0.50)",
+      "cRunoff": 0.5,
+      "rainMmHr": 100,
+      "areaHa": 20
+    },
+    {
+      "name": "Dense Apt (C=0.75)",
+      "cRunoff": 0.75,
+      "rainMmHr": 100,
+      "areaHa": 20
+    },
+    {
+      "name": "Concrete (C=0.90)",
+      "cRunoff": 0.9,
+      "rainMmHr": 100,
+      "areaHa": 20
+    },
+    {
+      "name": "Mumbai Burst (180)",
+      "cRunoff": 0.85,
+      "rainMmHr": 180,
+      "areaHa": 20
+    },
+    {
+      "name": "Big Ward (100 ha)",
+      "cRunoff": 0.7,
+      "rainMmHr": 100,
+      "areaHa": 100
+    }
+  ]
+}
