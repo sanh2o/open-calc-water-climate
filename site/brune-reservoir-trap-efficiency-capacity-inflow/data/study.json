@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1451,
+    "slug": "brune-reservoir-trap-efficiency-capacity-inflow",
+    "title": "Brune Reservoir Silt-Trap Law: Why Big Dams Catch 96% of River Sediment",
+    "question": "If a river carries 10 million tonnes of silt every year, what exact fraction stays trapped forever behind a dam based purely on its capacity-to-inflow ratio?",
+    "parent": "HydroAuditSeries",
+    "section": "DV",
+    "section_name": "Water, Climate, Ocean & Earth Physics VI",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "CN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Small Weir (0.01 yr)",
+      "capInflowRatio": 0.01,
+      "sedInflowMtYr": 10
+    },
+    {
+      "name": "Seasonal Pond (0.05)",
+      "capInflowRatio": 0.05,
+      "sedInflowMtYr": 10
+    },
+    {
+      "name": "Medium Dam (0.20 yr)",
+      "capInflowRatio": 0.2,
+      "sedInflowMtYr": 10
+    },
+    {
+      "name": "Large Dam (0.50 yr)",
+      "capInflowRatio": 0.5,
+      "sedInflowMtYr": 10
+    },
+    {
+      "name": "Mega Basin (1.00 yr)",
+      "capInflowRatio": 1.0,
+      "sedInflowMtYr": 10
+    },
+    {
+      "name": "Check Dam (0.005 yr)",
+      "capInflowRatio": 0.005,
+      "sedInflowMtYr": 10
+    }
+  ]
+}

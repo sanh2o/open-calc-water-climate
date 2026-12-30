@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1453,
+    "slug": "kelvin-helmholtz-shear-cloud-billow-instability",
+    "title": "Kelvin–Helmholtz Cloud Billows: The Exact Ri < 0.25 Shear Cliff Spawning Clear-Air Turbulence",
+    "question": "When fast jet-stream wind slides over calm air beneath it, what exact Richardson number threshold rips smooth layers into breaking wave clouds?",
+    "parent": "ScienceLedger",
+    "section": "DV",
+    "section_name": "Water, Climate, Ocean & Earth Physics VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "NO"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Calm Inversion",
+      "deltaThetaK": 1.0,
+      "deltaWindMs": 5,
+      "layerM": 1000
+    },
+    {
+      "name": "Moderate Shear",
+      "deltaThetaK": 1.0,
+      "deltaWindMs": 8,
+      "layerM": 1000
+    },
+    {
+      "name": "Exact Cliff (12 m/s)",
+      "deltaThetaK": 1.0,
+      "deltaWindMs": 12,
+      "layerM": 1000
+    },
+    {
+      "name": "Violent CAT (18 m/s)",
+      "deltaThetaK": 1.0,
+      "deltaWindMs": 18,
+      "layerM": 1000
+    },
+    {
+      "name": "Strong Cap (3 K)",
+      "deltaThetaK": 3.0,
+      "deltaWindMs": 12,
+      "layerM": 1000
+    },
+    {
+      "name": "Thin Layer (500 m)",
+      "deltaThetaK": 1.0,
+      "deltaWindMs": 10,
+      "layerM": 500
+    }
+  ]
+}

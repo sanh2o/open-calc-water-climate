@@ -1,0 +1,7 @@
+name,mixHeightM,windMs,emitIndex,ventIndex,pm25,ratioVsSummer,whoMult
+"Sunny Summer",1500,4,108,6000,18,1,1.2
+"Breezy Autumn",900,3,108,2700,40,2.2222222222222223,2.6666666666666665
+"Still Evening",400,2,108,800,135,7.5,9
+"Winter Inversion",200,1.5,108,300,360,20,24
+"Severe Delhi Fog",120,1,108,120,900,50,60
+"Half Traffic (Inv.)",200,1.5,54,300,180,10,12

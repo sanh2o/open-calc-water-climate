@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1458,
+    "slug": "rossby-planetary-wave-barotropic-phase-speed",
+    "title": "Rossby Jet-Stream Heat Domes: Why Wavenumber 4–5 Waves Lock Weather in Place",
+    "question": "When the Earth's jet stream meanders east at 20 m/s, what exact planetary wavelength stalls a giant Rossby wave dead still — locking heatwaves or floods over one continent for weeks?",
+    "parent": "ScienceLedger",
+    "section": "DV",
+    "section_name": "Water, Climate, Ocean & Earth Physics VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Fast Ripple (n=8)",
+      "jetMs": 20,
+      "wavenum": 8,
+      "latDeg": 45
+    },
+    {
+      "name": "Moving Storm (n=6)",
+      "jetMs": 20,
+      "wavenum": 6,
+      "latDeg": 45
+    },
+    {
+      "name": "Near-Stall (n=5)",
+      "jetMs": 20,
+      "wavenum": 5,
+      "latDeg": 45
+    },
+    {
+      "name": "Heat Dome (n=4)",
+      "jetMs": 20,
+      "wavenum": 4,
+      "latDeg": 45
+    },
+    {
+      "name": "Retrograde (n=3)",
+      "jetMs": 20,
+      "wavenum": 3,
+      "latDeg": 45
+    },
+    {
+      "name": "Strong Jet (35 m/s)",
+      "jetMs": 35,
+      "wavenum": 5,
+      "latDeg": 45
+    }
+  ]
+}

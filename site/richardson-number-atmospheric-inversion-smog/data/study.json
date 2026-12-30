@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1459,
+    "slug": "richardson-number-atmospheric-inversion-smog",
+    "title": "Winter Inversion Smog Lid: How a 300 m Shallow Boundary Layer Multiplies PM2.5 by 5×",
+    "question": "Cities emit nearly the same morning traffic smoke in summer and winter — so why does a chilly temperature inversion spike PM2.5 from 40 to 250+ μg/m³ overnight?",
+    "parent": "IndiaEarthAtlas",
+    "section": "DV",
+    "section_name": "Water, Climate, Ocean & Earth Physics VI",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CN",
+      "US"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Sunny Summer",
+      "mixHeightM": 1500,
+      "windMs": 4.0,
+      "emitIndex": 108
+    },
+    {
+      "name": "Breezy Autumn",
+      "mixHeightM": 900,
+      "windMs": 3.0,
+      "emitIndex": 108
+    },
+    {
+      "name": "Still Evening",
+      "mixHeightM": 400,
+      "windMs": 2.0,
+      "emitIndex": 108
+    },
+    {
+      "name": "Winter Inversion",
+      "mixHeightM": 200,
+      "windMs": 1.5,
+      "emitIndex": 108
+    },
+    {
+      "name": "Severe Delhi Fog",
+      "mixHeightM": 120,
+      "windMs": 1.0,
+      "emitIndex": 108
+    },
+    {
+      "name": "Half Traffic (Inv.)",
+      "mixHeightM": 200,
+      "windMs": 1.5,
+      "emitIndex": 54
+    }
+  ]
+}

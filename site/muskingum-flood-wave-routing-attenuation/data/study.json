@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1456,
+    "slug": "muskingum-flood-wave-routing-attenuation",
+    "title": "Muskingum Flood Routing: How Floodplain Storage Shaves a Deadly Crest Downstream",
+    "question": "When a 1,000 m³/s river flood wave sweeps down a reach with travel time K = 12 hr, how do routing coefficients C₀, C₁, C₂ predict attenuation and peak delay?",
+    "parent": "GlobalFloodBench",
+    "section": "DV",
+    "section_name": "Water, Climate, Ocean & Earth Physics VI",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "GB"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Floodplain (X=0.05)",
+      "kHr": 12,
+      "weightX": 0.05,
+      "dtHr": 6
+    },
+    {
+      "name": "Natural River (X=0.20)",
+      "kHr": 12,
+      "weightX": 0.2,
+      "dtHr": 6
+    },
+    {
+      "name": "Channelized (X=0.35)",
+      "kHr": 12,
+      "weightX": 0.35,
+      "dtHr": 6
+    },
+    {
+      "name": "Pure Reservoir (X=0)",
+      "kHr": 12,
+      "weightX": 0.0,
+      "dtHr": 6
+    },
+    {
+      "name": "Matched Δt=2KX",
+      "kHr": 12,
+      "weightX": 0.25,
+      "dtHr": 6
+    },
+    {
+      "name": "Long Reach (K=24 hr)",
+      "kHr": 24,
+      "weightX": 0.2,
+      "dtHr": 6
+    }
+  ]
+}

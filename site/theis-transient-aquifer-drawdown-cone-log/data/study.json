@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1452,
+    "slug": "theis-transient-aquifer-drawdown-cone-log",
+    "title": "Theis Groundwater Drawdown Cone: Why One Pump Drops a Neighbor's Well 1 km Away",
+    "question": "If you pump a confined aquifer at 2,000 m³/day, how deeply does the underground pressure cone depress water levels 100 m vs. 1,000 m away after 1 year?",
+    "parent": "IndiaWaterSim",
+    "section": "DV",
+    "section_name": "Water, Climate, Ocean & Earth Physics VI",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "AU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "10 m · 1 Year",
+      "pumpM3d": 2000,
+      "distM": 10,
+      "days": 365
+    },
+    {
+      "name": "100 m · 1 Year",
+      "pumpM3d": 2000,
+      "distM": 100,
+      "days": 365
+    },
+    {
+      "name": "500 m · 1 Year",
+      "pumpM3d": 2000,
+      "distM": 500,
+      "days": 365
+    },
+    {
+      "name": "1,000 m · 1 Year",
+      "pumpM3d": 2000,
+      "distM": 1000,
+      "days": 365
+    },
+    {
+      "name": "100 m · 7 Days",
+      "pumpM3d": 2000,
+      "distM": 100,
+      "days": 7
+    },
+    {
+      "name": "100 m · 10 Years",
+      "pumpM3d": 2000,
+      "distM": 100,
+      "days": 3650
+    }
+  ]
+}

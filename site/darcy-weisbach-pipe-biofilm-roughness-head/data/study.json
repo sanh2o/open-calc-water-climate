@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1460,
+    "slug": "darcy-weisbach-pipe-biofilm-roughness-head",
+    "title": "Water-Pipe Roughness & Biofilm Tax: Why 5 mm of Rust Doubles Pumping Electricity",
+    "question": "If rust and biofilm narrow an old 300 mm city water main by just 10 mm and roughen its inner wall, how much extra pump electricity does the utility burn forever?",
+    "parent": "IndiaWaterSim",
+    "section": "DV",
+    "section_name": "Water, Climate, Ocean & Earth Physics VI",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "New PVC (300mm)",
+      "diameterMm": 300,
+      "roughnessMm": 0.01,
+      "flowLps": 100
+    },
+    {
+      "name": "Clean Steel (300mm)",
+      "diameterMm": 300,
+      "roughnessMm": 0.05,
+      "flowLps": 100
+    },
+    {
+      "name": "Light Biofilm (290mm)",
+      "diameterMm": 290,
+      "roughnessMm": 0.5,
+      "flowLps": 100
+    },
+    {
+      "name": "Aged Iron (280mm)",
+      "diameterMm": 280,
+      "roughnessMm": 1.5,
+      "flowLps": 100
+    },
+    {
+      "name": "Rusted Main (270mm)",
+      "diameterMm": 270,
+      "roughnessMm": 3.0,
+      "flowLps": 100
+    },
+    {
+      "name": "Choked Pipe (250mm)",
+      "diameterMm": 250,
+      "roughnessMm": 5.0,
+      "flowLps": 100
+    }
+  ]
+}

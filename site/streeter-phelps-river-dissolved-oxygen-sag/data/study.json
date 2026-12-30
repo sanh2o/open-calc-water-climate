@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1454,
+    "slug": "streeter-phelps-river-dissolved-oxygen-sag",
+    "title": "Streeter–Phelps River Oxygen Sag: Pinpointing the Exact Kilometer Where Fish Suffocate",
+    "question": "When untreated sewage dumps BOD load into a flowing river, why does dissolved oxygen drop to its deadliest low MILES downstream rather than right at the pipe?",
+    "parent": "HydroAuditSeries",
+    "section": "DV",
+    "section_name": "Water, Climate, Ocean & Earth Physics VI",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Treated Effluent (6)",
+      "bodMgL": 6,
+      "kdPerDay": 0.3,
+      "krPerDay": 0.6
+    },
+    {
+      "name": "Moderate Dump (15)",
+      "bodMgL": 15,
+      "kdPerDay": 0.3,
+      "krPerDay": 0.6
+    },
+    {
+      "name": "Raw Sewage (25)",
+      "bodMgL": 25,
+      "kdPerDay": 0.3,
+      "krPerDay": 0.6
+    },
+    {
+      "name": "Fast Rapids (kr=1.5)",
+      "bodMgL": 25,
+      "kdPerDay": 0.3,
+      "krPerDay": 1.5
+    },
+    {
+      "name": "Sluggish Pool (kr=0.35)",
+      "bodMgL": 25,
+      "kdPerDay": 0.3,
+      "krPerDay": 0.35
+    },
+    {
+      "name": "Severe Spill (40)",
+      "bodMgL": 40,
+      "kdPerDay": 0.3,
+      "krPerDay": 0.6
+    }
+  ]
+}

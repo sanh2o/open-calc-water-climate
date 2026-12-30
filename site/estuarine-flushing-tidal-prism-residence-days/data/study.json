@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1457,
+    "slug": "estuarine-flushing-tidal-prism-residence-days",
+    "title": "Estuary Tidal-Prism Flushing: Why Dirty Harbor Water Traps Pollutants for Weeks",
+    "question": "If tides sweep 20% of a harbor's volume out to sea every 12.4 hours, why does a pollutant spill linger for WEEKS instead of clearing in 5 tides?",
+    "parent": "GlobalFloodBench",
+    "section": "DV",
+    "section_name": "Water, Climate, Ocean & Earth Physics VI",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "GB",
+      "US"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Open Bay (b=0%)",
+      "prismFrac": 0.2,
+      "returnPct": 0,
+      "tideHr": 12.42
+    },
+    {
+      "name": "Modest Return (30%)",
+      "prismFrac": 0.2,
+      "returnPct": 30,
+      "tideHr": 12.42
+    },
+    {
+      "name": "Sluggish Inlet (70%)",
+      "prismFrac": 0.2,
+      "returnPct": 70,
+      "tideHr": 12.42
+    },
+    {
+      "name": "Micro-Tide (5%, b=50%)",
+      "prismFrac": 0.05,
+      "returnPct": 50,
+      "tideHr": 12.42
+    },
+    {
+      "name": "Fundy Macro (50%)",
+      "prismFrac": 0.5,
+      "returnPct": 20,
+      "tideHr": 12.42
+    },
+    {
+      "name": "Choked Lagoon (85%)",
+      "prismFrac": 0.15,
+      "returnPct": 85,
+      "tideHr": 12.42
+    }
+  ]
+}

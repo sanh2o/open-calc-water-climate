@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-water-climate",
   "theme": "Water, earth & climate",
-  "title": "Water, Earth & Climate Studies (123)",
-  "count": 123,
+  "title": "Water, Earth & Climate Studies (133)",
+  "count": 133,
   "studies": [
     {
       "num": 113,
@@ -3196,6 +3196,276 @@
       "tone": "terra",
       "status": "published",
       "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1451,
+      "slug": "brune-reservoir-trap-efficiency-capacity-inflow",
+      "chunk": 136,
+      "section": "DV",
+      "section_name": "Water, Climate, Ocean & Earth Physics VI",
+      "title": "Brune Reservoir Silt-Trap Law: Why Big Dams Catch 96% of River Sediment",
+      "question": "If a river carries 10 million tonnes of silt every year, what exact fraction stays trapped forever behind a dam based purely on its capacity-to-inflow ratio?",
+      "hook": "Brune's median curve E = 1 − 1/(1 + 0.0021·D·C/I) shows storage",
+      "key_stat": "Under Brune's (1953) classic median empirical curve, a tiny run-of-river weir (C/I = 0.01 yr) traps 60.4% of incoming silt (letting 39.6% pass) — whereas a major multi-year reservoir (C/I = 1.0 yr) traps over 99% of incoming river sediment, starving coastal deltas while shrinking its own lifespan!",
+      "blurb": "Brune (1953) reservoir sediment trap-efficiency calculator estimating trapped %, downstream silt pass-through, and annual storage loss from capacity/inflow ratio.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "CN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1452,
+      "slug": "theis-transient-aquifer-drawdown-cone-log",
+      "chunk": 136,
+      "section": "DV",
+      "section_name": "Water, Climate, Ocean & Earth Physics VI",
+      "title": "Theis Groundwater Drawdown Cone: Why One Pump Drops a Neighbor's Well 1 km Away",
+      "question": "If you pump a confined aquifer at 2,000 m³/day, how deeply does the underground pressure cone depress water levels 100 m vs. 1,000 m away after 1 year?",
+      "hook": "Theis's well function W(u) stretches drawdown logarithmically",
+      "key_stat": "Under the exact Theis (1935) transient well equation (T = 200 m²/d, S = 10⁻⁴), pumping 2,000 m³/day drops water 9.6 m at r = 100 m after 365 days — AND STILL drops a neighbor's well 1 km away by 5.9 m, proving aquifers connect entire valleys invisibly!",
+      "blurb": "Exact Theis (1935) transient confined-aquifer drawdown calculator using the exponential-integral well function W(u) across distance, time, and transmissivity.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "AU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1453,
+      "slug": "kelvin-helmholtz-shear-cloud-billow-instability",
+      "chunk": 136,
+      "section": "DV",
+      "section_name": "Water, Climate, Ocean & Earth Physics VI",
+      "title": "Kelvin–Helmholtz Cloud Billows: The Exact Ri < 0.25 Shear Cliff Spawning Clear-Air Turbulence",
+      "question": "When fast jet-stream wind slides over calm air beneath it, what exact Richardson number threshold rips smooth layers into breaking wave clouds?",
+      "hook": "Miles–Howard theorem guarantees stability above Ri = 0.25 —",
+      "key_stat": "Under the exact Miles–Howard gradient Richardson criterion Ri = (g/T)·(ΔT/Δz) / (Δu/Δz)², a 1,000 m layer warming 1.0 °C stays dead smooth if wind shear is 5 m/s (Ri = 1.38) — yet accelerate shear to 12 m/s and Ri drops to 0.239 (< 0.25!), erupting into curling Kelvin–Helmholtz billows and clear-air turbulence!",
+      "blurb": "Exact atmospheric gradient Richardson number calculator checking Miles–Howard Ri < 0.25 Kelvin–Helmholtz wave instability and turbulence onset.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "NO"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1454,
+      "slug": "streeter-phelps-river-dissolved-oxygen-sag",
+      "chunk": 136,
+      "section": "DV",
+      "section_name": "Water, Climate, Ocean & Earth Physics VI",
+      "title": "Streeter–Phelps River Oxygen Sag: Pinpointing the Exact Kilometer Where Fish Suffocate",
+      "question": "When untreated sewage dumps BOD load into a flowing river, why does dissolved oxygen drop to its deadliest low MILES downstream rather than right at the pipe?",
+      "hook": "Competing decay (k_d) and reaeration (k_r) carve a classic DO sag",
+      "key_stat": "When sewage spikes river BOD to 25 mg/L in a 1.5 km/hr stream (k_d = 0.3/d, k_r = 0.6/d), dissolved oxygen starts healthy at 8.5 mg/L right at the pipe — then plunges to a deadly 2.62 mg/L sag trough 2.24 days (~81 km!) downstream before recovering!",
+      "blurb": "Exact Streeter–Phelps (1925) river dissolved-oxygen sag curve calculator pinpointing critical travel time, distance downstream (km), and minimum DO mg/L.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1455,
+      "slug": "dupuit-forchheimer-unconfined-well-seepage",
+      "chunk": 136,
+      "section": "DV",
+      "section_name": "Water, Climate, Ocean & Earth Physics VI",
+      "title": "Unconfined Well Yield: Why Doubling Well Diameter Only Adds +9% More Water",
+      "question": "If a farmer drills a 60 cm wide open well instead of a 15 cm borewell in the exact same sandy aquifer, how much extra water flow does 4× wider rock actually buy?",
+      "hook": "Dupuit–Forchheimer scales yield as 1 / ln(R / r_w) — crushing",
+      "key_stat": "Under the exact Dupuit–Forchheimer water-table equation Q = πK(h₀² − h_w²) / ln(R / r_w), quadrupling well radius from 0.075 m to 0.30 m (16× more excavation!) increases steady yield by only +23.8% — because groundwater flow is governed by the logarithm of radius!",
+      "blurb": "Exact Dupuit–Forchheimer unconfined phreatic well calculator quantifying steady discharge Q (m³/day) across well radius, aquifer thickness, and conductivity K.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "PK",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1456,
+      "slug": "muskingum-flood-wave-routing-attenuation",
+      "chunk": 136,
+      "section": "DV",
+      "section_name": "Water, Climate, Ocean & Earth Physics VI",
+      "title": "Muskingum Flood Routing: How Floodplain Storage Shaves a Deadly Crest Downstream",
+      "question": "When a 1,000 m³/s river flood wave sweeps down a reach with travel time K = 12 hr, how do routing coefficients C₀, C₁, C₂ predict attenuation and peak delay?",
+      "hook": "Muskingum coefficients C₀+C₁+C₂ = 1 balance pure translation vs",
+      "key_stat": "For Muskingum parameters K = 12 hr and time step Δt = 6 hr, a steep concrete channel (X = 0.45) translates the crest sharply with C₀ = −0.03 (numerical dip!) — while a wide natural floodplain (X = 0.10) spreads weight cleanly (C₀ = 0.28, C₁ = 0.44, C₂ = 0.28) attenuating the flood crest!",
+      "blurb": "Exact Muskingum hydrologic flood-routing calculator computing weighting coefficients C₀, C₁, C₂, Courant stability check, and routed peak estimate.",
+      "parent": "GlobalFloodBench",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "GB"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1457,
+      "slug": "estuarine-flushing-tidal-prism-residence-days",
+      "chunk": 136,
+      "section": "DV",
+      "section_name": "Water, Climate, Ocean & Earth Physics VI",
+      "title": "Estuary Tidal-Prism Flushing: Why Dirty Harbor Water Traps Pollutants for Weeks",
+      "question": "If tides sweep 20% of a harbor's volume out to sea every 12.4 hours, why does a pollutant spill linger for WEEKS instead of clearing in 5 tides?",
+      "hook": "Returning flood-tide water multiplies flushing time by 1 / (1 − b)",
+      "key_stat": "Under the exact Ketchum tidal-prism law T_f = V·T / [P·(1 − b)], a bay with 20% tidal exchange (P/V = 0.2) and zero return flow (b = 0) clears in 2.6 days — yet if 70% of outgoing water simply washes back in on the next high tide (b = 0.7), residence time balloons 3.3× to 8.6 days!",
+      "blurb": "Exact tidal-prism estuarine flushing calculator computing mean pollutant residence days across bay volume, tidal prism ratio P/V, and return-flow fraction b.",
+      "parent": "GlobalFloodBench",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "GB",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1458,
+      "slug": "rossby-planetary-wave-barotropic-phase-speed",
+      "chunk": 136,
+      "section": "DV",
+      "section_name": "Water, Climate, Ocean & Earth Physics VI",
+      "title": "Rossby Jet-Stream Heat Domes: Why Wavenumber 4–5 Waves Lock Weather in Place",
+      "question": "When the Earth's jet stream meanders east at 20 m/s, what exact planetary wavelength stalls a giant Rossby wave dead still — locking heatwaves or floods over one continent for weeks?",
+      "hook": "Barotropic dispersion c = U − β/k² hits zero speed at blocking",
+      "key_stat": "At mid-latitude 45°N (β = 1.61×10⁻¹¹ m⁻¹·s⁻¹) with a 20 m/s jet stream, short ripples (n = 8, ~3,540 km) race eastward at +14.9 m/s — while giant planetary wave n = 4 (~7,080 km) stalls almost dead still at −0.4 m/s, pinning heat domes over Europe or North America!",
+      "blurb": "Exact barotropic Rossby planetary-wave dispersion calculator computing phase speed c = U − β/k², wavelength, and exact stationary blocking wavenumber.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1459,
+      "slug": "richardson-number-atmospheric-inversion-smog",
+      "chunk": 136,
+      "section": "DV",
+      "section_name": "Water, Climate, Ocean & Earth Physics VI",
+      "title": "Winter Inversion Smog Lid: How a 300 m Shallow Boundary Layer Multiplies PM2.5 by 5×",
+      "question": "Cities emit nearly the same morning traffic smoke in summer and winter — so why does a chilly temperature inversion spike PM2.5 from 40 to 250+ μg/m³ overnight?",
+      "hook": "Box-model concentration C = E / (u · H) explodes inversely as",
+      "key_stat": "Under the classic urban ventilation box model C = E / (u · H), shrinking mixing height H from 1,500 m (sunny afternoon) to 200 m (winter inversion lid) and calm wind from 4 m/s to 1.5 m/s explodes city PM2.5 by EXACTLY 20× — turning mild 18 μg/m³ air into toxic 360 μg/m³ smog without adding a single car!",
+      "blurb": "Urban boundary-layer ventilation-index box-model calculator computing PM2.5 accumulation across inversion mixing height H, wind speed u, and emission flux.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CN",
+        "US"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1460,
+      "slug": "darcy-weisbach-pipe-biofilm-roughness-head",
+      "chunk": 136,
+      "section": "DV",
+      "section_name": "Water, Climate, Ocean & Earth Physics VI",
+      "title": "Water-Pipe Roughness & Biofilm Tax: Why 5 mm of Rust Doubles Pumping Electricity",
+      "question": "If rust and biofilm narrow an old 300 mm city water main by just 10 mm and roughen its inner wall, how much extra pump electricity does the utility burn forever?",
+      "hook": "Head loss scales as f / D⁵ — punishing even tiny diameter losses",
+      "key_stat": "Holding flow constant at 100 L/s through a 1 km water main, aging from smooth new PVC (D = 300 mm, ε = 0.01 mm) to rusted tuberculated iron (D = 270 mm, ε = 3 mm) raises Swamee–Jain friction 2.7× and D⁵ drag 1.7× — surging annual pump electricity by EXACTLY 4.5×!",
+      "blurb": "Swamee–Jain / Darcy–Weisbach municipal water-main friction calculator quantifying pump head loss and electricity surge from pipe rust, biofilm, and diameter narrowing.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
       "tab_labels": [
         "Overview",
         "Calculator",

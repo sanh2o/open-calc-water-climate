@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1455,
+    "slug": "dupuit-forchheimer-unconfined-well-seepage",
+    "title": "Unconfined Well Yield: Why Doubling Well Diameter Only Adds +9% More Water",
+    "question": "If a farmer drills a 60 cm wide open well instead of a 15 cm borewell in the exact same sandy aquifer, how much extra water flow does 4× wider rock actually buy?",
+    "parent": "IndiaWaterSim",
+    "section": "DV",
+    "section_name": "Water, Climate, Ocean & Earth Physics VI",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "PK",
+      "US"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Narrow Bore (r=0.05m)",
+      "wellRadiusM": 0.05,
+      "kMday": 10,
+      "drawdownM": 5
+    },
+    {
+      "name": "Standard (r=0.10m)",
+      "wellRadiusM": 0.1,
+      "kMday": 10,
+      "drawdownM": 5
+    },
+    {
+      "name": "Wide Bore (r=0.30m)",
+      "wellRadiusM": 0.3,
+      "kMday": 10,
+      "drawdownM": 5
+    },
+    {
+      "name": "Open Dug Well (1.5m)",
+      "wellRadiusM": 1.5,
+      "kMday": 10,
+      "drawdownM": 5
+    },
+    {
+      "name": "Coarse Gravel (K=40)",
+      "wellRadiusM": 0.1,
+      "kMday": 40,
+      "drawdownM": 5
+    },
+    {
+      "name": "Fine Silt (K=2)",
+      "wellRadiusM": 0.1,
+      "kMday": 2,
+      "drawdownM": 5
+    }
+  ]
+}

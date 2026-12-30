@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Kelvin–Helmholtz Cloud Billows: The Exact Ri &lt; 0.25 Shear Cliff Spawning Clear-Air Turbulence</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1453</div>
+  <h1>How Kelvin–Helmholtz Cloud Billows: The Exact Ri &lt; 0.25 Shear Cliff Spawning Clear-Air Turbulence is computed</h1>
+  <p class="thesis">Exact bulk gradient Richardson number across a stratified air layer (T₀ = 285 K, g = 9.80665 m/s²) checked against the Miles–Howard Ri = 0.25 threshold.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Ri = (g / T₀) · (Δθ · Δz) / Δu²   |   Billows if Ri &lt; 0.25</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Miles, J. W. (1961) / Howard, L. N. (1961), J. Fluid Mech.:</strong> Note on a theorem of John W. Miles — critical Richardson number ¼.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Bulk approximation across thickness Δz may miss razor-thin sub-layers where local Ri already sits below 0.25.</li><li>Necessary but not always sufficient: finite-amplitude disturbances can overturn slightly above 0.25.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Shear Billows", "brandSub": "Richardson Ri < 0.25", "repo": "https://github.com/sanh2o/open-calc-water-climate", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>
