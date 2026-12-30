@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1753,
+    "slug": "rouse-number-suspended-river-silt-profile",
+    "title": "Rouse Number (Z): Why Silt Muds the Whole River While Sand Hops the Bed",
+    "question": "What exact dimensionless balance separates suspended muddy washload from rolling sand and gravel?",
+    "parent": "HydroAuditSeries",
+    "section": "EZ",
+    "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CN",
+      "US"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Fine Silt (0.01 m/s)",
+      "wsMs": 0.01,
+      "uStarMs": 0.1
+    },
+    {
+      "name": "Very Fine Sand (0.03)",
+      "wsMs": 0.03,
+      "uStarMs": 0.1
+    },
+    {
+      "name": "Medium Sand (0.06)",
+      "wsMs": 0.06,
+      "uStarMs": 0.1
+    },
+    {
+      "name": "Coarse Sand (0.10)",
+      "wsMs": 0.1,
+      "uStarMs": 0.1
+    },
+    {
+      "name": "Pea Gravel (0.20)",
+      "wsMs": 0.2,
+      "uStarMs": 0.1
+    },
+    {
+      "name": "Flood u*=0.25 (0.06)",
+      "wsMs": 0.06,
+      "uStarMs": 0.25
+    }
+  ]
+}

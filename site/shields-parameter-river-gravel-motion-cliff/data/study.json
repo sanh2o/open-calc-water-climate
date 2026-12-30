@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1752,
+    "slug": "shields-parameter-river-gravel-motion-cliff",
+    "title": "Shields Sediment Cliff: Exact River Depth That Moves Boulders Downstream",
+    "question": "A quiet mountain stream flows peacefully over 2 cm cobbles — what flood depth suddenly flips the entire riverbed into motion?",
+    "parent": "HydroAuditSeries",
+    "section": "EZ",
+    "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "NP"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Shallow (0.15 m)",
+      "depthM": 0.15,
+      "slopePct": 0.5,
+      "grainMm": 20
+    },
+    {
+      "name": "Threshold (0.31 m)",
+      "depthM": 0.31,
+      "slopePct": 0.5,
+      "grainMm": 20
+    },
+    {
+      "name": "Flood (1.0 m)",
+      "depthM": 1.0,
+      "slopePct": 0.5,
+      "grainMm": 20
+    },
+    {
+      "name": "Fine Sand (1 mm)",
+      "depthM": 0.15,
+      "slopePct": 0.1,
+      "grainMm": 1
+    },
+    {
+      "name": "Cobble (100 mm)",
+      "depthM": 1.0,
+      "slopePct": 0.5,
+      "grainMm": 100
+    },
+    {
+      "name": "Steep 2% Torrent",
+      "depthM": 0.8,
+      "slopePct": 2.0,
+      "grainMm": 100
+    }
+  ]
+}

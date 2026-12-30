@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1756,
+    "slug": "gumbel-extreme-value-100yr-flood-return-m3s",
+    "title": "Gumbel 100-Year Flood: Sizing Dam Spillways From Annual Peak Rivers",
+    "question": "If a river's average annual peak flood is 500 m³/s (σ = 150 m³/s), how massive is its 100-year or 1,000-year flood?",
+    "parent": "HydroAuditSeries",
+    "section": "EZ",
+    "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "2-Yr Median",
+      "returnYr": 2,
+      "meanQ": 500,
+      "stdQ": 150
+    },
+    {
+      "name": "10-Yr Flood",
+      "returnYr": 10,
+      "meanQ": 500,
+      "stdQ": 150
+    },
+    {
+      "name": "50-Yr Flood",
+      "returnYr": 50,
+      "meanQ": 500,
+      "stdQ": 150
+    },
+    {
+      "name": "100-Yr Design",
+      "returnYr": 100,
+      "meanQ": 500,
+      "stdQ": 150
+    },
+    {
+      "name": "1,000-Yr Dam",
+      "returnYr": 1000,
+      "meanQ": 500,
+      "stdQ": 150
+    },
+    {
+      "name": "Flashy (σ=300)",
+      "returnYr": 100,
+      "meanQ": 500,
+      "stdQ": 300
+    }
+  ]
+}

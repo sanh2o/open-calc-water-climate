@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1751,
+    "slug": "colebrook-haaland-pipe-friction-moody-factor",
+    "title": "Moody Pipe Friction (Haaland): Exact Darcy Factor Without Iteration",
+    "question": "How closely does Haaland's single-line explicit formula match the implicit Colebrook–White Moody chart across smooth PVC to rusty iron?",
+    "parent": "IndiaWaterSim",
+    "section": "EZ",
+    "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Smooth PVC (1e-5)",
+      "re": 100000,
+      "relRough": 1e-05
+    },
+    {
+      "name": "Commercial Steel",
+      "re": 100000,
+      "relRough": 0.0002
+    },
+    {
+      "name": "Aged Iron (0.002)",
+      "re": 100000,
+      "relRough": 0.002
+    },
+    {
+      "name": "Very Rough (0.01)",
+      "re": 100000,
+      "relRough": 0.01
+    },
+    {
+      "name": "High Re Smooth (1e7)",
+      "re": 10000000,
+      "relRough": 1e-05
+    },
+    {
+      "name": "High Re Rough (1e7)",
+      "re": 10000000,
+      "relRough": 0.01
+    }
+  ]
+}

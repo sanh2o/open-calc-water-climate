@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1759,
+    "slug": "scs-triangular-unit-hydrograph-peak-qp-lag",
+    "title": "SCS Unit Hydrograph: Exact Peak Flood Flow From 1 cm of Excess Rain",
+    "question": "When 1 cm of runoff hits a 25 km² watershed in 1 hour, what exact peak cubic-meters-per-second hits the town culvert?",
+    "parent": "HydroAuditSeries",
+    "section": "EZ",
+    "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow Rural (T_p=5 h)",
+      "areaKm2": 25,
+      "tpHr": 5.0,
+      "rainCm": 1
+    },
+    {
+      "name": "Normal (T_p=2.5 h)",
+      "areaKm2": 25,
+      "tpHr": 2.5,
+      "rainCm": 1
+    },
+    {
+      "name": "Fast Urban (T_p=1 h)",
+      "areaKm2": 25,
+      "tpHr": 1.0,
+      "rainCm": 1
+    },
+    {
+      "name": "Heavy 5 cm Storm",
+      "areaKm2": 25,
+      "tpHr": 2.5,
+      "rainCm": 5
+    },
+    {
+      "name": "Large Basin (100 km²)",
+      "areaKm2": 100,
+      "tpHr": 4.0,
+      "rainCm": 1
+    },
+    {
+      "name": "Tiny Culvert (4 km²)",
+      "areaKm2": 4,
+      "tpHr": 0.5,
+      "rainCm": 2
+    }
+  ]
+}

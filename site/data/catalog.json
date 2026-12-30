@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-water-climate",
   "theme": "Water, earth & climate",
-  "title": "Water, Earth & Climate Studies (153)",
-  "count": 153,
+  "title": "Water, Earth & Climate Studies (163)",
+  "count": 163,
   "studies": [
     {
       "num": 113,
@@ -4004,6 +4004,276 @@
         "AU"
       ],
       "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1751,
+      "slug": "colebrook-haaland-pipe-friction-moody-factor",
+      "chunk": 166,
+      "section": "EZ",
+      "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+      "title": "Moody Pipe Friction (Haaland): Exact Darcy Factor Without Iteration",
+      "question": "How closely does Haaland's single-line explicit formula match the implicit Colebrook–White Moody chart across smooth PVC to rusty iron?",
+      "hook": "1/√f = −1.8 · log₁₀[(ε/3.7D)^1.11 + 6.9/Re] —",
+      "key_stat": "At Re = 100,000, a glassy smooth pipe (ε/D = 0.00001) runs at Darcy f = 0.0179 — while rough cast iron (ε/D = 0.01) more than doubles friction straight to f = 0.0385 (+116% pump power!)",
+      "blurb": "Exact Haaland (1983) explicit Moody-chart Darcy friction factor calculator comparing smooth vs. rough turbulent pipes.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1752,
+      "slug": "shields-parameter-river-gravel-motion-cliff",
+      "chunk": 166,
+      "section": "EZ",
+      "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+      "title": "Shields Sediment Cliff: Exact River Depth That Moves Boulders Downstream",
+      "question": "A quiet mountain stream flows peacefully over 2 cm cobbles — what flood depth suddenly flips the entire riverbed into motion?",
+      "hook": "θ* = (h · S) / [(s − 1) · d] ≥ 0.047 —",
+      "key_stat": "For quartz gravel (s = 2.65, d = 20 mm) on a 0.5% slope, Shields stress crosses the 0.047 threshold at exact flood depth h = 0.31 m! Deeper than 31 cm, the whole gravel bed starts rolling downstream!",
+      "blurb": "Exact Shields (1936) incipient sediment-motion calculator determining critical flood depth to mobilize sand, gravel, and boulders.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "NP"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1753,
+      "slug": "rouse-number-suspended-river-silt-profile",
+      "chunk": 166,
+      "section": "EZ",
+      "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+      "title": "Rouse Number (Z): Why Silt Muds the Whole River While Sand Hops the Bed",
+      "question": "What exact dimensionless balance separates suspended muddy washload from rolling sand and gravel?",
+      "hook": "Rouse Z = w_s / (0.41 · u*) flips transport modes —",
+      "key_stat": "When shear velocity u* = 0.10 m/s, fine silt (w_s = 0.01 m/s) hits Rouse Z = 0.24 (uniform muddy plume!) — coarse sand (w_s = 0.10 m/s) hits Z = 2.44, staying strictly trapped bouncing along the riverbed!",
+      "blurb": "Exact Rouse (1937) sediment-suspension number calculator classifying washload, suspended load, and bedload.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CN",
+        "US"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1754,
+      "slug": "horton-soil-infiltration-decay-storm-runoff",
+      "chunk": 166,
+      "section": "EZ",
+      "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+      "title": "Horton Infiltration Decay: Why Clay Streets Flood 15 Minutes Into Rain",
+      "question": "Dry soil drinks heavy rain greedily at minute 0 — how fast does infiltration capacity decay toward soggy steady-state clay?",
+      "hook": "f(t) = f_c + (f₀ − f_c) · e^(−k·t) —",
+      "key_stat": "When dry loam starts at f₀ = 80 mm/h and decays (k = 2.0/hr) toward saturated f_c = 10 mm/h, after just 1 hour soak rate plunges straight to 19.5 mm/h — dumping 80% of a 100 mm/h storm as street runoff!",
+      "blurb": "Exact Horton (1933) exponential soil-infiltration decay calculator comparing dry start vs. saturated runoff.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "AU"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1755,
+      "slug": "green-ampt-wetting-front-infiltration-rate",
+      "chunk": 166,
+      "section": "EZ",
+      "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+      "title": "Green–Ampt Soil Physics: Why Sandy Soil Drinks 20× Faster Than Clay",
+      "question": "As a wetting front sinks deeper underground, how does capillary suction keep pulling storm water down into dry soil?",
+      "hook": "f = K · (1 + ψ·Δθ / F) drives early suction —",
+      "key_stat": "Under exact Green–Ampt physics at F = 20 mm cumulative soak, clay (K = 0.5 mm/h) manages just 2.2 mm/h — while sandy loam (K = 25 mm/h) gulps down 69 mm/h (31× faster!)",
+      "blurb": "Exact Green–Ampt (1911) physical wetting-front infiltration calculator comparing sand, loam, silt, and clay.",
+      "parent": "IndiaWaterSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "AU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1756,
+      "slug": "gumbel-extreme-value-100yr-flood-return-m3s",
+      "chunk": 166,
+      "section": "EZ",
+      "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+      "title": "Gumbel 100-Year Flood: Sizing Dam Spillways From Annual Peak Rivers",
+      "question": "If a river's average annual peak flood is 500 m³/s (σ = 150 m³/s), how massive is its 100-year or 1,000-year flood?",
+      "hook": "Q_T = μ + K_T · σ grows logarithmically with T —",
+      "key_stat": "Under exact Gumbel Type-I extreme-value theory (μ = 500, σ = 150 m³/s), the 10-year flood hits 696 m³/s, the 100-year hits 970 m³/s, and the 1,000-year spillway design leaps straight to 1,240 m³/s!",
+      "blurb": "Exact Gumbel (1958) Type-I extreme-value flood-frequency calculator projecting T-year design discharges.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1757,
+      "slug": "stefan-lake-ice-thickness-freezing-deg-days",
+      "chunk": 166,
+      "section": "EZ",
+      "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+      "title": "Stefan Lake Ice Law: Why Thickening Ice Slows Down as √Degree-Days",
+      "question": "If 100 freezing degree-days (°C·days) grow 22 cm of lake ice, how many freezing days are needed to double ice thickness to 44 cm?",
+      "hook": "h = α · √FDD self-insulates as it thickens —",
+      "key_stat": "Under Stefan's (1891) classic lake-ice law (α = 2.7 cm/√(°C·d)), 100 FDD grows 27 cm of clear ice (safe for walking!) — doubling thickness to 54 cm demands 400 FDD (4× longer winter freeze!)",
+      "blurb": "Exact Stefan (1891) square-root freezing-degree-day lake-ice growth calculator illustrating thermal self-insulation.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "CA",
+        "NO",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1758,
+      "slug": "buys-ballot-gradient-wind-cyclone-spin-cap",
+      "chunk": 166,
+      "section": "EZ",
+      "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+      "title": "Gradient Wind Balance: Why Anticyclones Have a Strict Speed Ceiling!",
+      "question": "A low-pressure hurricane can spin at 250 km/h — why can a high-pressure ridge NEVER spin faster than v_max = f·R / 2?",
+      "hook": "Exact quadratic discriminant drops negative in highs —",
+      "key_stat": "At 45°N (f = 1.03×10⁻⁴ s⁻¹) with curvature radius R = 500 km, a high-pressure anticyclone hits a hard mathematical wind speed ceiling at v_max = 25.8 m/s (93 km/h) — explaining calm sunny highs!",
+      "blurb": "Exact atmospheric gradient-wind speed ceiling calculator comparing low-pressure cyclones vs. capped high-pressure anticyclones.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1759,
+      "slug": "scs-triangular-unit-hydrograph-peak-qp-lag",
+      "chunk": 166,
+      "section": "EZ",
+      "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+      "title": "SCS Unit Hydrograph: Exact Peak Flood Flow From 1 cm of Excess Rain",
+      "question": "When 1 cm of runoff hits a 25 km² watershed in 1 hour, what exact peak cubic-meters-per-second hits the town culvert?",
+      "hook": "Q_p = 2.08 · A / T_p (exact metric triangle) —",
+      "key_stat": "Under the classic NRCS/SCS triangular unit hydrograph (exact base T_b = 2.67·T_p), a 25 km² watershed peaking in T_p = 2.5 hrs delivers 20.8 m³/s per cm of rain — shrinking lag to 1.0 hr explodes peak flow 2.5× to 52.0 m³/s!",
+      "blurb": "Exact NRCS/SCS metric triangular unit-hydrograph calculator sizing peak flood discharge and recession base time.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1760,
+      "slug": "dry-vs-moist-adiabatic-lapse-rate-foehn-c",
+      "chunk": 166,
+      "section": "EZ",
+      "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+      "title": "Foehn Wind Heating: Why Mountain Air Drops Hotter Than It Climbed!",
+      "question": "If moist 20 °C air climbs a 3 km ridge, dumps rain, and tumbles back down dry — why does it arrive in the leeward valley roasting at ~29 °C?",
+      "hook": "Dry 9.8 °C/km vs. moist 5.5 °C/km releases latent heat —",
+      "key_stat": "Starting at 20 °C and crossing a 3,000 m range (condensing at 1,000 m): moist air cools just −11.0 °C over the top 2 km, yet descends dry warming +29.4 °C — arriving at 28.6 °C (+8.6 °C warmer than it began!)",
+      "blurb": "Exact dry vs. moist adiabatic lapse-rate calculator reproducing Chinook/Foehn rain-shadow warming over mountain ranges.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CH",
+        "IN"
+      ],
+      "tone": "ochre",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

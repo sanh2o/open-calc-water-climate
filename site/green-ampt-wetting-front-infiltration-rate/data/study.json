@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1755,
+    "slug": "green-ampt-wetting-front-infiltration-rate",
+    "title": "Green–Ampt Soil Physics: Why Sandy Soil Drinks 20× Faster Than Clay",
+    "question": "As a wetting front sinks deeper underground, how does capillary suction keep pulling storm water down into dry soil?",
+    "parent": "IndiaWaterSim",
+    "section": "EZ",
+    "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "AU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Heavy Clay (0.5 mm/h)",
+      "kMmHr": 0.5,
+      "psiMm": 316,
+      "dTheta": 0.22,
+      "cumFMm": 20
+    },
+    {
+      "name": "Silt Loam (6.5 mm/h)",
+      "kMmHr": 6.5,
+      "psiMm": 167,
+      "dTheta": 0.25,
+      "cumFMm": 20
+    },
+    {
+      "name": "Loam (13 mm/h)",
+      "kMmHr": 13.0,
+      "psiMm": 89,
+      "dTheta": 0.28,
+      "cumFMm": 20
+    },
+    {
+      "name": "Sandy Loam (25 mm/h)",
+      "kMmHr": 25.0,
+      "psiMm": 110,
+      "dTheta": 0.32,
+      "cumFMm": 20
+    },
+    {
+      "name": "Deep Wet (F=100 mm)",
+      "kMmHr": 25.0,
+      "psiMm": 110,
+      "dTheta": 0.32,
+      "cumFMm": 100
+    },
+    {
+      "name": "Fresh Surface (F=5 mm)",
+      "kMmHr": 25.0,
+      "psiMm": 110,
+      "dTheta": 0.32,
+      "cumFMm": 5
+    }
+  ]
+}

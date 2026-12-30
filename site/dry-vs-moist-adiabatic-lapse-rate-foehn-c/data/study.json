@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1760,
+    "slug": "dry-vs-moist-adiabatic-lapse-rate-foehn-c",
+    "title": "Foehn Wind Heating: Why Mountain Air Drops Hotter Than It Climbed!",
+    "question": "If moist 20 °C air climbs a 3 km ridge, dumps rain, and tumbles back down dry — why does it arrive in the leeward valley roasting at ~29 °C?",
+    "parent": "ScienceLedger",
+    "section": "EZ",
+    "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CH",
+      "IN"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Dry Hill (3 km, no cloud)",
+      "startC": 20,
+      "peakKm": 3.0,
+      "cloudKm": 3.0
+    },
+    {
+      "name": "Low Cloud (1 km)",
+      "startC": 20,
+      "peakKm": 3.0,
+      "cloudKm": 1.0
+    },
+    {
+      "name": "Monsoon Ghat (0.5 km)",
+      "startC": 28,
+      "peakKm": 1.8,
+      "cloudKm": 0.5
+    },
+    {
+      "name": "Tall Andes (5 km, 1 km)",
+      "startC": 22,
+      "peakKm": 5.0,
+      "cloudKm": 1.0
+    },
+    {
+      "name": "Rockies Chinook (4 km)",
+      "startC": 10,
+      "peakKm": 4.0,
+      "cloudKm": 1.5
+    },
+    {
+      "name": "Sea-Level Cloud (0 km)",
+      "startC": 20,
+      "peakKm": 3.0,
+      "cloudKm": 0.0
+    }
+  ]
+}

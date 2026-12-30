@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1757,
+    "slug": "stefan-lake-ice-thickness-freezing-deg-days",
+    "title": "Stefan Lake Ice Law: Why Thickening Ice Slows Down as √Degree-Days",
+    "question": "If 100 freezing degree-days (°C·days) grow 22 cm of lake ice, how many freezing days are needed to double ice thickness to 44 cm?",
+    "parent": "ScienceLedger",
+    "section": "EZ",
+    "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+    "places": [
+      "GLOBAL",
+      "CA",
+      "NO",
+      "US"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Early Cold (25 FDD)",
+      "fdd": 25,
+      "alphaCm": 2.7
+    },
+    {
+      "name": "Walkable (100 FDD)",
+      "fdd": 100,
+      "alphaCm": 2.7
+    },
+    {
+      "name": "Mid-Winter (400 FDD)",
+      "fdd": 400,
+      "alphaCm": 2.7
+    },
+    {
+      "name": "Deep Arctic (900 FDD)",
+      "fdd": 900,
+      "alphaCm": 2.7
+    },
+    {
+      "name": "Snow-Insul (α=1.7)",
+      "fdd": 400,
+      "alphaCm": 1.7
+    },
+    {
+      "name": "Bare Windy (α=3.1)",
+      "fdd": 400,
+      "alphaCm": 3.1
+    }
+  ]
+}

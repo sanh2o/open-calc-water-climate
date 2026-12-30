@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1754,
+    "slug": "horton-soil-infiltration-decay-storm-runoff",
+    "title": "Horton Infiltration Decay: Why Clay Streets Flood 15 Minutes Into Rain",
+    "question": "Dry soil drinks heavy rain greedily at minute 0 — how fast does infiltration capacity decay toward soggy steady-state clay?",
+    "parent": "IndiaWaterSim",
+    "section": "EZ",
+    "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "AU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Dry Start (t=0 hr)",
+      "timeHr": 0.0,
+      "f0": 80,
+      "fc": 10,
+      "decayK": 2.0
+    },
+    {
+      "name": "15 Min (0.25 hr)",
+      "timeHr": 0.25,
+      "f0": 80,
+      "fc": 10,
+      "decayK": 2.0
+    },
+    {
+      "name": "30 Min (0.50 hr)",
+      "timeHr": 0.5,
+      "f0": 80,
+      "fc": 10,
+      "decayK": 2.0
+    },
+    {
+      "name": "1 Hour (1.00 hr)",
+      "timeHr": 1.0,
+      "f0": 80,
+      "fc": 10,
+      "decayK": 2.0
+    },
+    {
+      "name": "Saturated (3.0 hr)",
+      "timeHr": 3.0,
+      "f0": 80,
+      "fc": 10,
+      "decayK": 2.0
+    },
+    {
+      "name": "Sandy Loam (f_c=35)",
+      "timeHr": 1.0,
+      "f0": 100,
+      "fc": 35,
+      "decayK": 1.5
+    }
+  ]
+}

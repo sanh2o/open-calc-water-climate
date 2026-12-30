@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1758,
+    "slug": "buys-ballot-gradient-wind-cyclone-spin-cap",
+    "title": "Gradient Wind Balance: Why Anticyclones Have a Strict Speed Ceiling!",
+    "question": "A low-pressure hurricane can spin at 250 km/h — why can a high-pressure ridge NEVER spin faster than v_max = f·R / 2?",
+    "parent": "ScienceLedger",
+    "section": "EZ",
+    "section_name": "Water, Hydrology, Earth & Atmospheric Physics IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-water-climate",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Mid-Lat (45°, 500km)",
+      "latDeg": 45,
+      "radiusKm": 500
+    },
+    {
+      "name": "Tight High (45°, 250)",
+      "latDeg": 45,
+      "radiusKm": 250
+    },
+    {
+      "name": "Wide High (45°, 1000)",
+      "latDeg": 45,
+      "radiusKm": 1000
+    },
+    {
+      "name": "Subtropics (20°, 500)",
+      "latDeg": 20,
+      "radiusKm": 500
+    },
+    {
+      "name": "Polar (75°, 500 km)",
+      "latDeg": 75,
+      "radiusKm": 500
+    },
+    {
+      "name": "Low Tropics (10°, 300)",
+      "latDeg": 10,
+      "radiusKm": 300
+    }
+  ]
+}
